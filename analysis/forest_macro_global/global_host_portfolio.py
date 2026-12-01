@@ -91,10 +91,11 @@ def read_links(path,source):
     if len(sheet)!=1: raise ValueError("source Dataset sheet missing/ambiguous: "+str(w.sheetnames))
     rows=w[sheet[0]].values
     hdr=[norm(x).lower() for x in next(rows)]
+    hdr=["host genus" if x=="hostgenus" else x for x in hdr]
     required=["species","host genus","host species","reference"]
     if any(hdr.count(k)!=1 for k in required):raise ValueError("author host columns unresolved: "+str(hdr))
     ix={k:hdr.index(k) for k in required}
-    links=collections.defaultdict(set); raw_names=set(); counts=collections.Counter()
+    links=collections.defaultdict(set); raw_names=set(); counts=collections.Counter(); shapes=collections.Counter(); examples=[]
     for row in rows:
         vals={k:norm(row[i]) if i<len(row) else "" for k,i in ix.items()}
         sp=vals["species"]
@@ -102,12 +103,17 @@ def read_links(path,source):
         # Retain literal published beetle key; no inferred accepted names.
         raw_names.add(sp); counts["beetle_named_rows"]+=1
         if not vals["reference"]:counts["missing_reference"]+=1;continue
-        h=host_name(vals["host genus"],vals["host species"])
+        g0,s0=vals["host genus"],vals["host species"]
+        if g0 and s0:
+            shape=lambda t:re.sub(r"[a-zA-Z]+",lambda m:"UPPER" if m[0].isupper() else "Title" if m[0].istitle() else "lower" if m[0].islower() else "Mixed",t)
+            shapes[(shape(g0),shape(s0))]+=1
+            if len(examples)<8 and (g0,s0) not in examples:examples.append((g0,s0))
+        h=host_name(g0,s0)
         if not h:counts["nonexact_species_host"]+=1;continue
         counts["exact_species_host_rows"]+=1;links[sp].add(h)
     w.close()
     return links,raw_names,{"source":source,"sheets":w.sheetnames,"header":hdr,
-      "source_beetle_name_keys":len(raw_names),"beetle_keys_with_exact_host":len(links),"row_counts":dict(counts)}
+      "source_beetle_name_keys":len(raw_names),"beetle_keys_with_exact_host":len(links),"row_counts":dict(counts),"name_format_shapes":[[a,b,n] for (a,b),n in shapes.most_common(15)],"isolated_plant_name_format_examples_no_beetle_or_link":examples}
 def main(out, source_only=False):
     import pandas as pd, pyreadr
     report={"status":"SOURCE_INTAKE","source_manifest":{},"host_source_audits":[],
@@ -123,6 +129,9 @@ def main(out, source_only=False):
             links,raw,audit=read_links(p,label);report["host_source_audits"].append(audit)
             if seen&raw: raise ValueError("literal beetle key overlap between published tribe panels")
             seen|=raw;sources[label]=links
+        if not any(sources.values()):
+            report["status"]="SOURCE_HOST_NAME_FORMAT_DIAGNOSTIC_ONLY"
+            pathlib.Path(out).write_text(json.dumps(report,indent=2)); print(json.dumps(report,sort_keys=True)); return
         for filename,(size,sha) in WCVP.items():
             p=d/filename
             url=f"https://raw.githubusercontent.com/matildabrown/rWCVPdata/{WCVP_COMMIT}/data/{filename}"
