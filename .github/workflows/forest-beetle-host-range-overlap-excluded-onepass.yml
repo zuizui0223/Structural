@@ -1,0 +1,25 @@
+name: Forest beetle host range null and conservative overlap-excluded extension
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-beetle-host-range-overlap-excluded-onepass.yml"
+      - "analysis/forest_macro_global/global_host_range_frequency_overlap_excluded.py"
+permissions:
+  contents: read
+jobs:
+  separate-onepass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/global_host_range_frequency_overlap_excluded.py --test
+      - run: python -m pip install pandas==2.2.3 openpyxl==3.1.5 pyreadr==0.5.3
+      - run: python analysis/forest_macro_global/global_host_range_frequency_overlap_excluded.py --out host_range_receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forest-beetle-host-range-overlap-excluded
+          path: host_range_receipt.json
