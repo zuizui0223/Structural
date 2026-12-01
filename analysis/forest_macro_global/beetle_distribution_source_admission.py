@@ -27,7 +27,7 @@ def workbook(b):
         rows=s.values
         head=[norm(x) for x in next(rows)]
         # inspect only declared routing fields, not host association values
-        keys={i:x for i,x in enumerate(head) if x.lower() in {"subfamily","nativeness","feeding guild","feeding_guild","native status","origin","tribe","feedingguild","feeding habit"}}
+        keys={i:x for i,x in enumerate(head) if x.lower() in {"subfamily","nativeness","feeding guild","feeding_guild","native status","origin","tribe","feedingguild","feeding habit","nativeness in europe","nativeness in north america","insect_origin","host origin"}}
         ct={x:collections.Counter() for x in keys.values()}; n=0
         for row in rows:
             if not any(v is not None for v in row):continue
@@ -64,26 +64,13 @@ def public_portal():
             # Use the explicitly documented public Export control, no private endpoint.
             selects=page.locator("select").evaluate_all("""els=>els.map((e,i)=>({i,id:e.id,name:e.name,options:[...e.options].slice(0,12).map(o=>({text:o.text.trim(),value:o.value})) ,total:e.options.length}))""")
             out["public_selects"]=[{**x,"options":x["options"] if x["total"]<=12 else []} for x in selects]
-            candidates=[]
-            for x in selects:
-                labels={o["text"].strip().lower():o["value"] for o in x["options"]}
-                if {"general","hosts","geo"}<=set(labels):candidates.append((x["i"],labels["geo"]))
-            if not candidates:
-                # Labels may be numbered ("1. General", etc.).
-                for x in selects:
-                    labels={re.sub(r"^\d+\.\s*","",o["text"].strip().lower()):o["value"] for o in x["options"]}
-                    if {"general","hosts","geo"}<=set(labels):candidates.append((x["i"],labels["geo"]))
-            # The view and export selects may both have 3 matching options; require
-            # exact context from associated public DOM (export ID/name or preceding heading).
-            c2=[(i,v) for i,v in candidates if "export" in (selects[i]["id"]+" "+selects[i]["name"]).lower()]
-            out["export_geo_candidates"]=[i for i,v in candidates]
-            if len(c2)!=1:
-                out["status"]="SOURCE_PORTAL_EXPORT_CONTROL_HOLD";return out
-            i,value=c2[0]
-            sel=page.locator("select").nth(i)
+            # Confirmed exact visible export select and publisher label in run 46670893324.
+            sel=page.locator('select[id="esporta_tipo"]')
+            if sel.count()!=1 or sel.locator('option[value="7"]').inner_text().strip()!="Distribution":
+                out["status"]="SOURCE_PORTAL_EXPORT_CONTROL_DRIFT";return out
             if not sel.is_visible():
                 out["status"]="SOURCE_PORTAL_CUSTOM_WIDGET_HOLD";return out
-            sel.select_option(value=value)
+            sel.select_option(value="7")
             # only a visible explicit Export control, not arbitrary links.
             buttons=page.get_by_role("button",name="Export",exact=True)
             if buttons.count()!=1:
@@ -95,6 +82,13 @@ def public_portal():
             if len(b)>30_000_000:raise ValueError("public export exceeds bounded file limit")
             out["download_filename"]=d.suggested_filename;out["download"]=hashinfo(b)
             out["schema"]=table(b)
+            # Only small routing vocabularies for origin/status and country grain; no row exports.
+            rr=csv.DictReader(io.StringIO(b.decode("utf-8-sig")),delimiter=out["schema"]["delimiter"])
+            route=[k for k in rr.fieldnames if re.search(r"status|native|origin|macro.area|realm|tribe",k,re.I)]
+            counts={k:collections.Counter() for k in route}
+            for row in rr:
+                for k in route:counts[k][norm(row[k])]+=1
+            out["routing_vocab"]={k:dict(c) if len(c)<=100 else {"distinct":len(c)} for k,c in counts.items()}
             out["status"]="PUBLIC_GEO_EXPORT_SOURCE_SCHEMA_READ"
             browser.close()
     except Exception as e:
