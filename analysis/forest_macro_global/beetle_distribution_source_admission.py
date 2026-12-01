@@ -68,9 +68,32 @@ def public_portal():
             sel=page.locator('select[id="esporta_tipo"]')
             if sel.count()!=1 or sel.locator('option[value="7"]').inner_text().strip()!="Distribution":
                 out["status"]="SOURCE_PORTAL_EXPORT_CONTROL_DRIFT";return out
-            if not sel.is_visible():
-                out["status"]="SOURCE_PORTAL_CUSTOM_WIDGET_HOLD";return out
-            sel.select_option(value="7")
+            if sel.is_visible():
+                sel.select_option(value="7")
+            else:
+                # Diagnose only the public rendered widget associated with the exact select.
+                diag=sel.evaluate("""e=>({id:e.id,cls:e.className,parent:e.parentElement.outerHTML.slice(0,6500),next:e.nextElementSibling?.outerHTML.slice(0,5000)})""")
+                out["export_widget_diagnostic"]=diag
+                # Select2 exposes a public visible container explicitly linked to the select.
+                target=page.locator('[id="select2-esporta_tipo-container"]')
+                if target.count()==1 and target.is_visible():
+                    target.click()
+                    option=page.get_by_role("option",name="Distribution",exact=True)
+                    if option.count()!=1 or not option.is_visible():
+                        out["status"]="SOURCE_PORTAL_VISIBLE_OPTION_HOLD";return out
+                    option.click()
+                else:
+                    # Chosen-style public visible control tied to the same select ID.
+                    target=page.locator('[id="esporta_tipo_chosen"]')
+                    if target.count()!=1 or not target.is_visible():
+                        out["status"]="SOURCE_PORTAL_CUSTOM_WIDGET_DIAGNOSED_HOLD";return out
+                    target.click()
+                    option=target.get_by_text("Distribution",exact=True)
+                    if option.count()!=1 or not option.is_visible():
+                        out["status"]="SOURCE_PORTAL_VISIBLE_OPTION_HOLD";return out
+                    option.click()
+                if sel.input_value()!="7":
+                    out["status"]="SOURCE_PORTAL_UI_SELECTION_NOT_VERIFIED";return out
             # only a visible explicit Export control, not arbitrary links.
             buttons=page.get_by_role("button",name="Export",exact=True)
             if buttons.count()!=1:
