@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Independent new seven-tribe extension + separate exact range-frequency-conditioned null."""
-import argparse, collections, itertools, json, math, pathlib, re, tempfile, urllib.request
+import argparse, collections, itertools, json, math, pathlib, re, tempfile, urllib.request, urllib.parse
 from statistics import mean
 import global_host_portfolio as original
 
@@ -16,11 +16,14 @@ def get_manifest():
     doi=str(m.get("doi") or m.get("metadata",{}).get("doi",""))
     if str(m.get("id"))!=RECORD or doi.lower()!=f"10.5281/zenodo.{RECORD}":
         raise ValueError("publisher record/version identity changed")
-    files=[f for f in m.get("files",[]) if f.get("key")==FILENAME]
-    if len(files)!=1: raise ValueError("author XLSX missing/ambiguous in frozen publisher record")
+    title=str(m.get("metadata",{}).get("title",""))
+    keys=[f.get("key","") for f in m.get("files",[])]
+    if not ("cryphalini" in title.lower() and "host" in title.lower()):raise ValueError("publisher title mismatch: "+title)
+    files=[f for f in m.get("files",[]) if re.search(r"cryphalini",f.get("key",""),re.I) and f.get("key","").lower().endswith(".xlsx")]
+    if len(files)!=1: raise ValueError("unique Cryphalini XLSX not present: "+str(keys))
     f=files[0]; check=f.get("checksum","")
     if not re.fullmatch("md5:[0-9a-f]{32}",check):raise ValueError("publisher checksum missing")
-    return {"record":RECORD,"doi":doi,"file":FILENAME,"md5":check[4:],"bytes":int(f["size"])}
+    return {"record":RECORD,"doi":doi,"file":f["key"],"published_title":title,"all_file_keys":keys,"md5":check[4:],"bytes":int(f["size"])}
 
 def tribes_and_keys(path, expected=None):
     import openpyxl
@@ -127,11 +130,11 @@ def main(out,source_only=False):
         with tempfile.TemporaryDirectory() as td:
             d=pathlib.Path(td)
             manifest=get_manifest();report["seven_tribe_publisher_manifest"]=manifest
-            inputs=original.HOSTS+[(NEW,RECORD,FILENAME,manifest["md5"])]
+            inputs=original.HOSTS+[(NEW,RECORD,manifest["file"],manifest["md5"])]
             sources={};seen=set();prior_tribes=set()
             for label,zid,filename,md5 in inputs:
                 p=d/filename
-                report["source_manifest"][label]=original.download(f"https://zenodo.org/records/{zid}/files/{filename}?download=1",p,md5=md5,size=manifest["bytes"] if label==NEW else None)
+                report["source_manifest"][label]=original.download(f"https://zenodo.org/records/{zid}/files/{urllib.parse.quote(filename)}?download=1",p,md5=md5,size=manifest["bytes"] if label==NEW else None)
                 links,raw,audit=original.read_links(p,label)
                 tribes,per=tribes_and_keys(p,TRIBES if label==NEW else {"xyleborini"} if label=="Xyleborini" else None)
                 audit["source_tribe_names"]=sorted(tribes)
