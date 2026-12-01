@@ -1,0 +1,2 @@
+# Runtime-only source gate correction
+Run 46670691070 / job 142724760871 failed before source retrieval: playwright 1.52.0 install --with-deps chromium does not support the ubuntu26.04-x64 default runner. No biological or taxonomy source files read. Pin ubuntu-24.04 and use its preinstalled public Chrome channel; isolate optional browser import inside portal access so regional/taxonomy files can be read independently. No source or analysis criterion changed.

@@ -4,7 +4,6 @@ Only aggregate metadata/field value vocabularies. No beetle-host geography effec
 import collections,csv,hashlib,io,json,pathlib,tempfile,urllib.parse,urllib.request,zipfile,re
 from html.parser import HTMLParser
 import openpyxl
-from playwright.sync_api import sync_playwright
 BASE="https://www.scolytinaehostsdatabase.eu/site/it/home/"
 HELP="https://www.scolytinaehostsdatabase.eu/site/it/how-to-consult/"
 ZEN=[
@@ -48,8 +47,9 @@ def table(b):
 def public_portal():
     out={"url":BASE,"help":HELP,"status":"SOURCE_PORTAL_NOT_OPENED"}
     try:
+        from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            browser=p.chromium.launch(headless=True)
+            browser=p.chromium.launch(headless=True,channel="chrome")
             ctx=browser.new_context(accept_downloads=True)
             page=ctx.new_page()
             res=page.goto(BASE,wait_until="domcontentloaded",timeout=45000)
