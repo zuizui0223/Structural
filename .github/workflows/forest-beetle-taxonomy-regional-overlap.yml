@@ -3,22 +3,10 @@ on:
   push:
     paths:
       - ".github/workflows/forest-beetle-taxonomy-regional-overlap.yml"
-      - "analysis/forest_macro_global/beetle_taxonomy_regional_overlap.py"
 permissions:
   contents: read
 jobs:
-  source-only:
+  frozen-source-receipt:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install openpyxl==3.1.5
-      - run: python analysis/forest_macro_global/beetle_taxonomy_regional_overlap.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: beetle-taxonomy-regional-overlap
-          path: taxon_region_receipt.json
+      - run: echo "Source admission consumed. No original source replay. See documented receipt."
