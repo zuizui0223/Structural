@@ -1,0 +1,39 @@
+name: Forest beetle global host portfolio frozen geographic score
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-beetle-global-host-portfolio-onepass.yml"
+permissions:
+  contents: read
+jobs:
+  frozen-geographic-score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/global_host_portfolio.py --test
+      - run: python -m pip install pandas==2.2.3 openpyxl==3.1.5 pyreadr==0.5.3
+      - run: python analysis/forest_macro_global/global_host_portfolio.py --out host_portfolio_receipt.json
+      - name: Verify receipt and fixed source support
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('host_portfolio_receipt.json'))
+          assert not r['raw_source_exported'] and not r['historical_responses_reopened']
+          if r['status'] == 'SOURCE_OR_SCHEMA_STOP':
+              print('SOURCE_STOP',r['reason'])
+          else:
+              assert r['status'] in ('DESCRIPTIVE_PORTFOLIO_SCORE_COMPLETE','INSUFFICIENT_PORTFOLIO_SUPPORT_DESCRIPTIVE_ONLY')
+              assert r['mapped_tree_host_names_with_native_area']==2492
+              assert r['native_botanical_areas']==345
+              assert sum(v['species_ge80percent_match_and_ge3_hosts'] for v in r['matched_source_support'].values())==668
+              print('Frozen geographic score receipt validated:',r['combined_descriptive'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forest-beetle-global-host-portfolio-frozen-score
+          path: host_portfolio_receipt.json
