@@ -1,0 +1,25 @@
+name: Forest beetle actual distribution public source admission
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-beetle-distribution-source-admission.yml"
+      - "analysis/forest_macro_global/beetle_distribution_source_admission.py"
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openpyxl==3.1.5 playwright==1.52.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python analysis/forest_macro_global/beetle_distribution_source_admission.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beetle-distribution-source-admission
+          path: distribution_source_receipt.json
