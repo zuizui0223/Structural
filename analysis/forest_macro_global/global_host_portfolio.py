@@ -63,6 +63,11 @@ def selftest():
     mixed={"a":{"x","y"},"c":{"x","y"},"b":{"z"},"d":{"z"}}
     a=portfolio(links,cl,genus)[0]; b=portfolio(links,mixed,genus)[0]
     assert abs(a["delta"]+2/3)<1e-12 and abs(b["delta"]-1/3)<1e-12
+    assert host_name("Banksia","Banksia grandis Willd.")=="Banksia grandis"
+    assert host_name("Syzygium","Syzygium aromaticum (L.) Merr. & L.M.Perry")=="Syzygium aromaticum"
+    assert host_name("Pinus","Pinus sylvestris subsp. sylvestris")==None
+    assert host_name("Pinus","Pinus sp.")==None
+    assert host_name("Abies","Pinus sylvestris L.")==None
     print(json.dumps({"synthetic_checks":"PASS","exact_expected_genera_4_hosts_2_selected":explicit,
      "clustered_delta":a["delta"],"mixed_delta":b["delta"]}))
 def download(url,path,md5=None,git_sha=None,size=None):
@@ -75,14 +80,20 @@ def download(url,path,md5=None,git_sha=None,size=None):
     return {"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
 def norm(s):return " ".join(str(s or "").strip().split())
 def host_name(genus,species):
-    # Only exact binomials or exact epithet + explicit source genus. No
-    # higher ranks, alternatives, author/infra suffix guessing, or fuzzy match.
+    # Source diagnostic confirmed separate bare genus and authored binomial.
+    # Keep only explicit binomial and optional botanical authority. Do not
+    # elevate infraspecific, unspecified, alternative or hybrid labels.
     g=norm(genus); s=norm(species)
     if not re.fullmatch(r"[A-Z][a-zA-Z-]+",g):return None
     if re.fullmatch(r"[a-z][a-z-]+",s):s=g+" "+s
-    if not re.fullmatch(r"[A-Z][a-zA-Z-]+ [a-z][a-z-]+",s):return None
-    if s.split()[0]!=g or s.split()[1] in {"sp","spp","indet","unknown","cf","aff"}:return None
-    return s
+    m=re.fullmatch(r"([A-Z][a-zA-Z-]+) ([a-z][a-z-]+)(?: (.+))?",s)
+    if not m or m[1]!=g or m[2] in {"sp","spp","indet","unknown","cf","aff"}:return None
+    tail=m[3] or ""
+    if tail:
+        if not re.match(r"(?:[A-Z]|\([A-Z])",tail):return None
+        if re.search(r"\b(?:var|subsp|ssp|forma|cf|aff|sensu|auct|non|nom|cultivar)\b",tail,re.I):return None
+        if not re.fullmatch(r"[\w .()&'’\-]+",tail,re.UNICODE):return None
+    return m[1]+" "+m[2]
 def read_links(path,source):
     import openpyxl
     w=openpyxl.load_workbook(path,read_only=True,data_only=True)
@@ -95,7 +106,7 @@ def read_links(path,source):
     required=["species","host genus","host species","reference"]
     if any(hdr.count(k)!=1 for k in required):raise ValueError("author host columns unresolved: "+str(hdr))
     ix={k:hdr.index(k) for k in required}
-    links=collections.defaultdict(set); raw_names=set(); counts=collections.Counter(); shapes=collections.Counter(); examples=[]
+    links=collections.defaultdict(set); raw_names=set(); counts=collections.Counter()
     for row in rows:
         vals={k:norm(row[i]) if i<len(row) else "" for k,i in ix.items()}
         sp=vals["species"]
@@ -104,16 +115,12 @@ def read_links(path,source):
         raw_names.add(sp); counts["beetle_named_rows"]+=1
         if not vals["reference"]:counts["missing_reference"]+=1;continue
         g0,s0=vals["host genus"],vals["host species"]
-        if g0 and s0:
-            shape=lambda t:re.sub(r"[a-zA-Z]+",lambda m:"UPPER" if m[0].isupper() else "Title" if m[0].istitle() else "lower" if m[0].islower() else "Mixed",t)
-            shapes[(shape(g0),shape(s0))]+=1
-            if len(examples)<8 and (g0,s0) not in examples:examples.append((g0,s0))
         h=host_name(g0,s0)
         if not h:counts["nonexact_species_host"]+=1;continue
         counts["exact_species_host_rows"]+=1;links[sp].add(h)
     w.close()
     return links,raw_names,{"source":source,"sheets":w.sheetnames,"header":hdr,
-      "source_beetle_name_keys":len(raw_names),"beetle_keys_with_exact_host":len(links),"row_counts":dict(counts),"name_format_shapes":[[a,b,n] for (a,b),n in shapes.most_common(15)],"isolated_plant_name_format_examples_no_beetle_or_link":examples}
+      "source_beetle_name_keys":len(raw_names),"beetle_keys_with_exact_host":len(links),"row_counts":dict(counts)}
 def main(out, source_only=False):
     import pandas as pd, pyreadr
     report={"status":"SOURCE_INTAKE","source_manifest":{},"host_source_audits":[],
