@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python analysis/forest_macro_global/beetle_regional_introduced_host_opportunity.py --test
       - run: python -m pip install pandas==2.2.3 pyreadr==0.5.3 openpyxl==3.1.5
+      - run: python analysis/forest_macro_global/beetle_regional_introduced_host_opportunity.py --test
       - run: python analysis/forest_macro_global/beetle_regional_introduced_host_opportunity.py
       - uses: actions/upload-artifact@v4
         if: always()
