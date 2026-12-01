@@ -7,19 +7,12 @@ on:
 permissions:
   contents: read
 jobs:
-  separate-onepass:
+  tests-only:
+    # Real source score consumed successfully in run 46669519804.
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python analysis/forest_macro_global/global_host_range_frequency_overlap_excluded.py --test
-      - run: python -m pip install pandas==2.2.3 openpyxl==3.1.5 pyreadr==0.5.3
-      - run: python analysis/forest_macro_global/global_host_range_frequency_overlap_excluded.py --out host_range_receipt.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: forest-beetle-host-range-overlap-excluded
-          path: host_range_receipt.json
