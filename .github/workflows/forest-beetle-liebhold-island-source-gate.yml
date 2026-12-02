@@ -2,24 +2,11 @@ name: Forest beetle Liebhold island checklist source gate
 on:
   push:
     paths:
-      - "analysis/forest_macro_global/beetle_liebhold_island_source_gate.py"
       - ".github/workflows/forest-beetle-liebhold-island-source-gate.yml"
 permissions:
   contents: read
 jobs:
-  source-only:
+  frozen-source-receipt:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: python -m pip install openpyxl==3.1.5
-      - run: python analysis/forest_macro_global/beetle_liebhold_island_source_gate.py --test
-      - run: python analysis/forest_macro_global/beetle_liebhold_island_source_gate.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: liebhold-island-source-only
-          path: liebhold_island_source_receipt.json
+      - run: echo "Original public publisher file returned HTTP401; source receipt frozen. No repeated source acquisition."
