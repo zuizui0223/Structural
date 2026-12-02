@@ -6,6 +6,7 @@ on:
       - "analysis/forest_macro_global/beetle_sinas_native_checklist_aux.py"
 permissions:
   contents: read
+  actions: read
 jobs:
   auxiliary-onepass:
     runs-on: ubuntu-latest
@@ -17,6 +18,12 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install pandas==2.2.3 pyreadr==0.5.3 openpyxl==3.1.5 geopandas==1.0.1 shapely==2.1.1 pyogrio==0.11.0
       - run: python analysis/forest_macro_global/beetle_sinas_native_checklist_aux.py --test
+      - name: Obtain previously verified geography-only receipt (exact immutable artifact)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/Structural/actions/artifacts/15561726930/zip > sinas_frozen_crosswalk.zip
+          echo "d9cf896423e9a03bffaa997676c35b9ed21c177e857b20f7cf2ff93c3c670368  sinas_frozen_crosswalk.zip" | sha256sum -c -
       - run: python analysis/forest_macro_global/beetle_sinas_native_checklist_aux.py
       - uses: actions/upload-artifact@v4
         if: always()

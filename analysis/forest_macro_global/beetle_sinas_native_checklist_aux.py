@@ -13,17 +13,56 @@ TDWG="52da7828aba9d461dd133c27b3bd7a4407161f54"
 GEO_SHA="91104e5159e31f88154833a51d3b0d1c9271083f"
 LIMIT=.95
 def fetch_big(name,p):
-    h=hashlib.md5();s=hashlib.sha256();n=0
+    # Retry only the exact already-published URL, once, for a temporary server error.
+    # Fail closed on invalid checksums, schema errors, authorization, or other status.
+    import time, urllib.error
     url=f"https://zenodo.org/records/{SINAS}/files/{urllib.parse.quote(name)}?download=1"
-    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Structural-academic-source-audit/1.0"}),timeout=120) as r,p.open("wb") as f:
-        while True:
-            b=r.read(1024*1024)
-            if not b:break
-            n+=len(b)
-            if n>400_000_000:raise ValueError("publisher file exceeds limit")
-            h.update(b);s.update(b);f.write(b)
-    if h.hexdigest()!=FILES[name]:raise ValueError("publisher MD5 mismatch "+name)
-    return {"bytes":n,"sha256":s.hexdigest()}
+    for attempt in (1,2):
+        h=hashlib.md5();s=hashlib.sha256();n=0
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Structural-academic-source-audit/1.0"}),timeout=120) as r,p.open("wb") as f:
+                while True:
+                    b=r.read(1024*1024)
+                    if not b:break
+                    n+=len(b)
+                    if n>400_000_000:raise ValueError("publisher file exceeds limit")
+                    h.update(b);s.update(b);f.write(b)
+            if h.hexdigest()!=FILES[name]:raise ValueError("publisher MD5 mismatch "+name)
+            return {"bytes":n,"sha256":s.hexdigest(),"attempt":attempt}
+        except urllib.error.HTTPError as e:
+            if p.exists():p.unlink()
+            if attempt==2 or e.code not in {502,503,504}:raise
+            print("Transient public source HTTP",e.code,"retry once:",name,flush=True)
+            time.sleep(5)
+    raise RuntimeError("bounded download exhausted")
+def frozen_crosswalk(report):
+    # Receipt of the already consumed strict run. Contains geography metadata, no raw beetle records.
+    digest="d9cf896423e9a03bffaa997676c35b9ed21c177e857b20f7cf2ff93c3c670368"
+    data=pathlib.Path("sinas_frozen_crosswalk.zip").read_bytes()
+    if hashlib.sha256(data).hexdigest()!=digest:raise ValueError("frozen artifact SHA256 mismatch")
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        if z.namelist()!=["sinas_opportunity_receipt.json"]:raise ValueError("unexpected artifact member")
+        r=json.loads(z.read("sinas_opportunity_receipt.json"))
+    if r["status"]!="LIMITED_PRIMARY_PAIR_SUPPORT" or r["primary_explicitly_established"]["paired_species"]!=0:raise ValueError("wrong strict receipt")
+    assert r["files"]["SInAS_3.2.csv"]["sha256"]=="9061b49bebacf763241cca3be7bacffeb748ad3b43a51da59324981de3d0cdd5"
+    assert r["files"]["SInAS_Locations_v3.2.zip"]["sha256"]=="f0b17f77e2929e32157d630cc1fef15d2cf7273ef1df182638672c2a5e1ee6a7"
+    assert r["files"]["TDWG_level3"]["sha256"]=="c172bcf6aba20e19477adc60aebf0023068f0175dca8480f0760b090dcf64840"
+    match={}
+    all_codes=[]
+    for x in r["crosswalk"]:
+        k=ident(x["location_id"])
+        if k in match:raise ValueError("duplicate frozen region")
+        codes=tuple(x["codes"])
+        if not codes or any(not re.fullmatch(r"[A-Z0-9]{3}",c) for c in codes):raise ValueError("bad frozen codes")
+        a=float(x["location_coverage"]);b=float(x["botanical_coverage"])
+        if min(a,b)<LIMIT:raise ValueError("frozen geometry gate mismatch")
+        match[k]=(x["location"],codes,a,b);all_codes.extend(codes)
+    assert len(match)==100 and len(all_codes)==len(set(all_codes))==173
+    for k in ["spatial_input_counts","crosswalk_qa","crosswalk","location_layer_metadata","tdwg_columns","location_gpkg_members"]:
+        report[k]=r[k]
+    report["frozen_crosswalk_receipt"]={"run_id":46789315301,"artifact_id":15561726930,"sha256":digest,"reused_geography_only":True}
+    for k in ["SInAS_Locations_v3.2.zip","TDWG_level3"]:report["files"][k]=r["files"][k]
+    return match
 def norm(x):return " ".join(str(x or "").strip().split())
 def ident(x):
     s=norm(x)
@@ -189,9 +228,9 @@ def main():
         with tempfile.TemporaryDirectory() as td:
             p=pathlib.Path(td)
             # Geography is selected without reading beetle statuses or plant values.
-            report["files"]["SInAS_Locations_v3.2.zip"]=fetch_big("SInAS_Locations_v3.2.zip",p/"SInAS_Locations_v3.2.zip")
-            cross=crosswalk(p,report)
+            cross=frozen_crosswalk(report)
             report["files"]["SInAS_3.2.csv"]=fetch_big("SInAS_3.2.csv",p/"SInAS_3.2.csv")
+            if report["files"]["SInAS_3.2.csv"]["sha256"]!="9061b49bebacf763241cca3be7bacffeb748ad3b43a51da59324981de3d0cdd5":raise ValueError("frozen CSV digest drift")
             _,z,f,md5=next(x for x in ZEN if x[0]=="2026 taxonomy")
             mapping,qa=taxonomy(download(f"https://zenodo.org/records/{z}/files/{urllib.parse.quote(f)}?download=1",md5))
             report["taxonomy_audit"]=qa
