@@ -158,7 +158,13 @@ def tests():
     assert admitted({("introduced","present","")},False)=="introduced"
     assert admitted({("introduced","present","established"),("native","present","")},False) is None
     assert admitted({("introduced","present","established"),("introduced","absent","")},False) is None
-    print("PASS spatial many-to-one, shared botanical code exclusion, presence and establishment gates")
+    # Author-format transport test; whitespace within a quoted field is data.
+    fixture='location "locationID" "taxon" "establishmentMeans" "occurrenceStatus" "degreeOfEstablishment" "datasetName"\n"New Zealand" 3 "Xyleborus affinis" "introduced" "present" "established" "Dataset name with spaces"\n'
+    rr=csv.DictReader(io.StringIO(fixture),delimiter=" ",quotechar='"',strict=True)
+    row=next(rr)
+    assert row["location"]=="New Zealand" and row["taxon"]=="Xyleborus affinis" and row["datasetName"]=="Dataset name with spaces"
+    assert admitted({classify(row)},True)=="introduced" and None not in row
+    print("PASS spatial many-to-one, shared botanical code exclusion, presence and establishment gates, author write.table transport")
 def main():
     import pandas as pd,pyreadr
     report={"status":"SOURCE_INTAKE","files":{},"old_scores_recomputed":False,"raw_biological_rows_exported":False}
@@ -174,12 +180,19 @@ def main():
             report["taxonomy_audit"]=qa
             states=collections.defaultdict(set);source_names=collections.defaultdict(set);q=collections.Counter();vocab=collections.Counter()
             with (p/"SInAS_3.2.csv").open(encoding="utf-8-sig",newline="") as file:
-                rd=csv.DictReader(file)
+                # Authors' MergeDatabases.r writes via write.table(row.names=FALSE),
+                # whose default separator is one space and quote character is ".
+                # Require the exact column names before interpreting any source rows.
+                rd=csv.DictReader(file,delimiter=" ",quotechar='"',strict=True)
                 required={"location","locationID","taxon","establishmentMeans","occurrenceStatus","degreeOfEstablishment","datasetName"}
-                if not required<=set(rd.fieldnames):raise ValueError("SInAS CSV schema drift "+str(rd.fieldnames))
+                if not required<=set(rd.fieldnames) or len(set(rd.fieldnames))!=len(rd.fieldnames):
+                    raise ValueError("SInAS write.table schema drift "+str(rd.fieldnames))
                 report["sinas_fields"]=rd.fieldnames
+                report["sinas_transport_format"]="R write.table space separated quoted fields"
                 for row in rd:
                     q["all_rows"]+=1
+                    if None in row or any(v is None for v in row.values()):
+                        raise ValueError("SInAS write.table record width mismatch at row "+str(q["all_rows"]))
                     # SInAS standardized names have no authorities; do not collapse
                     # infraspecific names or arbitrary prefixes in occurrence data.
                     name=norm(row["taxon"])
