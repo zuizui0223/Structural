@@ -7,19 +7,13 @@ on:
 permissions:
   contents: read
 jobs:
-  onepass:
+  tests-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install pandas==2.2.3 pyreadr==0.5.3 openpyxl==3.1.5
+      - run: python -m pip install openpyxl==3.1.5
       - run: python analysis/forest_macro_global/beetle_liebhold_flora_decomposition.py --test
-      - run: python analysis/forest_macro_global/beetle_liebhold_flora_decomposition.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: liebhold-flora-decomposition
-          path: liebhold_flora_decomposition_receipt.json
+      # Consumed real-data result run 46840076843.
