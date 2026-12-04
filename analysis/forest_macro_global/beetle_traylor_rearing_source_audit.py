@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Author archive admission for a separate multi-host mainland rearing audit."""
 import collections,csv,hashlib,io,json,pathlib,re,urllib.request,urllib.parse,zipfile,sys
-RECORD="19206036"
+RECORD="19206037"
+CONCEPT="19206036"
+EXPECTED={"READ ME.txt":(1752,"md5:c12653c9488fd7b9254ec4a086ce218b"),"ambrosia per deadwood object data.csv":(40282,"md5:586df99f7faded8796d26d4143058883"),"ambrosia beetle competition script.R":(20797,"md5:05dccb112e503f6436e9fd4641079c8b")}
 API="https://zenodo.org/api/records/"+RECORD
 def get(url,limit):
     p=urllib.parse.urlparse(url)
@@ -28,7 +30,7 @@ def inspect(name,b):
         # Retain only code describing file input, names and transformations; no biological row values.
         lines=b.decode("utf-8-sig",errors="replace").splitlines()
         q["routing_lines"]=[x[:350] for x in lines if re.search(r"read[._](csv|table|delim|excel)|readRDS|load\(|colnames\(|names\(|rename\(|pivot_longer|pivot_wider|select\(",x,re.I)][:70]
-    elif "readme" in name.lower() and ext in {".md",".txt",""}:
+    elif re.search(r"read\s*me",name,re.I) and ext in {".md",".txt",""}:
         q["author_metadata"]=b.decode("utf-8-sig",errors="replace")[:7000]
     return q
 def test():
@@ -42,7 +44,9 @@ def main():
         # Diagnose publisher identity before enforcing the unchanged gate.
         r["returned_identity"]={"id":x.get("id"),"conceptrecid":x.get("conceptrecid"),"doi":m.get("doi"),"conceptdoi":x.get("conceptdoi"),"title":m.get("title"),"creators":m.get("creators"),"related_identifiers":m.get("related_identifiers"),"version":m.get("version")}
         r["returned_file_manifest"]=[{k:f.get(k) for k in ["key","size","checksum"]} for f in x.get("files",[])]
-        if str(x["id"])!=RECORD or "ambrosia beetles compete for deadwood resources" not in m["title"].casefold():raise ValueError("record identity mismatch")
+        if str(x["id"])!=RECORD or str(x.get("conceptrecid"))!=CONCEPT or m.get("doi")!="10.5281/zenodo."+RECORD or x.get("conceptdoi")!="10.5281/zenodo."+CONCEPT or m["title"]!="Data from: Native and non-native ambrosia beetles compete for deadwood resources":raise ValueError("record/version identity mismatch")
+        if [c["name"] for c in m["creators"]]!=["Traylor, Clayton","Ulyshen, Michael","Horn, Scott","Coyle, David"]:raise ValueError("author identity mismatch")
+        if {f["key"]:(int(f["size"]),f["checksum"]) for f in x["files"]}!=EXPECTED:raise ValueError("pinned file manifest drift")
         if "traylor" not in str(m.get("creators",[])).casefold():raise ValueError("creator mismatch")
         r["publisher"]={k:m.get(k) for k in ["title","doi","publication_date","version","license"]}
         r["publisher"]["id"]=x["id"]
