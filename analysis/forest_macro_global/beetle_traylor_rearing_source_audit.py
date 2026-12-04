@@ -39,6 +39,9 @@ def main():
     r={"status":"SOURCE_INTAKE","prior_scores_recomputed":False,"host_effects_scored":0,"raw_biological_rows_exported":False,"files":[]}
     try:
         x=json.loads(get(API,3_000_000));m=x["metadata"]
+        # Diagnose publisher identity before enforcing the unchanged gate.
+        r["returned_identity"]={"id":x.get("id"),"conceptrecid":x.get("conceptrecid"),"doi":m.get("doi"),"conceptdoi":x.get("conceptdoi"),"title":m.get("title"),"creators":m.get("creators"),"related_identifiers":m.get("related_identifiers"),"version":m.get("version")}
+        r["returned_file_manifest"]=[{k:f.get(k) for k in ["key","size","checksum"]} for f in x.get("files",[])]
         if str(x["id"])!=RECORD or "ambrosia beetles compete for deadwood resources" not in m["title"].casefold():raise ValueError("record identity mismatch")
         if "traylor" not in str(m.get("creators",[])).casefold():raise ValueError("creator mismatch")
         r["publisher"]={k:m.get(k) for k in ["title","doi","publication_date","version","license"]}
