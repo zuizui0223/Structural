@@ -1,0 +1,25 @@
+name: Forest beetle Weiss plant synonym audit
+on:
+  push:
+    paths:
+      - "analysis/forest_macro_global/beetle_weiss_plant_synonym_audit.py"
+      - ".github/workflows/forest-beetle-weiss-plant-synonym-audit.yml"
+permissions:
+  contents: read
+jobs:
+  onepass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install openpyxl==3.1.5 pandas==2.2.3 pyreadr==0.5.3
+      - run: python analysis/forest_macro_global/beetle_weiss_plant_synonym_audit.py --test
+      - run: python analysis/forest_macro_global/beetle_weiss_plant_synonym_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weiss-plant-synonym-audit
+          path: weiss_plant_synonym_audit_receipt.json
