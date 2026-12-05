@@ -1,0 +1,25 @@
+name: Forest beetle Traylor mainland rearing source audit
+on:
+  push:
+    paths:
+      - "analysis/forest_macro_global/beetle_traylor_rearing_source_audit.py"
+      - ".github/workflows/forest-beetle-traylor-rearing-source-audit.yml"
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python analysis/forest_macro_global/beetle_traylor_rearing_source_audit.py --test
+      - run: python analysis/forest_macro_global/beetle_traylor_rearing_source_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: traylor-rearing-source-receipt
+          path: traylor_rearing_source_receipt.json

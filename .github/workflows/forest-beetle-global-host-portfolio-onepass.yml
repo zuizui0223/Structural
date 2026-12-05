@@ -1,0 +1,19 @@
+name: Forest beetle global host portfolio frozen geographic score
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-beetle-global-host-portfolio-onepass.yml"
+      - "analysis/forest_macro_global/global_host_portfolio.py"
+permissions:
+  contents: read
+jobs:
+  frozen-known-truth-only:
+    # Original biological/geographic score consumed in run 46666552765.
+    # Never repeat the actual one-pass on subsequent pushes.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/global_host_portfolio.py --test

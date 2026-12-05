@@ -1,0 +1,11 @@
+# Original global scolytine host workbook intake (2026-12-01)
+
+Source-only execution; no local beetle occurrence, plant geographic portfolio effect or historical source score opened.
+
+- Run 46665407868: all 3 Zenodo files downloaded and exact published MD5 checked. Header mismatch and zero strict binomials stopped before WCVP.
+- Run 46665646889: complete source naming grammar diagnostic, hostgenus header alias verified, no geographic score. Three source panels contained 1,293 / 2,193 / 831 literal beetle-name keys (4,317 summed, no exact cross-panel overlap; not reconciled species). Workbook rows with a named beetle: 8,925 / 5,485 / 3,366. Rows with nonempty references: 8,390 / 4,567 / 3,147. These are literature association rows, not independent field observations, and do not all identify species-level host plants.
+- Authored plant binomials, not bare binomials, explain the original parser failure. A source-grounded parser correction at cea38d34eeaec84be58578cf84842f0db82fcdb1 allows explicit binomial plus botanical authorship, rejects genus mismatch, unspecified and infraspecific labels, and retains unique exact accepted-name matching to WCVP. Authorship identity is not independently reconciled; no synonym or fuzzy inference. No effect-based selection. Diagnostic 46665646889 logged a small set of isolated plant-name examples (not paired beetle-host rows); subsequent code no longer emits examples.
+- Source file SHA256: Xyleborini 8a91cb7b3e0a92339fc9833577e2d123b45b8525e30d55bf4dde7d00aeef2189; 16 tribes 3b977707c1f52025af66f7ba446423065ae6f70d0999c7039d6b92da57059fad; 5 tribes 5dc6e75febe502cddb5a5a0c34f1967f99fa6aa3f9edd74bfe94687d64e72681.
+- Run 46665885732 is the corrected source-only gate at time of this note. No empirical geography effect claimed. The exact conditional-subset expectation passes the exhaustive toy fixture (5/3 expected distinct genera for two drawn from A,A,B,B).
+
+The old Drag auxiliary interaction remains non-supported. This is a different, checklist-based geographical resource-opportunity question. Even a supported descriptive result does not identify realized feeding, causal habitat selection, regional beetle presence or local extinction. Keep the source-only and effect stages separate.

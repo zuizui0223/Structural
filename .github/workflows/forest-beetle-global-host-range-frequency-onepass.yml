@@ -1,0 +1,18 @@
+name: Forest beetle seven-tribe extension and range-frequency null
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-beetle-global-host-range-frequency-onepass.yml"
+      - "analysis/forest_macro_global/global_host_range_frequency.py"
+permissions:
+  contents: read
+jobs:
+  tests-only:
+    # Strict four-panel original source failed literal-name overlap before WCVP or geographic scoring.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/global_host_range_frequency.py --test
