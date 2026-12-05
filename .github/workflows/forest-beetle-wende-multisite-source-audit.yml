@@ -2,23 +2,11 @@ name: Forest beetle Wende multisite emergence source admission
 on:
   push:
     paths:
-      - "analysis/forest_macro_global/beetle_wende_multisite_source_audit.py"
       - ".github/workflows/forest-beetle-wende-multisite-source-audit.yml"
 permissions:
   contents: read
 jobs:
-  source-only:
+  frozen-receipt:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: python -m pip install openpyxl==3.1.5
-      - run: python analysis/forest_macro_global/beetle_wende_multisite_source_audit.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: wende-multisite-source-receipt
-          path: wende_multisite_source_receipt.json
+      - run: echo "Official publisher workbook returned HTTP401 in run 47504983389. No repeated access attempt."
