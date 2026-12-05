@@ -1,0 +1,25 @@
+name: Forest BELongDead explicit saproxylic scope sensitivity
+on:
+  push:
+    paths:
+      - "analysis/forest_macro_global/belongdead_saproxylic_scope_sensitivity.py"
+      - ".github/workflows/forest-belongdead-saproxylic-scope-sensitivity.yml"
+permissions:
+  contents: read
+jobs:
+  onepass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4
+      - run: OPENBLAS_NUM_THREADS=1 python analysis/forest_macro_global/belongdead_saproxylic_scope_sensitivity.py --test
+      - run: OPENBLAS_NUM_THREADS=1 python analysis/forest_macro_global/belongdead_saproxylic_scope_sensitivity.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: belongdead-saproxylic-scope
+          path: belongdead_saproxylic_scope_receipt.json
