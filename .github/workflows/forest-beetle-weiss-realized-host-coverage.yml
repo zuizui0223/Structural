@@ -1,0 +1,26 @@
+name: Forest beetle Weiss realized Ficus host coverage
+on:
+  push:
+    paths:
+      - "analysis/forest_macro_global/beetle_weiss_realized_host_coverage.py"
+      - "analysis/forest_macro_global/weiss_2024_named_ficus_positive_bait_projection.tsv"
+      - ".github/workflows/forest-beetle-weiss-realized-host-coverage.yml"
+permissions:
+  contents: read
+jobs:
+  onepass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python analysis/forest_macro_global/beetle_weiss_realized_host_coverage.py --test
+      - run: python analysis/forest_macro_global/beetle_weiss_realized_host_coverage.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weiss-realized-host-coverage
+          path: weiss_realized_host_coverage_receipt.json
