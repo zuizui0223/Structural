@@ -2,23 +2,11 @@ name: Forest Estonia rearing substrate admission
 on:
   push:
     paths:
-      - "analysis/forest_macro_global/estonia_rearing_substrate_admission.py"
       - ".github/workflows/forest-estonia-rearing-substrate-admission.yml"
 permissions:
   contents: read
 jobs:
-  source-only:
+  frozen-receipt:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: python -m pip install openpyxl==3.1.5
-      - run: python analysis/forest_macro_global/estonia_rearing_substrate_admission.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: estonia-rearing-substrate-receipt
-          path: estonia_rearing_substrate_receipt.json
+      - run: echo "Original source timeout and HTTP504; no further retry."

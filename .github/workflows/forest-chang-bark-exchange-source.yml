@@ -1,0 +1,24 @@
+name: Forest Chang bark exchange source and published contrast
+on:
+  push:
+    paths:
+      - "analysis/forest_macro_global/chang_bark_exchange_source_and_contrast.py"
+      - ".github/workflows/forest-chang-bark-exchange-source.yml"
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/chang_bark_exchange_source_and_contrast.py --test
+      - run: python analysis/forest_macro_global/chang_bark_exchange_source_and_contrast.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chang-bark-exchange-source
+          path: chang_bark_exchange_source_receipt.json
