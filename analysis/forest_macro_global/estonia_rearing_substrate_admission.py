@@ -8,7 +8,17 @@ from northern_repeat_stand_emend_admission import token,valid
 def main():
     r={"status":"SOURCE_INTAKE","new_effects_scored":0,"raw_rows_exported":False}
     try:
-        b=est_file("2_details_v2.xlsx",10499508)
+        # Exact publisher route and previously verified byte size/MD5.
+        # Prior source receipt stopped on read timeout before any schema.
+        # One separate bounded attempt, no alternative endpoint or version.
+        import urllib.request,urllib.parse,hashlib
+        u="https://zenodo.org/records/20348149/files/2_details_v2.xlsx?download=1"
+        req=urllib.request.Request(u,headers={"User-Agent":"Structural-forest-source-design-only/1.0"})
+        with urllib.request.urlopen(req,timeout=120) as z:
+            if z.status!=200 or urllib.parse.urlsplit(z.url).hostname!="zenodo.org":raise ValueError("source redirect or HTTP drift")
+            b=z.read(10499509)
+        if len(b)!=10499508 or hashlib.md5(b).hexdigest()!="9cfa2bca05fc2ad9df482466f1b67ed2":raise ValueError("source identity drift")
+        r["source_sha256"]=hashlib.sha256(b).hexdigest()
         w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=False,keep_links=False)
         it=w["2.4_beetle_detailed"].values;h=[token(x) for x in next(it)]
         r["header"]=h

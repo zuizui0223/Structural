@@ -1,0 +1,3 @@
+# Estonia rearing admission: transient read timeout (2026-12-06)
+
+Run 47625838561 job 146006970340 completed as SOURCE_OR_SCHEMA_STOP, TimeoutError: The read operation timed out, before any source schema or biology. This is not a failed ecological test or HTTP access denial. Retry the already publisher-verified exact v20348149 file 2_details_v2.xlsx once, unchanged 10499508 bytes and MD5 9cfa2bca05fc2ad9df482466f1b67ed2, increase transport timeout to 120 seconds. Do not change dataset, biological endpoint or eligibility; no fallback endpoint. If it fails, stop. Prior source and ecological results remain frozen.
