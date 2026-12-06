@@ -28,7 +28,7 @@ def contrast():
 def fetch(url,cap):
     u=urllib.parse.urlsplit(url)
     if u.scheme!="https" or u.hostname!="zenodo.org":raise ValueError("unexpected publisher route")
-    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Structural-public-source-audit/1.0"}),timeout=35) as f:
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Structural-public-source-audit/1.0"}),timeout=90) as f:
         if urllib.parse.urlsplit(f.url).hostname!="zenodo.org" or f.status!=200:raise ValueError("unexpected source redirect")
         b=f.read(cap+1)
     if len(b)>cap:raise ValueError("bounded download exceeded")
@@ -48,6 +48,7 @@ def main():
     r={"status":"SOURCE_INTAKE","new_species_level_effects_scored":0,"original_raw_rows_exported":False,
        "published_table_reaggregation":contrast(),"previous_ecological_scores_recomputed":False}
     try:
+        r['attempt_stage']='publisher_metadata'
         rec=json.loads(fetch("https://zenodo.org/api/records/"+RECORD,1000000))
         meta=rec["metadata"]
         if str(rec["id"])!=RECORD or "reciprocal bark exchange" not in meta["title"].lower() or "chang" not in str(meta.get("creators")).lower():
@@ -60,11 +61,13 @@ def main():
         for name,(_,md5) in FILES.items():
             f=files[name];n=int(f["size"])
             if not 0<n<=30000 or f["checksum"]!="md5:"+md5:raise ValueError("pinned checksum or size drift")
+            r['attempt_stage']='published_file:'+name
             b=fetch("https://zenodo.org/records/"+RECORD+"/files/"+urllib.parse.quote(name)+"?download=1",30000)
             if len(b)!=n or hashlib.md5(b).hexdigest()!=md5:raise ValueError("publisher file checksum or size mismatch")
             r["verified_files"][name]={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
             if name=="README.md":r["readme"]=b.decode("utf-8-sig")
             else:r["verified_files"][name]["schema"]=schema(b)
+        r['attempt_stage']='finished'
         r["status"]="ARCHIVE_SCHEMA_VERIFIED_NO_NEW_SPECIES_EFFECT"
     except Exception as e:r["status"]="SOURCE_OR_SCHEMA_STOP";r["reason"]=type(e).__name__+": "+str(e)[:600]
     pathlib.Path("chang_bark_exchange_source_receipt.json").write_text(json.dumps(r,indent=2,ensure_ascii=False))
