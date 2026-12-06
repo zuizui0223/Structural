@@ -1,0 +1,25 @@
+name: Forest Lettenmaier standalone positive host breadth partition
+on:
+  push:
+    paths:
+      - "analysis/forest_macro_global/lettenmaier_positive_host_breadth_partition.py"
+      - ".github/workflows/forest-lettenmaier-positive-host-breadth-partition.yml"
+permissions:
+  contents: read
+jobs:
+  onepass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4
+      - run: python analysis/forest_macro_global/lettenmaier_positive_host_breadth_partition.py --test
+      - run: python analysis/forest_macro_global/lettenmaier_positive_host_breadth_partition.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lettenmaier-positive-host-breadth
+          path: lettenmaier_positive_host_breadth_receipt.json
