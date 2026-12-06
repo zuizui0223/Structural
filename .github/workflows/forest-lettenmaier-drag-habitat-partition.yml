@@ -1,0 +1,26 @@
+name: Forest Lettenmaier Drag habitat partition
+on:
+  push:
+    paths:
+      - "analysis/forest_macro_global/lettenmaier_drag_habitat_partition.py"
+      - "analysis/forest_macro_global/drag_2022_habitat_hash_projection.tsv"
+      - ".github/workflows/forest-lettenmaier-drag-habitat-partition.yml"
+permissions:
+  contents: read
+jobs:
+  onepass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4
+      - run: python analysis/forest_macro_global/lettenmaier_drag_habitat_partition.py --test
+      - run: python analysis/forest_macro_global/lettenmaier_drag_habitat_partition.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lettenmaier-drag-habitat-partition
+          path: lettenmaier_drag_habitat_partition_receipt.json
