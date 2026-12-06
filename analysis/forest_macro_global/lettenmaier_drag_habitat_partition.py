@@ -136,7 +136,20 @@ if __name__=="__main__":
     else:
         r={"status":"SOURCE_INTAKE","analysis_type":"post_outcome_habitat_accounting","scope":"literal sap=1, numerical author totals concordant; code meaning not independently verified","raw_rows_exported":False,"wide_matrix_opened":False,"previous_outcome_readjudicated":False}
         try:
-            f,b,g=load(get_source(*M["raw"]),r)
+            # One transport-only retry after original 40s read timeout.
+            # Same exact published file, byte count, MD5, no alternate endpoint.
+            import urllib.request,urllib.parse
+            filename,size,digest=M["raw"]
+            url=f"https://zenodo.org/records/17337484/files/{filename}?download=1"
+            req=urllib.request.Request(url,headers={"User-Agent":"Structural-source-only-log-method-2026/1.0"})
+            with urllib.request.urlopen(req,timeout=90) as response:
+                if response.status!=200 or urllib.parse.urlsplit(response.url).hostname!="zenodo.org":
+                    raise ValueError("publisher response identity changed")
+                raw=response.read(size+1)
+            if len(raw)!=size or hashlib.md5(raw).hexdigest()!=digest:
+                raise ValueError("publisher file identity changed")
+            r["original_source_sha256"]=hashlib.sha256(raw).hexdigest()
+            f,b,g=load(raw,r)
             r["result"]=analyze(f,b,g)
             r["status"]="DESCRIPTIVE_HABITAT_ACCOUNTING_COMPLETE"
         except Exception as e:r["status"]="SOURCE_OR_SCHEMA_STOP";r["reason"]=type(e).__name__+": "+str(e)[:400]
