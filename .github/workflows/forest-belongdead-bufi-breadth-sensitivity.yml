@@ -1,0 +1,26 @@
+name: Forest BELongDead BU FI breadth code sensitivity
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - ".github/workflows/forest-belongdead-bufi-breadth-sensitivity.yml"
+permissions:
+  contents: read
+jobs:
+  onepass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/belongdead_bufi_breadth_sensitivity.py --test
+      - name: One fixed BU FI diagnostic
+        run: python analysis/forest_macro_global/belongdead_bufi_breadth_sensitivity.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: belongdead-bufi-breadth-aggregate
+          path: belongdead_bufi_breadth_receipt.json
+          if-no-files-found: error
