@@ -1,0 +1,147 @@
+{
+  "status": "STATIC_COHORT_PROVENANCE_AUDITED",
+  "archive_sha256": "42a0c2dc732e91506f7d23c28ab70dfea67d48c99b610a9b1f0bb7e2ab7623f2",
+  "pickle_static": {
+    "A_Abn.pickle": {
+      "bytes": 237737,
+      "explicit_globals": [],
+      "no_deserialization": true,
+      "opcodes": {
+        "APPENDS": 6,
+        "BINBYTES": 1,
+        "BINGET": 34,
+        "BININT": 8,
+        "BININT1": 29,
+        "BININT2": 2,
+        "BUILD": 11,
+        "EMPTY_DICT": 7,
+        "EMPTY_LIST": 7,
+        "EMPTY_TUPLE": 1,
+        "FRAME": 2,
+        "MARK": 21,
+        "MEMOIZE": 442,
+        "NEWFALSE": 10,
+        "NEWOBJ": 1,
+        "NEWTRUE": 5,
+        "NONE": 13,
+        "PROTO": 1,
+        "REDUCE": 17,
+        "SETITEM": 1,
+        "SETITEMS": 5,
+        "SHORT_BINBYTES": 4,
+        "SHORT_BINUNICODE": 354,
+        "STACK_GLOBAL": 11,
+        "STOP": 1,
+        "TUPLE": 10,
+        "TUPLE1": 12,
+        "TUPLE2": 6,
+        "TUPLE3": 12
+      },
+      "protocol": 4,
+      "sha256": "a3c4f77fc10059e8a5d7bf57331bf5ca37897133d9bda2f1265c65df1f98716d",
+      "stack_global_count": 11,
+      "stack_global_hints": [
+        "builtins.slice",
+        "numpy.core.multiarray._reconstruct",
+        "numpy.ndarray",
+        "pandas._libs.internals._unpickle_block",
+        "pandas.core.frame.DataFrame",
+        "pandas.core.indexes.base._new_Index",
+        "pandas.core.indexes.multi.MultiIndex",
+        "pandas.core.indexes.numeric.Int64Index",
+        "pandas.core.internals.managers.BlockManager"
+      ]
+    },
+    "P_Abn.pickle": {
+      "bytes": 88774,
+      "explicit_globals": [],
+      "no_deserialization": true,
+      "opcodes": {
+        "APPENDS": 6,
+        "BINBYTES": 1,
+        "BINGET": 34,
+        "BININT": 8,
+        "BININT1": 31,
+        "BUILD": 11,
+        "EMPTY_DICT": 7,
+        "EMPTY_LIST": 7,
+        "EMPTY_TUPLE": 1,
+        "FRAME": 2,
+        "MARK": 21,
+        "MEMOIZE": 253,
+        "NEWFALSE": 10,
+        "NEWOBJ": 1,
+        "NEWTRUE": 5,
+        "NONE": 13,
+        "PROTO": 1,
+        "REDUCE": 17,
+        "SETITEM": 1,
+        "SETITEMS": 5,
+        "SHORT_BINBYTES": 4,
+        "SHORT_BINUNICODE": 165,
+        "STACK_GLOBAL": 11,
+        "STOP": 1,
+        "TUPLE": 10,
+        "TUPLE1": 12,
+        "TUPLE2": 6,
+        "TUPLE3": 12
+      },
+      "protocol": 4,
+      "sha256": "f7827c6b1d647b6e550291c8b9d240aeb0cb362ca2ba615d09ddf04d81e1ed62",
+      "stack_global_count": 11,
+      "stack_global_hints": [
+        "builtins.slice",
+        "numpy.core.multiarray._reconstruct",
+        "numpy.ndarray",
+        "pandas._libs.internals._unpickle_block",
+        "pandas.core.frame.DataFrame",
+        "pandas.core.indexes.base._new_Index",
+        "pandas.core.indexes.multi.MultiIndex",
+        "pandas.core.indexes.numeric.Int64Index",
+        "pandas.core.internals.managers.BlockManager"
+      ]
+    }
+  },
+  "author_effort_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "author_effort_rounds": [
+    7,
+    9,
+    7,
+    9,
+    8,
+    10,
+    12,
+    9
+  ],
+  "author_site_count": 12,
+  "readme_permanent_only": true,
+  "readme_abundance_effort_normalized": true,
+  "author_code_sha256": {
+    "Fig_R5A.py": "7050eeb589278e2f383a939abd0a7319f03e910dea5eafa3cb96e17c01354b27",
+    "Functions.py": "197e594e0ed6fa43098e08c052d0da21cd6765bf03e12716b4b0db8153d55269",
+    "Table_S2.py": "d3803ce7dd0e7b529750bdc6a6dc679233e7654ba1826176b81c1ea5ea8cdc8f"
+  },
+  "author_full_matrix_usage": "Table_S2.py uses A_Abn columns indexed by Year for rarefaction; P_Abn also imported.",
+  "provenance": {
+    "run": 48483509058,
+    "job": 148936647779,
+    "commit": "860bdbcf90bf16c79dafa2812250c0fff7f47115",
+    "artifacts": [
+      {
+        "id": 16370794256,
+        "digest": "sha256:b073bdf7ef184e6ac69e2c0a025164e32d70749d0e99588f515ce9996e22f004",
+        "size": 5093
+      }
+    ],
+    "scope": "Actual job stdout; code excerpts retained in artifact; ZIP not independently replayed."
+  }
+}
