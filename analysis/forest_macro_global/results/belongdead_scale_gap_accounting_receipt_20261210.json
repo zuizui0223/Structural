@@ -1,0 +1,441 @@
+{
+  "analysis": "fixed retrospective exact scale accounting",
+  "anchor_checks": 41,
+  "draws": 128,
+  "fresh_confirmation": false,
+  "new_hypothesis_test": false,
+  "old_endpoint_readjudicated": false,
+  "raw_rows_exported": false,
+  "source": {
+    "affirmative_adults": 87517,
+    "complete_six_year_positive_logs": 268,
+    "physical_logs": 379,
+    "rows": 59850,
+    "source_hosts": [
+      "AH",
+      "BI",
+      "BU",
+      "DG",
+      "EI",
+      "ES",
+      "FI",
+      "HB",
+      "KB",
+      "KI",
+      "LA",
+      "LI",
+      "PA"
+    ]
+  },
+  "status": "EXACT_ACCOUNTING_COMPLETE",
+  "summary": {
+    "between_region_pair": {
+      "estimable_draws": 128,
+      "max": 0.14153208970988715,
+      "mean": -0.027566358887828026,
+      "min": -0.16366093561082667,
+      "negative": 85,
+      "positive": 43
+    },
+    "cross_contrast_change": {
+      "estimable_draws": 128,
+      "max": 0.11586627910969843,
+      "mean": -0.023080327631530992,
+      "min": -0.15538578720407975,
+      "negative": 88,
+      "positive": 40
+    },
+    "cross_pair_mass_change": {
+      "estimable_draws": 128,
+      "max": 0.018169121121860927,
+      "mean": 0.0018085494047913827,
+      "min": -0.012534548023159425,
+      "negative": 53,
+      "positive": 75
+    },
+    "cross_support_entry_exit": {
+      "estimable_draws": 128,
+      "max": 0.034656084656084656,
+      "mean": -0.006294580661088416,
+      "min": -0.06465986394557822,
+      "negative": 83,
+      "positive": 42
+    },
+    "identity_residual": {
+      "estimable_draws": 128,
+      "max": 5.551115123125783e-17,
+      "mean": 1.0618405026779909e-17,
+      "min": 0,
+      "negative": 0,
+      "positive": 0
+    },
+    "local_species_equal": {
+      "estimable_draws": 128,
+      "max": 0.3380952380952381,
+      "mean": 0.03703531332567446,
+      "min": -0.154875283446712,
+      "negative": 56,
+      "positive": 72
+    },
+    "local_species_vs_region_weights": {
+      "estimable_draws": 128,
+      "max": 0.14182310744810744,
+      "mean": -0.014629995762731473,
+      "min": -0.15309078047173286,
+      "negative": 78,
+      "positive": 50
+    },
+    "phase0_between_different_conditional": {
+      "estimable_draws": 128,
+      "max": 0.5320503588829247,
+      "mean": 0.4098069241264921,
+      "min": 0.28631981548232793,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase0_between_different_joint": {
+      "estimable_draws": 128,
+      "max": 0.2565384143815516,
+      "mean": 0.1647224425033297,
+      "min": 0.11122118709277143,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase0_between_mass": {
+      "estimable_draws": 128,
+      "max": 0.5511896418759163,
+      "mean": 0.40816049386473485,
+      "min": 0.2935876286259918,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase0_between_support_fraction": {
+      "estimable_draws": 128,
+      "max": 0.8333333333333334,
+      "mean": 0.6259307081825175,
+      "min": 0.42857142857142855,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase0_local_reference": {
+      "estimable_draws": 128,
+      "max": 0.6144345238095238,
+      "mean": 0.4455469339374539,
+      "min": 0.2673913043478261,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase0_within_matched_different_conditional": {
+      "estimable_draws": 128,
+      "max": 0.6181452126305067,
+      "mean": 0.45335426257327366,
+      "min": 0.27241347515947056,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase0_within_matched_different_joint": {
+      "estimable_draws": 128,
+      "max": 0.40756802721088436,
+      "mean": 0.2638245785977185,
+      "min": 0.1276868059476755,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase0_within_matched_mass": {
+      "estimable_draws": 128,
+      "max": 0.684188675470188,
+      "mean": 0.5405977896702271,
+      "min": 0.36903005491240787,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase0_within_matched_support_fraction": {
+      "estimable_draws": 128,
+      "max": 1,
+      "mean": 1,
+      "min": 1,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase0_within_other_different_conditional": {
+      "estimable_draws": 128,
+      "max": 0.6533333333333333,
+      "mean": 0.4055455510994742,
+      "min": 0,
+      "negative": 0,
+      "positive": 127
+    },
+    "phase0_within_other_different_joint": {
+      "estimable_draws": 128,
+      "max": 0.05014473830263304,
+      "mean": 0.023527537795259304,
+      "min": 0,
+      "negative": 0,
+      "positive": 127
+    },
+    "phase0_within_other_mass": {
+      "estimable_draws": 128,
+      "max": 0.09187056851530535,
+      "mean": 0.05124171646503803,
+      "min": 0.0163265306122449,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase0_within_other_support_fraction": {
+      "estimable_draws": 128,
+      "max": 0.5263157894736842,
+      "mean": 0.3563971931095177,
+      "min": 0.17391304347826086,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase1_between_different_conditional": {
+      "estimable_draws": 128,
+      "max": 0.6076750733949209,
+      "mean": 0.4181173638328915,
+      "min": 0.2833333333333333,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase1_between_different_joint": {
+      "estimable_draws": 128,
+      "max": 0.27349687349687346,
+      "mean": 0.1850737451345753,
+      "min": 0.06704260651629072,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase1_between_mass": {
+      "estimable_draws": 128,
+      "max": 0.5347588084430189,
+      "mean": 0.45143292324596457,
+      "min": 0.2735171261487051,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase1_between_support_fraction": {
+      "estimable_draws": 128,
+      "max": 0.8461538461538461,
+      "mean": 0.7181921773224412,
+      "min": 0.47368421052631576,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase1_local_reference": {
+      "estimable_draws": 128,
+      "max": 0.6492063492063492,
+      "mean": 0.48258224726312837,
+      "min": 0.2812169312169312,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase1_within_matched_different_conditional": {
+      "estimable_draws": 128,
+      "max": 0.6385802469135803,
+      "mean": 0.4794020203168786,
+      "min": 0.27025573192239855,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase1_within_matched_different_joint": {
+      "estimable_draws": 128,
+      "max": 0.37085865523365524,
+      "mean": 0.25489173150157696,
+      "min": 0.1327605265105265,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase1_within_matched_mass": {
+      "estimable_draws": 128,
+      "max": 0.7200083542188805,
+      "mean": 0.5253971869604481,
+      "min": 0.41337317653107125,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase1_within_matched_support_fraction": {
+      "estimable_draws": 128,
+      "max": 1,
+      "mean": 1,
+      "min": 1,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase1_within_other_different_conditional": {
+      "estimable_draws": 128,
+      "max": 0.8,
+      "mean": 0.39748200710603054,
+      "min": 0,
+      "negative": 0,
+      "positive": 124
+    },
+    "phase1_within_other_different_joint": {
+      "estimable_draws": 128,
+      "max": 0.030033416875522138,
+      "mean": 0.010220561418962533,
+      "min": 0,
+      "negative": 0,
+      "positive": 124
+    },
+    "phase1_within_other_mass": {
+      "estimable_draws": 128,
+      "max": 0.0554037629037629,
+      "mean": 0.023169889793587257,
+      "min": 0.006020214353547687,
+      "negative": 0,
+      "positive": 128
+    },
+    "phase1_within_other_support_fraction": {
+      "estimable_draws": 128,
+      "max": 0.4166666666666667,
+      "mean": 0.231833927723061,
+      "min": 0.1111111111111111,
+      "negative": 0,
+      "positive": 128
+    },
+    "pooled": {
+      "estimable_draws": 128,
+      "max": 0.2504855144855145,
+      "mean": -0.036567049969830276,
+      "min": -0.17777628116637403,
+      "negative": 88,
+      "positive": 40
+    },
+    "pooled_locally_supported": {
+      "estimable_draws": 128,
+      "max": 0.259007659007659,
+      "mean": -0.0018885208411927156,
+      "min": -0.15276514646262546,
+      "negative": 71,
+      "positive": 57
+    },
+    "pooled_minus_regional": {
+      "estimable_draws": 128,
+      "max": 0.1466050206160563,
+      "mean": -0.08823235905823622,
+      "min": -0.3868706220679905,
+      "negative": 106,
+      "positive": 22
+    },
+    "pooled_only_eligibility": {
+      "estimable_draws": 128,
+      "max": 0.09957041926082173,
+      "mean": -0.034678529128637565,
+      "min": -0.2577558479532164,
+      "negative": 97,
+      "positive": 31
+    },
+    "regional_AEW": {
+      "estimable_draws": 128,
+      "max": 0.5111111111111111,
+      "mean": 0.08838591144580728,
+      "min": -0.3375,
+      "negative": 41,
+      "positive": 86
+    },
+    "regional_HEW": {
+      "estimable_draws": 128,
+      "max": 0.6666666666666666,
+      "mean": 0.028434397014196124,
+      "min": -0.5583333333333333,
+      "negative": 58,
+      "positive": 70
+    },
+    "regional_SEW": {
+      "estimable_draws": 128,
+      "max": 0.28717948717948716,
+      "mean": 0.0381756188052144,
+      "min": -0.1238095238095238,
+      "negative": 65,
+      "positive": 63
+    },
+    "regional_equal": {
+      "estimable_draws": 128,
+      "max": 0.2913614163614163,
+      "mean": 0.051665309088405935,
+      "min": -0.17959183673469387,
+      "negative": 40,
+      "positive": 88
+    },
+    "shared_AEW": {
+      "estimable_draws": 128,
+      "max": 12,
+      "mean": 6.8828125,
+      "min": 2,
+      "negative": 0,
+      "positive": 128
+    },
+    "shared_HEW": {
+      "estimable_draws": 128,
+      "max": 13,
+      "mean": 6.8046875,
+      "min": 2,
+      "negative": 0,
+      "positive": 128
+    },
+    "shared_SEW": {
+      "estimable_draws": 128,
+      "max": 17,
+      "mean": 13.5859375,
+      "min": 10,
+      "negative": 0,
+      "positive": 128
+    },
+    "shared_local_incidence": {
+      "estimable_draws": 128,
+      "max": 37,
+      "mean": 27.2734375,
+      "min": 18,
+      "negative": 0,
+      "positive": 128
+    },
+    "shared_locally_supported": {
+      "estimable_draws": 128,
+      "max": 27,
+      "mean": 20.7734375,
+      "min": 14,
+      "negative": 0,
+      "positive": 128
+    },
+    "shared_pooled": {
+      "estimable_draws": 128,
+      "max": 42,
+      "mean": 30.96875,
+      "min": 25,
+      "negative": 0,
+      "positive": 128
+    },
+    "shared_pooled_only": {
+      "estimable_draws": 128,
+      "max": 16,
+      "mean": 10.1953125,
+      "min": 4,
+      "negative": 0,
+      "positive": 128
+    },
+    "shared_pooled_only_fraction": {
+      "estimable_draws": 128,
+      "max": 0.48484848484848486,
+      "mean": 0.32873426130929495,
+      "min": 0.14814814814814814,
+      "negative": 0,
+      "positive": 128
+    },
+    "within_matched_region_pair": {
+      "estimable_draws": 128,
+      "max": 0.02034646181705005,
+      "mean": -0.002936331389228192,
+      "min": -0.017634457809896403,
+      "negative": 91,
+      "positive": 37
+    },
+    "within_other_region_pair": {
+      "estimable_draws": 128,
+      "max": 0.017590288640708805,
+      "mean": -0.008421143889810953,
+      "min": -0.04897028897028897,
+      "negative": 98,
+      "positive": 30
+    }
+  }
+}
