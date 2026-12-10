@@ -17,10 +17,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: python analysis/forest_macro_global/belongdead_cross_experiment_breadth.py --test
-      - name: One fixed retrospective comparison
-        run: python analysis/forest_macro_global/belongdead_cross_experiment_breadth.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: belongdead-cross-experiment-breadth-aggregate
-          path: belongdead_cross_experiment_breadth_receipt.json
-          if-no-files-found: error
+      # Empirical run 48475832116 consumed; both panels stopped without scores.
