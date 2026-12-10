@@ -12,6 +12,10 @@ def arm(s):
     if z in {"control","c","hq_control","helianthella_control","with_hq","hq_present","present","unmanipulated","control_plot"}:return "C"
     if z in {"removal","r","treatment","flower_removal","hq_removal","helianthella_removal","no_hq","without_hq","hq_removed","removed","removal_plot","experimental"}:return "T"
     raise ValueError("unknown explicit treatment label "+repr(s))
+def week(s):
+    m=re.fullmatch(r"(?:week\s+)?([123])",s.strip().casefold())
+    if not m:raise ValueError("unknown week label "+repr(s))
+    return int(m.group(1))
 def integer(s):
     x=float(s)
     if not math.isfinite(x) or x<0 or x!=int(x):raise ValueError("invalid integer count")
@@ -24,7 +28,7 @@ def intake(vtext,ftext,r):
     r["literal_treatment_labels"]=sorted({x["treatment"] for x in v})
     plot={};pairs=co.defaultdict(dict);records=co.defaultdict(co.Counter);ses=co.defaultdict(set);total=co.Counter();taxa=set();labels=co.defaultdict(set)
     for x in v:
-        pair=int(x["R1_pairs"]);p=int(x["R1_plots"]);w=int(x["week"]);a=arm(x["treatment"])
+        pair=int(x["R1_pairs"]);p=int(x["R1_plots"]);w=week(x["week"]);a=arm(x["treatment"])
         if w not in {1,2,3} or pair not in range(1,11) or p not in range(1,21):raise ValueError("site/week key")
         if p in plot and plot[p]!=(pair,a):raise ValueError("plot mapping collision")
         plot[p]=(pair,a)
@@ -49,7 +53,7 @@ def intake(vtext,ftext,r):
     if not f or not {"R1_pairs","R1_plots","week","treatment","plant","num_flowers"}<=set(f[0]):raise ValueError("flower census schema")
     fs=co.defaultdict(list)
     for x in f:
-        pair,p,w,a=int(x["R1_pairs"]),int(x["R1_plots"]),int(x["week"]),arm(x["treatment"])
+        pair,p,w,a=int(x["R1_pairs"]),int(x["R1_plots"]),week(x["week"]),arm(x["treatment"])
         if p not in plot or plot[p]!=(pair,a) or w not in {1,2,3}:raise ValueError("census plot identity")
         z=label(x["plant"]);n=integer(x["num_flowers"]);fs[pair,w,a,z].append(n)
     cv=co.Counter();vv=co.Counter()
@@ -110,6 +114,7 @@ def evaluate(records):
     loo=[merge_rows([x for x in rows if x["pair"]!=p])["compensation"] for p in range(1,11)]
     return {"aggregate":z,"pairs":rows,"weeks":w,"positive_G_pairs":sum(x["G"]>0 for x in rows),"negative_total_pairs":sum(x["net"]<0 for x in rows),"leave_one_pair_out_compensation_range":[min(loo),max(loo)],"sharp_null_references":{"remaining_visits":exact_flip([x["G"] for x in rows]),"total_visits":exact_flip([x["net"] for x in rows])}}
 def tests():
+    assert week('week 1')==1 and week('3')==3
     q=contrast(co.Counter({(H,"a"):10,("p","a"):3,("p","b"):2}),co.Counter({("p","a"):6,("p","c"):2}))
     assert q["L"]==10 and q["G"]==3 and q["net"]==-7
     assert q["groups"]["control_focal_user"]["G"]==3 and q["groups"]["other_control_visitor"]["G"]==-2 and q["groups"]["treatment_only"]["G"]==2
