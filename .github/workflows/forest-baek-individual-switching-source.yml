@@ -1,0 +1,26 @@
+name: Forest Baek individual switching source
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - '.github/workflows/forest-baek-individual-switching-source.yml'
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/baek_individual_switching_source.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baek-individual-switching-source
+          path: baek_individual_switching_source_receipt.json
+          if-no-files-found: error
