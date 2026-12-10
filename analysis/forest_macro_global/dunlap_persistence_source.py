@@ -21,8 +21,8 @@ def main():
                 sheets=[]
                 for s in w.worksheets:
                     # First row only, never data rows. Dimensions may include formatting.
-                    h=list(next(s.iter_rows(min_row=1,max_row=1,max_col=min(s.max_column,150),values_only=True)))
-                    sheets.append({"name":s.title,"max_row":s.max_row,"max_column":s.max_column,"first_row":h})
+                    h=list(next(s.iter_rows(min_row=1,max_row=1,max_col=min(s.max_column or 1,150),values_only=True),()))
+                    sheets.append({"name":s.title,"max_row":s.max_row,"max_column":s.max_column,"first_row":h,"empty_first_row":not any(x is not None for x in h)})
                 r["workbooks"].append({**f,"url":url,"sha256":hashlib.sha256(b).hexdigest(),"sheets":sheets,"status":"VERIFIED"})
             except Exception as e:r["workbooks"].append({**f,"status":"STOP","reason":type(e).__name__+": "+str(e)[:300]})
         r["status"]="SOURCE_SCHEMA_COMPLETE"
