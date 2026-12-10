@@ -1,0 +1,355 @@
+{
+  "analysis": "exact source schema only",
+  "files": [
+    {
+      "name": "hq.visitation.data.final.csv",
+      "id": "nqku6",
+      "sha256": "58f7ffd1db935371e2d5ed2898efd664040b803ab0ec53168a0b225bcb84cd0b",
+      "bytes": 232729,
+      "status": "VERIFIED",
+      "header": "num,date,week,hq.flower_period,start_time,R1_pairs,R1_plots,treatment,plant,pollinator,num_total_visits,phenology.time"
+    },
+    {
+      "name": "hq.flower.data.final.csv",
+      "id": "gp532",
+      "sha256": "9b17bb5b2515e0f4cc15e364ad462240d0cd19a7f45fa2570864c03e4715f014",
+      "bytes": 19616,
+      "status": "VERIFIED",
+      "header": "num,date_m_d_yr,week,hq.flower_period,R1_pairs,R1_plots,treatment,plant,num_flowers,phenology.time"
+    },
+    {
+      "name": "Helianthella_MS_visitation_metadata.txt",
+      "id": "fve9q",
+      "sha256": "cea879a2abb083328289ef6d469800dab4ae19ba3ef58d452e2673f144a46ab6",
+      "bytes": 2246,
+      "status": "VERIFIED",
+      "metadata": "Metadata for the Manuscript: \r\nRemoving flowers of a generalist plant changes pollinator visitation, composition, and interaction network structure.\r\nAuthors: Justin A. Bain1,2,3, Rachel G. Dickson3,4, Andrea M. Gruver1,2, Paul J. CaraDonna1,2,3\r\n1Negaunee Institute for Plant Conservation Science and Action, Chicago Botanic Garden, Glencoe, IL, USA\r\n2Plant Biology and Conservation, Northwestern University, Evanston, IL, USA\r\n3Rocky Mountain Biological Laboratory, Crested Butte, CO, USA\r\n4 Division of Biological Sciences, University of Montana, Missoula, MT, USA\r\n\r\nThis dataset was collected by Justin A. Bain, Rachel G. Dickson, and Paul J. CaraDonna at the Rocky Mountain Biological Laboratory in Gothic, CO in 2017. The dataset contains records of plant-pollinator interactions in plots that contain Helianthella quinquenervis and plots where Helianthella was removed. There were 20 paired plots (10 removal and 10 control plots). Observations were paired (by J.A.B and R.G.D) and each plot was observed for 15 minutes. An interaction was recorded when a floral visitor contacted the reproductive structures of the plant.\r\n\t- Columns\r\n\t\tnum: a unique idenitfying number for each row\r\n\t\tdate: the day the observation occurred\r\n\t\tweek: the week of the experiment\r\n\t\thq.flower_period: the phenological period for Helianthella quinquenervis. The three weeks of the experiment correspond to the pre-peak, peak, and post-peak flowering periods for Helianthella respectively.\r\n\t\tstart_time: time of observation; observations lasted for 15 minutes.\r\n\t\tR1_pairs: the identity of the pair (1 -10). Each pair consists of one control plot and one flower removal plot. \r\n\t\tR1_plots: the identity of the plot (1 - 20). \r\n\t\tteatment: identifies whether the plot was assigned to being a control plot or a Helianthella flower removal plot (factor)\r\n\t\tplant: The species of plant visited by a floral visitor (factor)\r\n\t\tpollinator: The species name (or morphospecies name) of the floral visitor (factor)\r\n\t\tnum_total_visits: the total number of visits to a flower by a flower visiting insect per observation period (numeric)\r\n\t\tphenology.time: A column that combines \"week\" and \"hq.flower_period\" into one column for analysis and plotting purposes. \r\n\r\n\r\n"
+    },
+    {
+      "name": "Helianthella_MS_flower_metadata.txt",
+      "id": "4gszx",
+      "sha256": "1034d9d740e7e3d67127e0393201df43d6972ec1957d768141b7fd50380feaec",
+      "bytes": 2008,
+      "status": "VERIFIED",
+      "metadata": "Flower Survey Metadata for the Manuscript: \r\nRemoving flowers of a generalist plant changes pollinator visitation, composition, and interaction network structure.\r\nAuthors: Justin A. Bain1,2,3, Rachel G. Dickson3,4, Andrea M. Gruver1,2, Paul J. CaraDonna1,2,3\r\n1Negaunee Institute for Plant Conservation Science and Action, Chicago Botanic Garden, Glencoe, IL, USA\r\n2Plant Biology and Conservation, Northwestern University, Evanston, IL, USA\r\n3Rocky Mountain Biological Laboratory, Crested Butte, CO, USA\r\n4 Division of Biological Sciences, University of Montana, Missoula, MT, USA\r\n\r\nThis dataset was collected by Justin A. Bain, Rachel G. Dickson, and Paul J. CaraDonna at the Rocky Mountain Biological Laboratory in Gothic, CO in 2017. The dataset contains records of plant-pollinator interactions in plots that contain Helianthella quinquenervis and plots where Helianthella was removed. There were 20 paired plots (10 removal and 10 control plots). Observations were paired (by J.A.B and R.G.D) and each plot was observed for 15 minutes. An interaction was recorded when a floral visitor contacted the reproductive structures of the plant.\r\n\r\nColumns\r\nnum: A unique idenitfying number for each row\r\ndate_m_d_yr: The day the observation occurred in the format of month_day_year\r\nhq.flower_period: The phenological period for Helianthella quinquenervis. The three weeks of the experiment correspond to the pre-peak, peak, and post-peak flowering periods for Helianthella respectively.\r\nR1_pairs: The identity of the pair (1 -10). Each pair consists of one control plot and one flower removal plot.\r\nR1_plots: The identity of the plot (1 - 20). \r\ntreatment: Identifies whether the plot was assigned to being a control plot or a Helianthella flower removal plot (factor)\r\nplant: The species of plant (factor)\r\nnum_flowers: The total number of flowers for a given species in a plot.\r\nphenology.time: A column that combines \"week\" and \"hq.flower_period\" into one column for analysis and plotting purposes.  \r\n"
+    },
+    {
+      "name": "Helianthella_MS_Visitation_Analyses_Final.Rmd",
+      "id": "es987",
+      "sha256": "9d9a942999c3c25435d1f35b92bb23606b7ecfec826a5d919046702cefe9fb33",
+      "bytes": 16521,
+      "status": "VERIFIED",
+      "code_method_lines": [
+        [
+          2,
+          "title: \"Helianthella MS Visitation Analyses\""
+        ],
+        [
+          7,
+          "This is the finalized version of the Helianthella code for publication."
+        ],
+        [
+          9,
+          "Visitation rate code for:"
+        ],
+        [
+          11,
+          "\"Removing flowers of a generalist plant changes pollinator visitation, composition, and interaction network structure.\""
+        ],
+        [
+          30,
+          "# read in visitation data"
+        ],
+        [
+          31,
+          "hq.vis.data <- read_csv(\"C:/Users/justi/OneDrive/Science/Project Helianthella/Data & Scripts/Data Files/hq.visitation.data.final.csv\") "
+        ],
+        [
+          33,
+          "# read in weekly flower count data"
+        ],
+        [
+          34,
+          "hq.flw.data <- read_csv(\"C:/Users/justi/OneDrive/Science/Project Helianthella/Data & Scripts/Data Files/hq.flower.data.final.csv\")"
+        ],
+        [
+          42,
+          "# Make a list of plants that were visited in each plot in each week from visitation data"
+        ],
+        [
+          45,
+          "  dplyr::group_by(phenology.time, R1_plots, treatment, plant, "
+        ],
+        [
+          46,
+          "                  R1_pairs, start_time, date) %>%"
+        ],
+        [
+          47,
+          "  dplyr::summarize(plant.visit.sum = sum(num_total_visits))"
+        ],
+        [
+          50,
+          "# Join plant list with weekly flower count data: this will drop any plant species counted but not visited."
+        ],
+        [
+          59,
+          " Analysis: Does Helianthella Flower Removal Influence Pollinator Visitation Rates?"
+        ],
+        [
+          61,
+          "# 1. Community Level Visitation Analysis: overall community level analysis of the effect of helianthella flower removal on visitiation rates"
+        ],
+        [
+          64,
+          "# prepare data: calculate visitation rate per each plant species x plot x week x date"
+        ],
+        [
+          67,
+          "  dplyr::group_by(phenology.time, hq.flower_period, R1_plots, R1_pairs, treatment, date) %>%"
+        ],
+        [
+          73,
+          "                               levels = c(\"pre-peak (week 1)\", \"peak (week 2)\", \"post-peak (week 3)\"))"
+        ],
+        [
+          77,
+          "## Run model: linear mixed effects model (lmer) with pair_number (to account for spatial proximity of paired plots) and date (to account for repeated sampling) as random effects."
+        ],
+        [
+          82,
+          "hq.comm.visitation.mod <- lme4::lmer(log(mean.plant.vis.rate) ~ treatment * phenology.time "
+        ],
+        [
+          83,
+          "                                          + (1|date) + (1|R1_pairs) + (1|R1_pairs:R1_plots), data = hq.flw.data.analysis)"
+        ],
+        [
+          86,
+          "plot(residuals(hq.comm.visitation.mod) ~ fitted(hq.comm.visitation.mod)); abline(h = 0)"
+        ],
+        [
+          90,
+          "#car::Anova(hq.comm.visitation.mod.rev1, test.statistic=c(\"F\"), type = 3) "
+        ],
+        [
+          91,
+          "car::Anova(hq.comm.visitation.mod, test.statistic=c(\"F\"), type = 2) "
+        ],
+        [
+          97,
+          "  dplyr::group_by(treatment,phenology.time) %>%"
+        ],
+        [
+          106,
+          "                               levels = c(\"pre-peak (week 1)\", \"peak (week 2)\", \"post-peak (week 3)\"))"
+        ],
+        [
+          125,
+          "# Community-level Visitation Plots"
+        ],
+        [
+          127,
+          "# week "
+        ],
+        [
+          128,
+          "vis.week <- ggplot(hq.flw.data.analysis, aes(x = treatment, "
+        ],
+        [
+          130,
+          "                                             col = treatment,"
+        ],
+        [
+          131,
+          "                                             fill = treatment)) +"
+        ],
+        [
+          137,
+          "             aes(x=treatment, y=log(mean.vis),"
+        ],
+        [
+          138,
+          "                 colour=factor(treatment),"
+        ],
+        [
+          139,
+          "                 fill=factor(treatment)),"
+        ],
+        [
+          152,
+          "vis.week"
+        ],
+        [
+          156,
+          "# 2. Helianthella Interaction Omission Analysis: overall community level analysis of visitation, but with all Helianthella visits and flower counts removed from control plots"
+        ],
+        [
+          158,
+          "## Prepare data: calculate visitation rate per each species x plot x week x date"
+        ],
+        [
+          161,
+          "#filter out (remove) all visits to helianthella (which are only in the control plots)"
+        ],
+        [
+          163,
+          "  dplyr::filter(plant != \"helianthella_quinquenervis\") %>% "
+        ],
+        [
+          165,
+          "  dplyr::group_by(phenology.time, R1_plots, R1_pairs, treatment, date) %>%"
+        ],
+        [
+          169,
+          "                               levels = c(\"pre-peak (week 1)\", \"peak (week 2)\", \"post-peak (week 3)\"))"
+        ],
+        [
+          173,
+          "## Run linear mixed effects model with plot pair and date as random effects (see first analysis for details)"
+        ],
+        [
+          176,
+          "hq.omit.comm.visitation.mod <- lme4::lmer(log(mean.plant.vis.rate) ~ treatment * phenology.time + (1|date) + (1|R1_pairs) + (1|R1_pairs:R1_plots), data = hq.omit.flw.data.analysis)"
+        ],
+        [
+          179,
+          "plot(residuals(hq.omit.comm.visitation.mod) ~ fitted(hq.omit.comm.visitation.mod)); abline(h = 0)"
+        ],
+        [
+          181,
+          "car::Anova(hq.omit.comm.visitation.mod, test.statistic=c(\"F\"), type = 3) "
+        ],
+        [
+          182,
+          "#car::Anova(hq.omit.comm.visitation.mod, test.statistic=c(\"F\"), type = 2) "
+        ],
+        [
+          187,
+          "phia::testInteractions(hq.omit.comm.visitation.mod, fixed=\"week\", across=\"treatment\", pairwise=\"treatment\", adjustment=\"BH\")"
+        ],
+        [
+          192,
+          "# Visitation differences across treatment and week"
+        ],
+        [
+          194,
+          "  dplyr::group_by(treatment,phenology.time) %>%"
+        ],
+        [
+          203,
+          "                               levels = c(\"pre-peak (week 1)\", \"peak (week 2)\", \"post-peak (week 3)\"))"
+        ],
+        [
+          209,
+          "# week"
+        ],
+        [
+          210,
+          "hq.omit.vis.week <- ggplot(hq.omit.flw.data.analysis, "
+        ],
+        [
+          211,
+          "                           aes(x = treatment,"
+        ],
+        [
+          213,
+          "                                             col = treatment,"
+        ],
+        [
+          214,
+          "                                             fill = treatment)) +"
+        ],
+        [
+          220,
+          "             aes(x=treatment, y=log(mean),"
+        ],
+        [
+          221,
+          "                 colour=factor(treatment),"
+        ],
+        [
+          222,
+          "                 fill=factor(treatment)),"
+        ],
+        [
+          230,
+          "  ggtitle(~italic(Helianthella)~'interaction omission') +"
+        ],
+        [
+          234,
+          "hq.omit.vis.week"
+        ],
+        [
+          240,
+          "# 3. Potentilla: species-specific visitation effects of Helianthella flower removal"
+        ],
+        [
+          242,
+          "## Prepare data: calculate visitation rate per each species x plot x week x date"
+        ],
+        [
+          245,
+          "#look only at Potentilla visitation rates"
+        ],
+        [
+          247,
+          "  dplyr::filter(plant == \"potentilla_pulcherrima\") %>% "
+        ],
+        [
+          251,
+          "  dplyr::group_by(phenology.time, R1_plots, R1_pairs, treatment, date) %>%"
+        ],
+        [
+          255,
+          "                               levels = c(\"pre-peak (week 1)\", \"peak (week 2)\", \"post-peak (week 3)\"))"
+        ],
+        [
+          258,
+          "## Run linear mixed effects model with plot pair and date as random effects (see first analysis for details)"
+        ],
+        [
+          261,
+          "# The difference is the nested pair_number:plot random effect"
+        ],
+        [
+          262,
+          "popu.visitation.mod <- lme4::lmer(log(mean.plant.vis.rate) ~ treatment * phenology.time + (1|date)+ (1|R1_pairs) + (1|R1_pairs:R1_plots), data = popu.flw.data.analysis)"
+        ],
+        [
+          264,
+          "plot(residuals(popu.visitation.mod) ~ fitted(popu.visitation.mod)); abline(h = 0)"
+        ],
+        [
+          266,
+          "car::Anova(popu.visitation.mod, test.statistic=c(\"F\"), type = 2) "
+        ],
+        [
+          267,
+          "#car::Anova(popu.visitation.mod, test.statistic=c(\"F\"), type = 3) "
+        ],
+        [
+          274,
+          "# Visitation differences across treatment and week"
+        ],
+        [
+          276,
+          "  dplyr::group_by(treatment,phenology.time) %>%"
+        ],
+        [
+          285,
+          "                               levels = c(\"pre-peak (week 1)\", \"peak (week 2)\", \"post-peak (week 3)\"))"
+        ]
+      ]
+    }
+  ],
+  "model_fits": 0,
+  "provenance": {
+    "run": 48577806966,
+    "job": 149262960903,
+    "commit": "c938ae226d317108aeb63294c5e50e2b806eb4a5",
+    "artifact_id": 16418384865,
+    "artifact_sha256": "06937357e6e561943ddb5c495ea1e307b1bc88d8b78121d6277569a80d973d78",
+    "scope": "Actual job log; archive not independently replayed"
+  }
+}
