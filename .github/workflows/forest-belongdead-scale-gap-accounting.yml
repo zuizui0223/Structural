@@ -17,10 +17,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: python analysis/forest_macro_global/belongdead_scale_gap_accounting.py --test
-      - name: Reconstruct the fixed scale gap once
-        run: python analysis/forest_macro_global/belongdead_scale_gap_accounting.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: belongdead-scale-gap-accounting-aggregate
-          path: belongdead_scale_gap_accounting_receipt.json
-          if-no-files-found: error
+      # Empirical run 48476955646 consumed; immutable aggregate receipt committed.
