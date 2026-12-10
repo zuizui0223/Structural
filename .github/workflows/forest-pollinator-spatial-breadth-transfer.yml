@@ -18,10 +18,4 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install numpy==2.2.6 pandas==2.2.3
       - run: python analysis/forest_macro_global/pollinator_spatial_breadth_transfer.py --test
-      - name: Score fixed annual and seasonal contexts once
-        run: python -u analysis/forest_macro_global/pollinator_spatial_breadth_transfer.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pollinator-spatial-breadth-aggregate
-          path: pollinator_spatial_breadth_receipt.json
-          if-no-files-found: error
+      # Empirical run 48481371241 consumed; immutable aggregate and support boundaries recorded.
