@@ -1,0 +1,26 @@
+name: Forest Bain session-window diagnosis
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - '.github/workflows/forest-bain-session-window.yml'
+permissions:
+  contents: read
+jobs:
+  bounded-diagnosis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/bain_session_window.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bain-session-window
+          path: bain_session_window_receipt.json
+          if-no-files-found: error
