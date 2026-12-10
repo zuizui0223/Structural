@@ -1,0 +1,58 @@
+{
+  "analysis": "one fixed held-site resource-loss by alternative flower fraction",
+  "endpoint": "recorded annual link re-detection",
+  "feature_names": [
+    "visitor_initial",
+    "local_degree",
+    "donor_degree",
+    "donor_sites",
+    "alternative_count",
+    "local_partner_flower_initial",
+    "total_flower_initial",
+    "total_flower_next",
+    "plant_richness_initial",
+    "plant_richness_next",
+    "gain",
+    "loss",
+    "alternative_fraction",
+    "year_index",
+    "next_effort"
+  ],
+  "fresh_confirmation": false,
+  "matrix_schema": {
+    "plant_column_levels": [
+      "Site_ID",
+      "Year"
+    ],
+    "plant_index_levels": 1,
+    "plant_shape": [
+      111,
+      96
+    ],
+    "visitor_column_levels": [
+      "Site_ID",
+      "Year"
+    ],
+    "visitor_index_levels": 1,
+    "visitor_shape": [
+      300,
+      96
+    ]
+  },
+  "reason": "ValueError: validation key missing",
+  "source_rows_exported": false,
+  "status": "SOURCE_OR_MODEL_STOP",
+  "provenance": {
+    "run": 48483984493,
+    "job": 148938198183,
+    "commit": "4854966453088c5045da0f5737070a7e271a6ee7",
+    "artifacts": [
+      {
+        "id": 16371727579,
+        "digest": "sha256:f93e8f966fae7832282f46f51f6a0f362c683d8bdc2eca5a4fde581c90af5080",
+        "size": 626
+      }
+    ],
+    "scope": "Actual logged aggregate and artifact metadata; ZIP not independently replayed. No fitted model or ecological direction."
+  }
+}
