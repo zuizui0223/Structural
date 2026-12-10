@@ -1,0 +1,25 @@
+name: Forest regional resource full cohort gate
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - ".github/workflows/forest-regional-resource-full-cohort-gate.yml"
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/regional_resource_full_cohort_gate.py --test
+      - run: python analysis/forest_macro_global/regional_resource_full_cohort_gate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional-resource-full-cohort-gate
+          path: regional_resource_full_cohort_receipt.json
+          if-no-files-found: error
