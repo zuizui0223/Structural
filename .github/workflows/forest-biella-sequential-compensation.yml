@@ -1,0 +1,26 @@
+name: Forest Biella sequential compensation
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - '.github/workflows/forest-biella-sequential-compensation.yml'
+permissions:
+  contents: read
+jobs:
+  fixed-accounting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/biella_sequential_compensation.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biella-sequential-compensation
+          path: biella_sequential_compensation_receipt.json
+          if-no-files-found: error

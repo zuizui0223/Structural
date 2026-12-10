@@ -1,0 +1,25 @@
+name: Forest Biella 2019 plant compensation
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - '.github/workflows/forest-biella-2019-plant-compensation.yml'
+permissions:
+  contents: read
+jobs:
+  fixed-accounting-phase-label-repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/biella_2019_plant_compensation.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biella-2019-plant-compensation
+          path: biella_2019_plant_compensation_receipt.json

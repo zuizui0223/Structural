@@ -1,0 +1,12 @@
+name: Forest beetle Jonsell independent decay-age source
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-beetle-jonsell-age-crosssection-source.yml"
+permissions:
+  contents: read
+jobs:
+  frozen-receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Original Jonsell file access returned HTTP401 in run 47506698646; no retry."

@@ -1,0 +1,425 @@
+{
+  "analysis": "Leimberger marked-individual source-only admission",
+  "code_record": {
+    "doi": "10.5281/zenodo.7935036",
+    "files": [
+      {
+        "checksum": "md5:107bfcc06117498aaee93d7c01fab5ba",
+        "key": "kleimberger/hummingbird-persistence-v1.0.0.zip",
+        "links": {
+          "self": "https://zenodo.org/api/records/7935036/files/kleimberger/hummingbird-persistence-v1.0.0.zip/content"
+        },
+        "size": 7968135
+      }
+    ],
+    "title": "kleimberger/hummingbird-persistence: v1.0.0"
+  },
+  "dataset_metadata": {
+    "identifier": "doi:10.5061/dryad.jwstqjqbh",
+    "links": {
+      "curies": [
+        {
+          "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+          "name": "stash",
+          "templated": "true"
+        }
+      ],
+      "self": {
+        "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+      },
+      "stash:download": {
+        "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh/download"
+      },
+      "stash:version": {
+        "href": "/api/v2/versions/233582"
+      },
+      "stash:versions": {
+        "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh/versions"
+      }
+    },
+    "title": "Tropical plant–hummingbird interactions withstand short-term experimental removal of a common flowering plant",
+    "versionNumber": 5
+  },
+  "doi": "10.5061/dryad.jwstqjqbh",
+  "files": {
+    "Camera_visitation_rates_marked_birds.csv": {
+      "reason": "HTTPError: HTTP Error 403: Forbidden",
+      "status": "SOURCE_STOP"
+    },
+    "README.md": {
+      "reason": "HTTPError: HTTP Error 403: Forbidden",
+      "status": "SOURCE_STOP"
+    }
+  },
+  "model_fits": 0,
+  "published_files": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277263"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277263/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "0e2cedc3fa4fb872b1e9b7630a43e2beb5ade47175a913f2bf19f0d0bcfc61b6",
+      "digestType": "sha-256",
+      "path": "Camera_visit_durations.csv",
+      "size": 43462
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277261"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277261/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "b742601c3551655bd6a3beaaf29b0e3d6408d394a0fd01ae1522d0f0b3ecc7fb",
+      "digestType": "sha-256",
+      "path": "Camera_visitation_rates_marked_birds.csv",
+      "size": 52643
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277265"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277265/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "5672825317294ad1e22b234676c57aeac6a0457663fe74ce59c621a909191f5e",
+      "digestType": "sha-256",
+      "path": "Camera_visitation_rates.csv",
+      "size": 104589
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277267"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277267/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "44c69e8ccca2b3724fc2836694627662bf840cc1430b7d0fcde74772a22e1e3b",
+      "digestType": "sha-256",
+      "path": "Capture_morphological_measurements.csv",
+      "size": 190453
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277271"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277271/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "44de66d131f7aaa3c895ad9fdcba8705c1403274ef3c65967b5fd6f4cb4cfc5a",
+      "digestType": "sha-256",
+      "path": "Capture_rates.csv",
+      "size": 9497
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277274"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277274/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "53e6de1452092bad138a7dc1ca4d0dcb4ce2b9e52a20b8164bba4c224b810506",
+      "digestType": "sha-256",
+      "path": "Percentage_calories_removed.csv",
+      "size": 9448
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277262"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277262/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "b3c12152fb46b61eb7bf16c57de6b6dff19e7b8d696cadeea4849eb2eaad046a",
+      "digestType": "sha-256",
+      "path": "Pollen_tube_pollination_success.csv",
+      "size": 7793
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277275"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277275/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "0006daf0aedfab34a610fabd1d2cf878a2800dd7c80debfe27d79f5f358b2187",
+      "digestType": "sha-256",
+      "path": "README.md",
+      "size": 18257
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277260"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277260/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "31430a91559979acb7a545249cf4436e14f882592f76998679ea91c484c49992",
+      "digestType": "sha-256",
+      "path": "Recapture_rates.csv",
+      "size": 3016
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277264"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277264/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "b3e17b7fcb9b5cff9354e9875c7b4f17d8b42d73c7b0056e0d7f93c6e1757d32",
+      "digestType": "sha-256",
+      "path": "Site_and_replicate_characteristics.csv",
+      "size": 1685
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277270"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277270/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "0dabcb5f6934bb1eedb131f1faec3840c4c187a75291ae586459da24c997321c",
+      "digestType": "sha-256",
+      "path": "Telemetry_proportion_time_in_patch.csv",
+      "size": 7156
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+            "name": "stash",
+            "templated": "true"
+          }
+        ],
+        "self": {
+          "href": "/api/v2/files/2277266"
+        },
+        "stash:dataset": {
+          "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.jwstqjqbh"
+        },
+        "stash:download": {
+          "href": "/api/v2/files/2277266/download"
+        },
+        "stash:files": {
+          "href": "/api/v2/versions/233582/files"
+        },
+        "stash:version": {
+          "href": "/api/v2/versions/233582"
+        }
+      },
+      "digest": "f39ffbe03362055d5ad4ac8a63d149633c5845091ee8d1215513a8aff50dbb01",
+      "digestType": "sha-256",
+      "path": "Weights.csv",
+      "size": 8671
+    }
+  ],
+  "provenance": {
+    "run": 48586648491,
+    "job": 149294871938,
+    "commit": "63204028a80763f5a93eb42fd95137b2c5a9fee9",
+    "artifact_id": 16425720091,
+    "artifact_sha256": "a771c28c7a2c7870f750a426d2b081ffaace03481af620c4dc81a51c920a0919",
+    "scope": "Actual aggregate job log; artifact ZIP not independently replayed."
+  }
+}

@@ -1,0 +1,956 @@
+{
+  "analysis": "Baek exact source event schema",
+  "author_transform_lines": [
+    [
+      70,
+      "bee<-read_excel(\"BeeExp_Data_Testing.xlsx\", sheet = \"Testing\")"
+    ],
+    [
+      71,
+      "bee$Time <- substr(bee$Time,12,16) # correct format for time"
+    ],
+    [
+      72,
+      ""
+    ],
+    [
+      73,
+      "## Data transformation ----"
+    ],
+    [
+      74,
+      "# make data set longer"
+    ],
+    [
+      75,
+      "bee_long <- bee |> "
+    ],
+    [
+      76,
+      "  pivot_longer("
+    ],
+    [
+      77,
+      "    cols = 17:147,"
+    ],
+    [
+      78,
+      "    names_to = \"visit_order\","
+    ],
+    [
+      79,
+      "    values_to = \"choice\""
+    ],
+    [
+      80,
+      "  ) |> "
+    ],
+    [
+      81,
+      "  drop_na(choice)"
+    ],
+    [
+      82,
+      ""
+    ],
+    [
+      83,
+      "bee_long <- bee_long |> "
+    ],
+    [
+      84,
+      "  separate_longer_delim(\"choice\", delim = \", \")"
+    ],
+    [
+      85,
+      ""
+    ],
+    [
+      86,
+      "# trim data"
+    ],
+    [
+      87,
+      "bee_long_tr <- bee_long |> "
+    ],
+    [
+      88,
+      "  group_by(Bee) |>  "
+    ],
+    [
+      89,
+      "  mutate(attempt_order = row_number()) |>  "
+    ],
+    [
+      90,
+      "  relocate(attempt_order, .after = \"visit_order\") |> "
+    ],
+    [
+      91,
+      "  ungroup()"
+    ],
+    [
+      92,
+      ""
+    ],
+    [
+      93,
+      "# categorize choice"
+    ],
+    [
+      94,
+      "bee_long_tr <- bee_long_tr |> "
+    ],
+    [
+      95,
+      "  mutate(isBL = ifelse(choice == \"BL\", 1, 0)) |>"
+    ],
+    [
+      96,
+      "  mutate(isBR = ifelse(choice == \"BR\", 1, 0)) |>"
+    ],
+    [
+      97,
+      "  mutate(isYL = ifelse(choice == \"YL\", 1, 0)) |>"
+    ],
+    [
+      98,
+      "  mutate(isYR = ifelse(choice == \"YR\", 1, 0)) |>"
+    ],
+    [
+      99,
+      "  mutate(isDL = ifelse(choice == \"DL\", 1, 0)) |>"
+    ],
+    [
+      100,
+      "  mutate(isDR = ifelse(choice == \"DR\", 1, 0))"
+    ],
+    [
+      101,
+      ""
+    ],
+    [
+      102,
+      ""
+    ],
+    [
+      103,
+      "# create new column named 'sameFlower'. the value of this column will depend on value of column Flowers. if Flowers value is \"BR->BL,DR\", sameFlower is 'Tot_BL'"
+    ],
+    [
+      104,
+      "bee_long_tr<-bee_long_tr |> "
+    ],
+    [
+      105,
+      "  mutate(sameFlower = "
+    ],
+    [
+      106,
+      "           case_when(Flowers == \"BR->BL,DR\" ~ Tot_BL, "
+    ],
+    [
+      107,
+      "                     Flowers == \"BL->BR,YL\" ~ Tot_BR,"
+    ],
+    [
+      108,
+      "                     Flowers == \"BR->BL,YR\" ~ Tot_BL,"
+    ],
+    [
+      109,
+      "                     Flowers == \"BL->BR,DL\" ~ Tot_BR))"
+    ],
+    [
+      110,
+      ""
+    ],
+    [
+      111,
+      "# creating multiple new columns"
+    ],
+    [
+      112,
+      "bee_long_tr<-bee_long_tr |> "
+    ],
+    [
+      113,
+      "  mutate(sameTactic = "
+    ],
+    [
+      114,
+      "           case_when(Flowers == \"BR->BL,DR\" ~ Tot_DR, "
+    ],
+    [
+      115,
+      "                     Flowers == \"BL->BR,YL\" ~ Tot_YL,"
+    ],
+    [
+      116,
+      "                     Flowers == \"BR->BL,YR\" ~ Tot_YR,"
+    ],
+    [
+      117,
+      "                     Flowers == \"BL->BR,DL\" ~ Tot_DL)) |> "
+    ],
+    [
+      118,
+      "  mutate(sameFlowerProb = sameFlower/(sameFlower + sameTactic)) |> "
+    ],
+    [
+      119,
+      "  mutate(trained = "
+    ],
+    [
+      120,
+      "           case_when(Flowers == \"BR->BL,DR\" ~ \"rob\", "
+    ],
+    [
+      121,
+      "                     Flowers == \"BL->BR,YL\" ~ \"legitimate\","
+    ],
+    [
+      122,
+      "                     Flowers == \"BR->BL,YR\" ~ \"rob\","
+    ],
+    [
+      123,
+      "                     Flowers == \"BL->BR,DL\" ~ \"legitimate\")) |> "
+    ],
+    [
+      124,
+      "  mutate(secondcolor = "
+    ],
+    [
+      125,
+      "           case_when(Flowers == \"BR->BL,DR\" ~ \"darkblue\", "
+    ],
+    [
+      126,
+      "                     Flowers == \"BL->BR,YL\" ~ \"yellow\","
+    ],
+    [
+      127,
+      "                     Flowers == \"BR->BL,YR\" ~ \"yellow\","
+    ],
+    [
+      128,
+      "                     Flowers == \"BL->BR,DL\" ~ \"darkblue\"))"
+    ],
+    [
+      129,
+      ""
+    ],
+    [
+      130,
+      "bee_long_tr<-bee_long_tr |> "
+    ],
+    [
+      131,
+      "  mutate(sameAll = "
+    ],
+    [
+      132,
+      "           case_when(Flowers == \"BR->BL,DR\" ~ Tot_BR, "
+    ],
+    [
+      133,
+      "                     Flowers == \"BL->BR,YL\" ~ Tot_BL,"
+    ],
+    [
+      134,
+      "                     Flowers == \"BR->BL,YR\" ~ Tot_BR,"
+    ],
+    [
+      135,
+      "                     Flowers == \"BL->BR,DL\" ~ Tot_BL)) |> "
+    ],
+    [
+      136,
+      "  mutate(difAll = "
+    ],
+    [
+      137,
+      "           case_when(Flowers == \"BR->BL,DR\" ~ Tot_DL, "
+    ],
+    [
+      138,
+      "                     Flowers == \"BL->BR,YL\" ~ Tot_YR,"
+    ],
+    [
+      139,
+      "                     Flowers == \"BR->BL,YR\" ~ Tot_YL,"
+    ],
+    [
+      140,
+      "                     Flowers == \"BL->BR,DL\" ~ Tot_DR))"
+    ],
+    [
+      141,
+      "bee_long_tr<-bee_long_tr |> "
+    ],
+    [
+      142,
+      "  mutate(Tot = difAll+sameAll+sameFlower+sameTactic)"
+    ],
+    [
+      143,
+      ""
+    ],
+    [
+      144,
+      "bee_long_tr<-bee_long_tr |> "
+    ],
+    [
+      145,
+      "  mutate(isSameF = "
+    ],
+    [
+      146,
+      "           case_when(Flowers == \"BR->BL,DR\" ~ isBL, "
+    ],
+    [
+      147,
+      "                     Flowers == \"BL->BR,YL\" ~ isBR,"
+    ],
+    [
+      148,
+      "                     Flowers == \"BR->BL,YR\" ~ isBL,"
+    ],
+    [
+      149,
+      "                     Flowers == \"BL->BR,DL\" ~ isBR)) |> "
+    ],
+    [
+      150,
+      "  mutate(isSameT = "
+    ],
+    [
+      151,
+      "           case_when(Flowers == \"BR->BL,DR\" ~ isDR, "
+    ],
+    [
+      152,
+      "                     Flowers == \"BL->BR,YL\" ~ isYL,"
+    ],
+    [
+      153,
+      "                     Flowers == \"BR->BL,YR\" ~ isYR,"
+    ],
+    [
+      154,
+      "                     Flowers == \"BL->BR,DL\" ~ isDL)) |>"
+    ],
+    [
+      155,
+      "  mutate(isSameA = "
+    ],
+    [
+      156,
+      "           case_when(Flowers == \"BR->BL,DR\" ~ isBR, "
+    ],
+    [
+      157,
+      "                     Flowers == \"BL->BR,YL\" ~ isBL,"
+    ],
+    [
+      158,
+      "                     Flowers == \"BR->BL,YR\" ~ isBR,"
+    ],
+    [
+      159,
+      "                     Flowers == \"BL->BR,DL\" ~ isBL)) |> "
+    ],
+    [
+      160,
+      "  mutate(isDifA = "
+    ],
+    [
+      161,
+      "           case_when(Flowers == \"BR->BL,DR\" ~ isDL, "
+    ],
+    [
+      162,
+      "                     Flowers == \"BL->BR,YL\" ~ isYR,"
+    ],
+    [
+      163,
+      "                     Flowers == \"BR->BL,YR\" ~ isYL,"
+    ],
+    [
+      164,
+      "                     Flowers == \"BL->BR,DL\" ~ isDR))"
+    ],
+    [
+      165,
+      ""
+    ],
+    [
+      166,
+      "bee_long_tr<-bee_long_tr |> "
+    ],
+    [
+      167,
+      "  mutate(Location2 = "
+    ],
+    [
+      168,
+      "           case_when(Location == \"BR first\" ~ \"first\", "
+    ],
+    [
+      169,
+      "                     Location == \"BL first\" ~ \"first\","
+    ],
+    [
+      170,
+      "                     Location == \"DR first\" ~ \"second\","
+    ],
+    [
+      171,
+      "                     Location == \"DL first\" ~ \"second\","
+    ],
+    [
+      172,
+      "                     Location == \"YR first\" ~ \"second\","
+    ],
+    [
+      173,
+      "                     Location == \"YL first\" ~ \"second\"))"
+    ],
+    [
+      174,
+      ""
+    ],
+    [
+      175,
+      ""
+    ],
+    [
+      176,
+      "# relocate the position of selected columns"
+    ],
+    [
+      177,
+      "bee_long_tr<-bee_long_tr |> "
+    ],
+    [
+      178,
+      "  mutate(rewardTot = sameFlower+sameTactic) |> "
+    ],
+    [
+      179,
+      "  relocate(sameFlower, .after = Flowers) |> "
+    ],
+    [
+      180,
+      "  relocate(sameTactic, .after = Flowers) |> "
+    ],
+    [
+      181,
+      "  relocate(sameAll, .after = Flowers) |> "
+    ],
+    [
+      182,
+      "  relocate(difAll, .after = Flowers) |> "
+    ],
+    [
+      183,
+      "  relocate(trained, .before = Tot_BL) |> "
+    ],
+    [
+      184,
+      "  relocate(secondcolor, .before = Tot_BL) |>"
+    ],
+    [
+      185,
+      "  relocate(sameFlowerProb, .before = Tot_BL) |> "
+    ],
+    [
+      186,
+      "  relocate(rewardTot, .before = Tot_BL) |> "
+    ],
+    [
+      187,
+      "  relocate(Tot, .before = Tot_BL)"
+    ],
+    [
+      188,
+      ""
+    ],
+    [
+      189,
+      "# compare with excel function results  "
+    ],
+    [
+      190,
+      "  # bee_long_tr <- bee_long_tr |> "
+    ],
+    [
+      191,
+      "  # group_by(Bee) |> "
+    ],
+    [
+      192,
+      "  # mutate(BL = max(cumsum(isBL))) |>"
+    ],
+    [
+      193,
+      "  # mutate(BR = max(cumsum(isBR))) |>"
+    ],
+    [
+      194,
+      "  # mutate(YL = max(cumsum(isYL))) |>"
+    ],
+    [
+      195,
+      "  # mutate(YR = max(cumsum(isYR))) |>"
+    ],
+    [
+      196,
+      "  # mutate(DL = max(cumsum(isDL))) |>"
+    ],
+    [
+      197,
+      "  # mutate(DR = max(cumsum(isDR))) |>"
+    ],
+    [
+      198,
+      "  # relocate(BL, .after = \"Tot_BL\") |>"
+    ],
+    [
+      199,
+      "  # relocate(BR, .after = \"Tot_BR\") |>"
+    ],
+    [
+      200,
+      "  # relocate(YL, .after = \"Tot_YL\") |>"
+    ],
+    [
+      201,
+      "  # relocate(YR, .after = \"Tot_YR\") |>"
+    ],
+    [
+      202,
+      "  # relocate(DL, .after = \"Tot_DL\") |>"
+    ],
+    [
+      203,
+      "  # relocate(DR, .after = \"Tot_DR\") |> "
+    ],
+    [
+      204,
+      "  # slice(1)"
+    ],
+    [
+      205,
+      ""
+    ],
+    [
+      206,
+      "write_xlsx(bee_long_tr, \"BeeExp_Data_long.xlsx\")"
+    ],
+    [
+      207,
+      ""
+    ],
+    [
+      208,
+      "# 1 row for each bee"
+    ],
+    [
+      209,
+      "bee_short_tr <- bee_long_tr |> "
+    ],
+    [
+      210,
+      "  group_by(Bee) |> "
+    ],
+    [
+      211,
+      "  slice(1)"
+    ],
+    [
+      212,
+      "  "
+    ],
+    [
+      213,
+      "write_xlsx(bee_short_tr, \"BeeExp_Data_short.xlsx\")"
+    ],
+    [
+      214,
+      ""
+    ],
+    [
+      215,
+      "## Sample sizes ----"
+    ],
+    [
+      216,
+      "table(bee_short_tr$trained, bee_short_tr$secondcolor)"
+    ],
+    [
+      217,
+      "length(bee_short_tr$trained)"
+    ],
+    [
+      218,
+      "table(bee_short_tr$Colony)"
+    ],
+    [
+      219,
+      "table(bee_short_tr$Bee) "
+    ],
+    [
+      220,
+      "table(bee_short_tr$Colony, bee_short_tr$trained, bee_short_tr$secondcolor)"
+    ],
+    [
+      221,
+      ""
+    ]
+  ],
+  "model_fits": 0,
+  "response_rows_decoded": 0,
+  "sheet_names": [
+    "Testing",
+    "Key"
+  ],
+  "sheets": [
+    {
+      "dimensions": [
+        1000,
+        317
+      ],
+      "header": [
+        "Date",
+        "Time",
+        "Colony",
+        "Bee",
+        "Observer",
+        "Flowers",
+        "Location",
+        "Tot_BL",
+        "Tot_BR",
+        "Tot_YL",
+        "Tot_YR",
+        "Tot_DL",
+        "Tot_DR",
+        "Tot_Attempts",
+        "Tot_Visits",
+        "Notes",
+        "Visits ->",
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "name": "Testing"
+    }
+  ],
+  "status": "EXACT_SCHEMA_COMPLETE",
+  "provenance": {
+    "run": 48648535355,
+    "job": 149517276836,
+    "commit": "177a26db0be1e1309789991203b7177843051030",
+    "artifact_id": 16457016469,
+    "artifact_sha256": "42e4a3166685378c24018009db5d229dbc12e4ff9c7d69c5b0c9c010b97d8d88",
+    "scope": "Actual aggregate job log; archive not independently replayed."
+  }
+}

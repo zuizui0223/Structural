@@ -1,0 +1,12 @@
+name: Forest Lettenmaier Drag habitat partition
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-lettenmaier-drag-habitat-partition.yml"
+permissions:
+  contents: read
+jobs:
+  frozen-receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Two original source transport failures; no further automated retry."

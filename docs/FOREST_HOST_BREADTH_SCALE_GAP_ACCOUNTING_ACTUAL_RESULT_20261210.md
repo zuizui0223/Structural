@@ -1,0 +1,24 @@
+# Geographic scale reversal in observed beetle host breadth: exact accounting result (2026-12-10)
+## Executed result and immutable scope
+Original-source reconstruction [run 48476955646](https://github.com/zuizui0223/Structural/actions/runs/48476955646), job 148914765646, code 817b3a6618563276ff132ba354474f362c28d215; six synthetic checks PASS, exact source digest and all 128 fixed matched draws recovered. 41 anchor checks (means, extrema, signs, pooled and regional shared counts plus draw count) reproduced the archived BU/FI result to tolerance 1e-12. Aggregate artifact 16369226135, 2469 bytes, SHA256 570c69edd296c12398297f8ed7d7a87984edc7d6f0be469fe0932898f3a5e6e2, actual job log inspected; archive not independently replayed. Exact five-term per-draw identity residual <=5.56e-17. Frozen design FOREST_HOST_BREADTH_SCALE_GAP_ACCOUNTING_FROZEN_20261210.md. Aggregate JSON analysis/forest_macro_global/results/belongdead_scale_gap_accounting_receipt_20261210.json. This is post-outcome explanatory reconstruction, not fresh validation, new hypothesis testing or changed endpoint. Same 12 physical logs per draw, 36 log-years per phase, 2 hosts ×3 regions ×2 logs. BU/FI mapping supported by project-level documentation but not original 31123 dictionary; original strict mapping and all-13 support STOP remain. No biological absence or individual plasticity inferred.
+
+## Exact bridge
+| Fixed quantity | Mean across 128 dependent draws |
+|---|---:|
+| Region-equal shared-taxon change W_R | +0.0516653091 |
+| Same locally supported taxa, species-equal mean of matched regional changes W_L | +0.0370353133 |
+| Pooled change of these same taxa W_S | -0.0018885208 |
+| Pooled change of all shared taxa W_P | -0.0365670500 |
+| W_P-W_R | -0.0882323591 |
+| Pooled-only eligibility W_P-W_S | -0.0346785291 |
+| Local species vs region weighting W_L-W_R | -0.0146299958 |
+| Within matched region pair | -0.0029363314 |
+| Within other region pair | -0.0084211439 |
+| Between-region pair | -0.0275663589 |
+The five terms sum exactly to the observed scale gap. Ratios of their mean contributions to the mean gap: 39.30%, 16.58%, 3.33%, 9.54%, 31.24% respectively. They are signed additive accounting, not independent variance explained, causal effect fractions or estimated population shares. Pooled-only + between pair account for 70.55% of the average gap. Mean pooled shared taxa 30.96875; locally supported 20.77344; pooled-only 10.19531; mean pooled-only fraction 0.32873426. Pooled-only = no region with >=2 recorded log-year positives in each phase; does not mean the species is absent locally or moved.
+
+## Cross-region component, not a direct mechanism
+Within locally supported taxa, cross-region contrast change -0.0230803276, pair-mass change +0.0018085494, pair-support entry/exit -0.0062945807. Sum -0.0275663589. Across those taxa, mean different-host probability conditional on positive between-region pair support is .4098069 early and .4181174 late; local matched-region reference .4455469 to .4825822; mean between-region pair mass .4081605 to .4514329. Therefore no claim that absolute cross-region host differentiation declined, or that geographic range contraction was observed. The negative term is relative to the changing local reference, with species-level weighting and support. The pooled effect nearly vanishes under the common locally supported roster, while local species-equal mean remains positive. Pooled-only eligibility accounts for the large negative pooled mean; even common taxa show attenuation under pooling. Across draws gap negative in 106/128, pooled-only term negative 97/128, between term negative 85/128. Dependent draw counts are robustness descriptions, never independent n or p-values.
+
+## Biological and publication decision
+The empirically observed contrast is between sampled resource-use breadth at different geographic aggregation levels, not physiological specialization. Existing literature already recognizes spatial scale dependence in specialization (Devictor et al. 2010, DOI 10.1111/j.1365-2664.2009.01744.x), local host choice varying with region, forest management, and decay in this experimental lineage (Müller et al. 2015, DOI 10.1111/1365-2664.12421), and succession-dependent community assembly (Seibold et al. 2023, DOI 10.1111/1365-2656.13843). Novelty candidate: quantifying how support/eligibility and cross-region resource-use records mask local temporal changes, not the existence of scale dependence. Independent test must predefine the same taxa×region roster and explicit sampling opportunities, multiple crossed resource treatments and time phases. Previously requested Lettenmaier exact CSV and external Jonsell/Wende original source remain unavailable via earlier denied routes; no retry of those routes. Retire new empirical step; keep synthetic checks. No main merge, no eBird/TinyFish.

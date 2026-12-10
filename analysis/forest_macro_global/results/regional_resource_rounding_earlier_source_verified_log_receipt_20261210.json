@@ -1,0 +1,1190 @@
+{
+  "analysis": "source reconciliation only",
+  "earlier_release": {
+    "bytes": 243879,
+    "md5": "b8c07b5972270c1eec22cf6b3519c54f",
+    "members": [
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/1-Community_stability.py",
+        "relevant_method_lines": [
+          [
+            3,
+            "#Load Dataset of abundances"
+          ],
+          [
+            4,
+            "filename=\"../Data/Flower_abundances.csv\""
+          ],
+          [
+            5,
+            "Full_plant_abundances=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            6,
+            "filename=\"../Data/Pollinator_abundances.csv\""
+          ],
+          [
+            7,
+            "Full_pollinator_abundances=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            9,
+            "Full_pollinator_abundances.sum()"
+          ],
+          [
+            12,
+            "Years=[2015,2016,2017,2018,2019,2020]"
+          ],
+          [
+            13,
+            "Sites=['aznalcazar','bonares','convento de la luz','el pozo','esparragal','la cuña','la rocina','pinares de hinojos','pino del cuervo','urbanizaciones','villamanrique este','villamanrique sur']"
+          ],
+          [
+            17,
+            "#For each site keep only the species that are present and obtain the cv for each, and for the sum of abundances"
+          ],
+          [
+            20,
+            "    Full_plant_abundances_site=Full_plant_abundances.xs(my_site,level=\"Site_ID\",axis=1)"
+          ],
+          [
+            21,
+            "    df_plants=Full_plant_abundances_site[Full_plant_abundances_site.values.sum(axis=1) != 0] #erase plants that are not present"
+          ],
+          [
+            27,
+            "    #plants accumulating 90\\% of total abundances in average"
+          ],
+          [
+            44,
+            "    Full_polli_abundances_site=Full_pollinator_abundances.xs(my_site,level=\"Site_ID\",axis=1)"
+          ],
+          [
+            45,
+            "    df_pollin=Full_polli_abundances_site[Full_polli_abundances_site.values.sum(axis=1) != 0] #erase pollinators that are not present"
+          ],
+          [
+            49,
+            "    #animals accumulating 90\\% of total abundances in average"
+          ],
+          [
+            53,
+            "    # of total abundance"
+          ],
+          [
+            77,
+            "I_df=pd.read_csv(filename,index_col=[0,1,2])"
+          ]
+        ],
+        "size": 5156,
+        "source_code_sha256": "e96cadd346d3a85f34d542ce3cdf05da4e94e256a06b97fb27368efcae284f03"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/2-Species_stability.py",
+        "relevant_method_lines": [
+          [
+            4,
+            "Sites=['aznalcazar','bonares','convento de la luz','el pozo','esparragal','la cuña','la rocina','pinares de hinojos','pino del cuervo','urbanizaciones','villamanrique este','villamanrique sur']"
+          ],
+          [
+            13,
+            "I_df=pd.read_csv(filename,index_col=[0,1,2])"
+          ]
+        ],
+        "size": 3920,
+        "source_code_sha256": "95520f1695267e562fa2eaa9debd56e7ac86107340f7af4a683593407c5e17d5"
+      },
+      {
+        "extension": ".txt",
+        "path": "Data and Code/Code/Code_readme.txt",
+        "relevant_method_lines": [
+          [
+            4,
+            " 1-Community_stability.py reads the databases of species' abundances and interactions and quantifies the empirical persistence of each community, the empirical temporal stability of each community, and the average probability of persistence in each c"
+          ],
+          [
+            6,
+            " 2-Species_stability.py reads the databases of species' abundances and interactions and quantifies: the species' the species' predicted persistence probability at each site(omega_i). Then stores the information in the files /Output/Surviving_prob_Sur"
+          ]
+        ],
+        "size": 2296,
+        "source_code_sha256": "cfa6ba7b41aae5f8de365d05c8a3fb1133a6f4dd7a35e85d940ac9ea1b2c8876"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_2.py",
+        "relevant_method_lines": [
+          [
+            11,
+            "Sall_df=pd.read_csv(filename, index_col=0)"
+          ],
+          [
+            19,
+            "    surva=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            22,
+            "    pols_df=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            25,
+            "    pols_df.loc[:,\"Abundance\"]=pols_df[Years_str].sum(axis=1)/pols_df[Years_str].sum(axis=1).sum()"
+          ]
+        ],
+        "size": 5284,
+        "source_code_sha256": "fd7e234733ed78f7edc64e648cdd588ce928a4a534cf40438f2559bff9110ba8"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_3.py",
+        "relevant_method_lines": [
+          [
+            14,
+            "As_Rich=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            22,
+            "Sall_df=pd.read_csv(filename, index_col=0)"
+          ],
+          [
+            106,
+            "#first create df of total abundances of species by site"
+          ],
+          [
+            107,
+            "filename=\"../Data/Pollinator_abundances.csv\""
+          ],
+          [
+            108,
+            "A_abun=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            121,
+            "#polli abundances"
+          ],
+          [
+            122,
+            "filename=\"../Data/A_abundances_tidy.csv\""
+          ],
+          [
+            123,
+            "A_abun=pd.read_csv(filename)"
+          ],
+          [
+            125,
+            "Abn=(A_abun.groupby([\"Site_ID\",\"Pollinator_gen_sp\"]).sum()[\"Abundance\"].reset_index()).pivot(index=\"Site_ID\",columns=\"Pollinator_gen_sp\",values=\"Abundance\")#.fillna(0)"
+          ],
+          [
+            127,
+            "#primero tenemos que poner todas de forma que la minima abundancia sea 1! "
+          ],
+          [
+            136,
+            "filename=\"../Data/Flower_abundances.csv\""
+          ],
+          [
+            137,
+            "P_abun=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ]
+        ],
+        "size": 4192,
+        "source_code_sha256": "768ed01e281ee26cf7b1e6d9294cd7316b395134d28338306da7c050ed9cd28d"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S1-S2.py",
+        "relevant_method_lines": [
+          [
+            11,
+            "Sall_df=pd.read_csv(filename, index_col=0)"
+          ],
+          [
+            19,
+            "    survp=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            22,
+            "    plants_df=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            25,
+            "    plants_df.loc[:,\"Abundance\"]=plants_df[Years_str].sum(axis=1)/plants_df[Years_str].sum(axis=1).sum()"
+          ],
+          [
+            122,
+            "As_Rich=pd.read_csv(filename,index_col=0)"
+          ]
+        ],
+        "size": 7286,
+        "source_code_sha256": "fa3342e0c50410b818ada226f1ccb874acc3b463ef579921e02c946c472c8a70"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S10.py",
+        "relevant_method_lines": [
+          [
+            5,
+            "Sall_df=pd.read_csv(filename, index_col=0)"
+          ]
+        ],
+        "size": 1452,
+        "source_code_sha256": "e82829183642e9c39faed1417470b333dcbc3914271fe75309e6381d18cc8099"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S11_S12.py",
+        "relevant_method_lines": [
+          [
+            7,
+            "# lets get the original metawebs, and the abundances, and compare the metawebs to the null model version"
+          ],
+          [
+            9,
+            "Years=[2015,2016,2017,2018,2019,2020]"
+          ],
+          [
+            10,
+            "Years_str=[str(i) for i in Years]"
+          ],
+          [
+            11,
+            "Sites=['aznalcazar','bonares','convento de la luz','el pozo','esparragal','la cuña','la rocina','pinares de hinojos','pino del cuervo','urbanizaciones','villamanrique este','villamanrique sur']"
+          ],
+          [
+            13,
+            "#plant abundances from field"
+          ],
+          [
+            14,
+            "filename=\"../Data/Flower_abundances.csv\""
+          ],
+          [
+            15,
+            "Full_plant_abundances=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            17,
+            "#filename=\"../Data/Flower_abundances_fromM.csv\""
+          ],
+          [
+            18,
+            "#Full_plant_abundances_fromM=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            20,
+            "#polli abundances"
+          ],
+          [
+            21,
+            "filename=\"../Data/Pollinator_abundances.csv\""
+          ],
+          [
+            22,
+            "Full_pollinator_abundances=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            27,
+            "I_df2=pd.read_csv(filename)"
+          ],
+          [
+            71,
+            "    #get abundances o Pollinators in site"
+          ],
+          [
+            72,
+            "    pollin_ABN=get_polli_abundances_site(Full_pollinator_abundances,my_site)"
+          ],
+          [
+            73,
+            "    #normalice to obtain relative abundances"
+          ],
+          [
+            75,
+            "    #get abundane of plants in site (filter only plants that ARE in network)"
+          ],
+          [
+            76,
+            "    plants_ABN=get_plant_abundances_site(Full_plant_abundances,my_site,myweb)"
+          ],
+          [
+            77,
+            "    #normalice to obtain relative abundances"
+          ],
+          [
+            80,
+            "    #plants_ABN_fM=get_plant_abundances_site_fromM(Full_plant_abundances_fromM,my_site)"
+          ]
+        ],
+        "size": 8773,
+        "source_code_sha256": "5edcaf21a5a043f03fc3f3cf874477565cdd66d9629801db073109b5c033d985"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S13.py",
+        "relevant_method_lines": [
+          [
+            9,
+            "Sites=['aznalcazar','bonares','convento de la luz','el pozo','esparragal','la cuña','la rocina','pinares de hinojos','pino del cuervo','urbanizaciones','villamanrique este','villamanrique sur']"
+          ],
+          [
+            16,
+            "surva=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            18,
+            "pols_df=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            21,
+            "pols_df.loc[:,\"Abundance\"]=pols_df[Years_str].sum(axis=1)/pols_df[Years_str].sum(axis=1).sum()"
+          ],
+          [
+            23,
+            "survp=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            25,
+            "plants_df=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            28,
+            "plants_df.loc[:,\"Abundance\"]=plants_df[Years_str].sum(axis=1)/plants_df[Years_str].sum(axis=1).sum()"
+          ],
+          [
+            32,
+            "Surva_df2=pd.read_csv(filename, index_col=[0,1])"
+          ],
+          [
+            34,
+            "Survp_df2=pd.read_csv(filename, index_col=[0,1])"
+          ],
+          [
+            52,
+            "#Lets plot some of them to test: we want the predicted probability of survival vs the field abundance"
+          ],
+          [
+            103,
+            "Sall_df=pd.read_csv(filename, index_col=0)"
+          ],
+          [
+            119,
+            "    surva=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            124,
+            "    pols_df=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            127,
+            "    pols_df.loc[:,\"Abundance\"]=pols_df[Years_str].sum(axis=1)/pols_df[Years_str].sum(axis=1).sum()"
+          ],
+          [
+            131,
+            "    Surva_df2=pd.read_csv(filename, index_col=[0,1])"
+          ]
+        ],
+        "size": 9552,
+        "source_code_sha256": "3a663287918245e1704484513a784eee9e5ad85e18b3fca805426c1afcb5a282"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S13_simulation.py",
+        "relevant_method_lines": [
+          [
+            13,
+            "Sites=['aznalcazar','bonares','convento de la luz','el pozo','esparragal','la cuña','la rocina','pinares de hinojos','pino del cuervo','urbanizaciones','villamanrique este','villamanrique sur']"
+          ],
+          [
+            21,
+            "#plant abundances from field"
+          ],
+          [
+            22,
+            "filename=\"../Data/Flower_abundances.csv\""
+          ],
+          [
+            23,
+            "Full_plant_abundances=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            25,
+            "#filename=\"../Data/Flower_abundances_fromM.csv\""
+          ],
+          [
+            26,
+            "#Full_plant_abundances_fromM=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            28,
+            "#polli abundances"
+          ],
+          [
+            29,
+            "filename=\"../Data/Pollinator_abundances.csv\""
+          ],
+          [
+            30,
+            "Full_pollinator_abundances=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            35,
+            "I_df2=pd.read_csv(filename)"
+          ],
+          [
+            49,
+            "#get abundances o Pollinators in site"
+          ],
+          [
+            50,
+            "pollin_ABN=get_polli_abundances_site(Full_pollinator_abundances,my_site)"
+          ],
+          [
+            51,
+            "#normalice to obtain relative abundances"
+          ],
+          [
+            53,
+            "#get abundane of plants in site (filter only plants that ARE in network)"
+          ],
+          [
+            54,
+            "plants_ABN=get_plant_abundances_site(Full_plant_abundances,my_site,myweb)"
+          ],
+          [
+            55,
+            "#normalice to obtain relative abundances"
+          ]
+        ],
+        "size": 6023,
+        "source_code_sha256": "f10dcddc3c551b2bd1716cbd5b55c6bcae053c6d0e7c25bd261fed8561127e25"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S14_S15_S16.py",
+        "relevant_method_lines": [
+          [
+            7,
+            "#start reading the dataframe of abundances"
+          ],
+          [
+            8,
+            "filename=\"../Data/Flower_abundances.csv\""
+          ],
+          [
+            9,
+            "Full_plant_abundances=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            10,
+            "filename=\"../Data/Pollinator_abundances.csv\""
+          ],
+          [
+            11,
+            "Full_pollinator_abundances=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            13,
+            "Full_pollinator_abundances.sum()"
+          ],
+          [
+            16,
+            "Years=[2015,2016,2017,2018,2019,2020]"
+          ],
+          [
+            17,
+            "Sites=['aznalcazar','bonares','convento de la luz','el pozo','esparragal','la cuña','la rocina','pinares de hinojos','pino del cuervo','urbanizaciones','villamanrique este','villamanrique sur']"
+          ],
+          [
+            22,
+            "#for each site wewant the total mean abundance, standard deviation and variance (std^2) to test if there is a PW between variance and mean abundance"
+          ],
+          [
+            27,
+            "    Full_plant_abundances_site=Full_plant_abundances.xs(my_site,level=\"Site_ID\",axis=1)"
+          ],
+          [
+            28,
+            "    df_plants=Full_plant_abundances_site[Full_plant_abundances_site.values.sum(axis=1) != 0] #erase plants that are not present"
+          ],
+          [
+            34,
+            "    #plants accumulating 90\\% of total abundances in average"
+          ],
+          [
+            37,
+            "    # Measures of abundance variation and mean"
+          ],
+          [
+            55,
+            "    Full_polli_abundances_site=Full_pollinator_abundances.xs(my_site,level=\"Site_ID\",axis=1)"
+          ],
+          [
+            56,
+            "    df_pollin=Full_polli_abundances_site[Full_polli_abundances_site.values.sum(axis=1) != 0] #erase pollinators that are not present"
+          ],
+          [
+            60,
+            "    #animals accumulating 90\\% of total abundances in average"
+          ],
+          [
+            63,
+            "    # Measures of abundance variation and mean"
+          ],
+          [
+            68,
+            "    # of total abundance"
+          ]
+        ],
+        "size": 8701,
+        "source_code_sha256": "70424b05b8dc0ebf7489e3fb43f51e38e0cfcd71024c742e1123d58b3abd08a6"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S17.py",
+        "relevant_method_lines": [
+          [
+            4,
+            "Emp_Omega_df=pd.read_csv(filename, index_col=0)"
+          ],
+          [
+            24,
+            "    rnd_Omega_df=pd.read_csv(filename, index_col=[0,1])"
+          ]
+        ],
+        "size": 1760,
+        "source_code_sha256": "73b507c7630d3598acd8476585ec28de21a9c549ff00808f0fcc3ce4fa3019cf"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S17_simulations.py",
+        "relevant_method_lines": [
+          [
+            13,
+            "filename=\"../Data/Flower_abundances.csv\""
+          ],
+          [
+            14,
+            "Full_plant_abundances=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            16,
+            "filename=\"../Data/Flower_abundances_fromM.csv\""
+          ],
+          [
+            17,
+            "Full_plant_abundances_fromM=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            19,
+            "#polli abundances"
+          ],
+          [
+            20,
+            "filename=\"../Data/Pollinator_abundances.csv\""
+          ],
+          [
+            21,
+            "Full_pollinator_abundances=pd.read_csv(filename, header=[0,1],index_col=[0])"
+          ],
+          [
+            26,
+            "I_df2=pd.read_csv(filename)"
+          ],
+          [
+            34,
+            "Sites=['aznalcazar','bonares','convento de la luz','el pozo','esparragal','la cuña','la rocina','pinares de hinojos','pino del cuervo','urbanizaciones','villamanrique este','villamanrique sur']"
+          ],
+          [
+            59,
+            "            rnd_web=get_vaz_null(my_site,I_dfw,Full_pollinator_abundances,Full_plant_abundances)"
+          ],
+          [
+            75,
+            "#new_df=pd.read_csv(filename, index_col=[0,1])"
+          ]
+        ],
+        "size": 3437,
+        "source_code_sha256": "a8a86221887e123ff0fdb6cb77d89dac156eb7fbb81f73098981d777d985d0e3"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S4.py",
+        "relevant_method_lines": [
+          [
+            7,
+            "Sall_df=pd.read_csv(filename, index_col=0)"
+          ],
+          [
+            11,
+            "sizes=pd.read_csv(filename, index_col=0)"
+          ],
+          [
+            17,
+            "Years=[2015,2016,2017,2018,2019,2020]"
+          ],
+          [
+            18,
+            "Sites=['aznalcazar','bonares','convento de la luz','el pozo','esparragal','la cuña','la rocina','pinares de hinojos','pino del cuervo','urbanizaciones','villamanrique este','villamanrique sur']"
+          ],
+          [
+            21,
+            "I_df=pd.read_csv(filename,index_col=[0,1,2])"
+          ]
+        ],
+        "size": 2626,
+        "source_code_sha256": "5ff7bea7566f01336b04270f9bcef06076e0dd2c5293becc02b79a82436f047c"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S5.py",
+        "relevant_method_lines": [
+          [
+            13,
+            "Sall_df=pd.read_csv(filename, index_col=0)"
+          ],
+          [
+            21,
+            "    surva=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            24,
+            "    pols_df=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            27,
+            "    pols_df.loc[:,\"Abundance\"]=pols_df[Years_str].sum(axis=1)/pols_df[Years_str].sum(axis=1).sum()"
+          ],
+          [
+            100,
+            "    survp=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            103,
+            "    plants_df=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            106,
+            "    plants_df.loc[:,\"Abundance\"]=plants_df[Years_str].sum(axis=1)/plants_df[Years_str].sum(axis=1).sum()"
+          ]
+        ],
+        "size": 6913,
+        "source_code_sha256": "dc94f70b1618c130803dfd0ef7499f7e14881313b5e77d82a9fb0a92b66787e4"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S6A-B.py",
+        "relevant_method_lines": [
+          [
+            14,
+            "Sall_df=pd.read_csv(filename, index_col=0)"
+          ],
+          [
+            22,
+            "    surva=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            25,
+            "    pols_df=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            28,
+            "    pols_df.loc[:,\"Abundance\"]=pols_df[Years_str].sum(axis=1)/pols_df[Years_str].sum(axis=1).sum()"
+          ],
+          [
+            38,
+            "    survp=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            41,
+            "    plants_df=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            44,
+            "    plants_df.loc[:,\"Abundance\"]=plants_df[Years_str].sum(axis=1)/plants_df[Years_str].sum(axis=1).sum()"
+          ],
+          [
+            49,
+            "#plot of probability of persistence vs abundance  ######## FIG S5A"
+          ],
+          [
+            58,
+            "x=\"Abundance\" #\"Abnlog\"#"
+          ],
+          [
+            86,
+            "axs[i].set_xlabel(\"Abundance(% in community)\")"
+          ],
+          [
+            116,
+            "axs[i].set_xlabel(\"Abundance(% in community)\")"
+          ],
+          [
+            124,
+            "################### Presence in field vs abundance , FIG S6B ##############################"
+          ],
+          [
+            130,
+            "x=\"Abundance\" #\"Abnlog\"#"
+          ],
+          [
+            161,
+            "axs[i].set_xlabel(\"Abundance(% in community)\")"
+          ],
+          [
+            192,
+            "axs[i].set_xlabel(\"Abundance(% in community)\")"
+          ]
+        ],
+        "size": 7940,
+        "source_code_sha256": "7f1cc82a1d66dee4b6e7af1a0794c699301b90da1a600434b44b3f1383460e77"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Figure_S7_S8.py",
+        "relevant_method_lines": [
+          [
+            16,
+            "    surva=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            19,
+            "    pols_df=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            22,
+            "    pols_df.loc[:,\"Abundance\"]=pols_df[Years_str].sum(axis=1)/pols_df[Years_str].sum(axis=1).sum()"
+          ],
+          [
+            183,
+            "    survp=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            186,
+            "    plants_df=pd.read_csv(filename,index_col=0)"
+          ],
+          [
+            189,
+            "    plants_df.loc[:,\"Abundance\"]=plants_df[Years_str].sum(axis=1)/plants_df[Years_str].sum(axis=1).sum()"
+          ]
+        ],
+        "size": 13159,
+        "source_code_sha256": "78b210eaded6c59130905d647c13de2064fe079518bb5f2282da398af2759f5f"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Functions.py",
+        "relevant_method_lines": [
+          [
+            13,
+            "Sites=['aznalcazar','bonares','convento de la luz','el pozo','esparragal','la cuña','la rocina','pinares de hinojos','pino del cuervo','urbanizaciones','villamanrique este','villamanrique sur']"
+          ],
+          [
+            14,
+            "Years=[2015,2016,2017,2018,2019,2020]"
+          ],
+          [
+            15,
+            "Years_str=[str(i) for i in Years]"
+          ],
+          [
+            24,
+            "        x=df.sum(axis=0) # sum of all abundances"
+          ],
+          [
+            35,
+            "        #obtain mean abundance of each species to weigh the contribution to the mean by that"
+          ]
+        ],
+        "size": 7169,
+        "source_code_sha256": "c9160292bb8ee06ef588ba264f218bdb2145b902218a97244d1157a802b590ce"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Null_models.py",
+        "relevant_method_lines": [
+          [
+            21,
+            "def get_polli_abundances_site(abundances,my_site):"
+          ],
+          [
+            23,
+            "    Full_polli_abundances_site=abundances.xs(my_site,level=\"Site_ID\",axis=1)"
+          ],
+          [
+            24,
+            "    df_pollin=Full_polli_abundances_site[Full_polli_abundances_site.values.sum(axis=1) != 0] #erase pollinators that are not present"
+          ],
+          [
+            30,
+            "def get_plant_abundances_site_fromM(Full_plant_abundances,my_site):"
+          ],
+          [
+            32,
+            "    Full_plant_abundances_site=Full_plant_abundances.xs(my_site,level=\"Site_ID\",axis=1)"
+          ],
+          [
+            33,
+            "    df_plant=Full_plant_abundances_site[Full_plant_abundances_site.values.sum(axis=1) != 0] #erase pollinators that are not present"
+          ],
+          [
+            38,
+            "def get_plant_abundances_site(abundances,my_site,myweb):"
+          ],
+          [
+            42,
+            "    Full_plant_abundances_site=abundances.xs(my_site,level=\"Site_ID\",axis=1)"
+          ],
+          [
+            43,
+            "    df_plants=Full_plant_abundances_site[Full_plant_abundances_site.values.sum(axis=1) != 0] #we need to erase plants that are in the field but not in the network"
+          ],
+          [
+            46,
+            "    min_pabun=field_p_abun.min() #miramos la abundancia minima de las especies que están en la red, usaremos esto como base para las abundancias de plantas que estan en la red pero no en el vector de abundancias"
+          ],
+          [
+            47,
+            "    plant_ABN=pd.Series(min_pabun,index=plants_in_web) #inicializar con minima abundancia si no estaba en el campo"
+          ],
+          [
+            57,
+            "def get_vaz_null(my_site,I_df, Full_pollinator_abundances,Full_plant_abundances,rho=0.005,delta=0.0, gamma_avg=0.1,weighted=False):"
+          ],
+          [
+            71,
+            "    #get abundances o Pollinators in site"
+          ],
+          [
+            72,
+            "    pollin_ABN=get_polli_abundances_site(Full_pollinator_abundances,my_site)"
+          ],
+          [
+            73,
+            "    #normalice to obtain relative abundances"
+          ],
+          [
+            75,
+            "    #get abundane of plants in site (filter only plants that ARE in network)"
+          ],
+          [
+            76,
+            "    plants_ABN=get_plant_abundances_site(Full_plant_abundances,my_site,myweb)"
+          ],
+          [
+            77,
+            "    #normalice to obtain relative abundances"
+          ],
+          [
+            80,
+            "    #plants_ABN_fM=get_plant_abundances_site_fromM(Full_plant_abundances_fromM,my_site)"
+          ],
+          [
+            81,
+            "    #normalice to obtain relative abundances"
+          ]
+        ],
+        "size": 10646,
+        "source_code_sha256": "7a0d651002e15a15ba5942be520e839a6d238d56d2c12206321c52c9e04a5523"
+      },
+      {
+        "extension": ".r",
+        "path": "Data and Code/Code/R_functions/Nmodels.R",
+        "relevant_method_lines": [
+          [
+            69,
+            "\t## null model with external abundance estimates"
+          ],
+          [
+            72,
+            "\t## marginal totals will be based on externally estimated abundances"
+          ],
+          [
+            77,
+            "\tif (!is.null(abun.higher) & length(abun.higher) != ncol(web)) stop(\"Number of species in the higher level is not the same as in the vector of abundances!\")"
+          ],
+          [
+            78,
+            "\tif (!is.null(abun.lower) & length(abun.lower) != nrow(web)) stop(\"Number of species in the lower level is not the same as in the vector of abundances!\")\t"
+          ],
+          [
+            80,
+            "\tif (any(abun.higher == 0) | any(abun.lower == 0)) warning(\"Your external abundances include a 0. This will effectively delete this species from the analyses. I hope that is what you want!\")"
+          ]
+        ],
+        "size": 5965,
+        "source_code_sha256": "067f76033f332c2d60c3128078edf402ed494504534e43b40ea1d38a49f6df3d"
+      },
+      {
+        "extension": ".r",
+        "path": "Data and Code/Code/R_functions/Rarefaction.R",
+        "relevant_method_lines": [],
+        "size": 78,
+        "source_code_sha256": "1dd59dcb1d58eba9dff8b32f5235421942d65176aaf760df27eda1561829f902"
+      },
+      {
+        "extension": ".r",
+        "path": "Data and Code/Code/R_functions/simplex_sampling.R",
+        "relevant_method_lines": [],
+        "size": 222,
+        "source_code_sha256": "31f5304ae1a62155f8f7dd7c7578fe7d28d1642c16741a73aef68f3da28c8070"
+      },
+      {
+        "extension": ".r",
+        "path": "Data and Code/Code/R_functions/toolbox.R",
+        "relevant_method_lines": [
+          [
+            227,
+            "      abundant_side <- which(side == 0)"
+          ],
+          [
+            228,
+            "      abundant_side <- setdiff(abundant_side, all_del)"
+          ],
+          [
+            229,
+            "      abundant_side <- setdiff(abundant_side, candidate)"
+          ],
+          [
+            233,
+            "        all_del <- unique(c(all_del, abundant_side))"
+          ],
+          [
+            238,
+            "        all_del <- unique(c(all_del, abundant_side))"
+          ]
+        ],
+        "size": 10414,
+        "source_code_sha256": "65d2101fbaedb91bd36d0249cfb13740761494fb46e563e4f421210fb63a5d51"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/StructuralS_measurement.py",
+        "relevant_method_lines": [],
+        "size": 3191,
+        "source_code_sha256": "f047547bebe5fc117945d311c8a6b8b48c30b569ceeb287349d5029a2d5c0925"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Table_S1.py",
+        "relevant_method_lines": [
+          [
+            4,
+            "Years=[2015,2016,2017,2018,2019,2020]"
+          ],
+          [
+            5,
+            "Sites=['aznalcazar','bonares','convento de la luz','el pozo','esparragal','la cuña','la rocina','pinares de hinojos','pino del cuervo','urbanizaciones','villamanrique este','villamanrique sur']"
+          ],
+          [
+            9,
+            "I_df2=pd.read_csv(filename)"
+          ],
+          [
+            14,
+            "sizes=pd.read_csv(filename, index_col=0)"
+          ]
+        ],
+        "size": 1524,
+        "source_code_sha256": "466f00181b499dca7f0406cc4b6d29b85d655d08619f669425c8fe13a56f16c8"
+      },
+      {
+        "extension": ".py",
+        "path": "Data and Code/Code/Table_S2.py",
+        "relevant_method_lines": [
+          [
+            7,
+            "Sites=['aznalcazar','bonares','convento de la luz','el pozo','esparragal','la cuña','la rocina','pinares de hinojos','pino del cuervo','urbanizaciones','villamanrique este','villamanrique sur']"
+          ],
+          [
+            11,
+            "Sall_df=pd.read_csv(filename, index_col=0)"
+          ],
+          [
+            15,
+            "I_df=pd.read_csv(filename,index_col=[0,1,2])"
+          ],
+          [
+            67,
+            "    Omega_sweep_df=pd.read_csv(filename, index_col=[\"rho\",\"gamma\",\"delta\",\"Site_ID\"])"
+          ]
+        ],
+        "size": 5099,
+        "source_code_sha256": "8623cd25e960fb2b4b110bce6560b20f31b7b7a3e4976293d6a0793c1e7a6e4e"
+      },
+      {
+        "extension": ".txt",
+        "path": "Data and Code/Data/Data_Readme.txt",
+        "relevant_method_lines": [
+          [
+            1,
+            "This folder contians the data on abundances, interactions and patch sizes."
+          ],
+          [
+            3,
+            "How to interpret the datasets of abundance (Flower_abundances.csv, Pollinator_abundances.csv):"
+          ],
+          [
+            4,
+            "For plants and pollinators yearly abundances at each site are stored in a CSV with multiple indexes."
+          ],
+          [
+            9,
+            "\tValues: The cell value indicates the abundance (corrected by the sampling effort of that year) of each species, at each site on a given year. "
+          ]
+        ],
+        "size": 1463,
+        "source_code_sha256": "14d5ceee093c48b3bd15468428047086930d6ddec5e571f949ac10c75ad41898"
+      },
+      {
+        "extension": ".csv",
+        "generic_fields": [],
+        "header_fields": 73,
+        "header_sha256": "5706d326881618275a8b214c99103f8acc2fb5175cae739c4b353c83ac142a65",
+        "path": "Data and Code/Data/Flower_abundances.csv",
+        "size": 54271
+      },
+      {
+        "extension": ".csv",
+        "generic_fields": [
+          [
+            0,
+            "Site_ID"
+          ],
+          [
+            1,
+            "Pollinator_gen_sp"
+          ],
+          [
+            2,
+            "Plant_gen_sp"
+          ]
+        ],
+        "header_fields": 4,
+        "header_sha256": "2404eb428d5e44ec86845f444cf1d4c9b852450a823abecf9d35e12447e63607",
+        "path": "Data and Code/Data/Interactions.csv",
+        "size": 1816841
+      },
+      {
+        "extension": ".csv",
+        "generic_fields": [
+          [
+            0,
+            "Site_ID"
+          ],
+          [
+            1,
+            "Pollinator_gen_sp"
+          ],
+          [
+            2,
+            "Plant_gen_sp"
+          ]
+        ],
+        "header_fields": 4,
+        "header_sha256": "2404eb428d5e44ec86845f444cf1d4c9b852450a823abecf9d35e12447e63607",
+        "path": "Data and Code/Data/InteractionsW_new.csv",
+        "size": 891912
+      },
+      {
+        "extension": ".csv",
+        "generic_fields": [],
+        "header_fields": 2,
+        "header_sha256": "809405e80db6618f93c370edb13aa1f2983fdb7ea3e79b4a44816c48c5a33aa1",
+        "path": "Data and Code/Data/Patch_sizes.csv",
+        "size": 259
+      },
+      {
+        "extension": ".csv",
+        "generic_fields": [],
+        "header_fields": 73,
+        "header_sha256": "5706d326881618275a8b214c99103f8acc2fb5175cae739c4b353c83ac142a65",
+        "path": "Data and Code/Data/Pollinator_abundances.csv",
+        "size": 70078
+      },
+      {
+        "extension": ".csv",
+        "generic_fields": [],
+        "header_fields": 8,
+        "header_sha256": "a183942b5ff369378341a268f869d51d671030dcabe50655fe0ec7648c12b10e",
+        "path": "Data and Code/Output/Asintotic_richness.csv",
+        "size": 4285
+      },
+      {
+        "extension": ".csv",
+        "generic_fields": [],
+        "header_fields": 8,
+        "header_sha256": "a183942b5ff369378341a268f869d51d671030dcabe50655fe0ec7648c12b10e",
+        "path": "Data and Code/Output/Asintotic_richnessP.csv",
+        "size": 4207
+      },
+      {
+        "extension": ".txt",
+        "path": "Data and Code/Readme.txt",
+        "relevant_method_lines": [
+          [
+            4,
+            "The Datasets of the yearly abundance of plants and pollinators, the dataset of plant-pollinator interactions in all sites, and the area of each site are stored in the folder \"Data\". "
+          ]
+        ],
+        "size": 1279,
+        "source_code_sha256": "56f9f9d0568cd96be2c93622a245253bc83fa3650b5a140f5b8f7cd77a26c47f"
+      }
+    ],
+    "sha256": "1621f563c4e691f0f1ac18646a5f6816e9bbdf76c981d5ae851277dea848250e"
+  },
+  "link_positive_coverage": {
+    "missing_label": 46,
+    "positive_matrix": 2926,
+    "zero_and_zero_reference": 149,
+    "zero_matrix": 313,
+    "zero_no_permanent_reference": 164
+  },
+  "model_fits": 0,
+  "prior_stop_preserved": true,
+  "rounding": {
+    "plant": {
+      "difference_sum": 11.165922619049002,
+      "full_matrix_cells": 10656,
+      "half_ties": 9,
+      "matrix_noninteger_cells": 0,
+      "max_abs_difference": 0.5,
+      "nearest_even_matches": 605,
+      "nearest_half_up_matches": 600,
+      "reference_positive": 533,
+      "reference_positive_below_half": 0,
+      "rounded_to_zero": 0,
+      "rows": 605,
+      "within_half": 605
+    },
+    "visitor": {
+      "difference_sum": -27.084226190476212,
+      "full_matrix_cells": 28800,
+      "half_ties": 0,
+      "matrix_noninteger_cells": 0,
+      "max_abs_difference": 0.48214285714285765,
+      "nearest_even_matches": 1058,
+      "nearest_half_up_matches": 1058,
+      "reference_positive": 1058,
+      "reference_positive_below_half": 0,
+      "rounded_to_zero": 0,
+      "rows": 1058,
+      "within_half": 1058
+    }
+  },
+  "status": "SOURCE_DIAGNOSTIC_COMPLETE",
+  "provenance": {
+    "run": 48493572108,
+    "job": 148970189026,
+    "commit": "22c165c4dca166471e21006bfc71b9bc02b8409e",
+    "artifacts": [
+      {
+        "id": 16376186348,
+        "digest": "sha256:eaa23b2bc50779eadb0584edd56eb6231fb72ee2a2d03d68c97927d851d52209",
+        "size": 6373
+      }
+    ],
+    "scope": "Actual aggregate log; archive not independently replayed."
+  }
+}

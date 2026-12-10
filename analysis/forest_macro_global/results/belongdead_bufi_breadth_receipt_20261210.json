@@ -1,0 +1,590 @@
+{
+  "analysis": "separate BU/FI source-code sensitivity",
+  "fresh_confirmation": false,
+  "mapping_evidence": "official BE FOX project and Tanunchai Fig5, not guaranteed same 31123 dictionary",
+  "metadata": {
+    "description_length": 39,
+    "description_sha256": "9d4e36da66f84121573cf4b937a0621900396d0efb9593b534ccda63d3ed0601",
+    "explicit_mapping": {
+      "BU": false,
+      "FI": false
+    },
+    "publisher_dictionary_may_be_latest_version": true,
+    "sha256": "b062ab4be0d90c1c661e7ddeefcbc132229abf7ba6c8f372bf12ce2ad7d4ce79",
+    "status": "DICTIONARY_FIELD_ONLY"
+  },
+  "old_scores_recomputed": false,
+  "panel": {
+    "complete_logs_by_region_host": {
+      "AEW": {
+        "BU": 8,
+        "FI": 8
+      },
+      "HEW": {
+        "BU": 12,
+        "FI": 11
+      },
+      "SEW": {
+        "BU": 4,
+        "FI": 2
+      }
+    },
+    "draws": 128,
+    "host_labels": [
+      "BU",
+      "FI"
+    ],
+    "log_years_per_phase": 36,
+    "matched_logs_per_region_host": 2,
+    "matched_total_logs": 12,
+    "regional": {
+      "AEW": {
+        "estimable_draws": 128,
+        "summary": {
+          "delta": {
+            "max": 0.4730158730158729,
+            "mean": 0.11445200894473942,
+            "min": -0.16846258503401357,
+            "negative": 25,
+            "positive": 103
+          },
+          "early_breadth": {
+            "max": 1.5175238095238095,
+            "mean": 1.3701799452047743,
+            "min": 1.226984126984127,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_eligible": {
+            "max": 31,
+            "mean": 25.328125,
+            "min": 17,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_specific": {
+            "max": 0.3465367965367967,
+            "mean": 0.07863248196516776,
+            "min": -0.14533333333333331,
+            "negative": 33,
+            "positive": 95
+          },
+          "late_breadth": {
+            "max": 1.7305555555555556,
+            "mean": 1.4846319541495137,
+            "min": 1.2,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_eligible": {
+            "max": 26,
+            "mean": 14.2421875,
+            "min": 6,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_specific": {
+            "max": 0.25476190476190474,
+            "mean": -0.05256638446623561,
+            "min": -0.41269841269841256,
+            "negative": 92,
+            "positive": 36
+          },
+          "observed_minus_expected_delta": {
+            "max": 0.2917253049980322,
+            "mean": 0.04332585649052144,
+            "min": -0.1418154761904764,
+            "negative": 44,
+            "positive": 84
+          },
+          "observed_minus_expected_turnover": {
+            "max": 0.20648001624892376,
+            "mean": -0.04506005495528584,
+            "min": -0.3039534654441487,
+            "negative": 85,
+            "positive": 43
+          },
+          "record_exchangeable_expected_turnover": {
+            "max": 0.2954329004329004,
+            "mean": 0.07112615245421797,
+            "min": -0.11655328798185938,
+            "negative": 24,
+            "positive": 104
+          },
+          "record_exchangeable_expected_within": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "negative": 0,
+            "positive": 0
+          },
+          "shared": {
+            "max": 12,
+            "mean": 6.8828125,
+            "min": 2,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_decrease": {
+            "max": 4,
+            "mean": 1.6640625,
+            "min": 0,
+            "negative": 0,
+            "positive": 102
+          },
+          "shared_early": {
+            "max": 1.7555555555555555,
+            "mean": 1.448812427169942,
+            "min": 1.15,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_increase": {
+            "max": 8,
+            "mean": 3.6875,
+            "min": 1,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_late": {
+            "max": 1.8888888888888888,
+            "mean": 1.5371983386157493,
+            "min": 1.15,
+            "negative": 0,
+            "positive": 128
+          },
+          "turnover": {
+            "max": 0.3904478458049887,
+            "mean": 0.02606609749893214,
+            "min": -0.3154589371980676,
+            "negative": 55,
+            "positive": 73
+          },
+          "within_shared": {
+            "max": 0.5111111111111111,
+            "mean": 0.08838591144580728,
+            "min": -0.3374999999999999,
+            "negative": 41,
+            "positive": 86
+          }
+        }
+      },
+      "HEW": {
+        "estimable_draws": 128,
+        "summary": {
+          "delta": {
+            "max": 0.4462380952380953,
+            "mean": 0.04968569045117793,
+            "min": -0.2830555555555556,
+            "negative": 51,
+            "positive": 77
+          },
+          "early_breadth": {
+            "max": 1.536031746031746,
+            "mean": 1.329515942557291,
+            "min": 1.1494824016563148,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_eligible": {
+            "max": 34,
+            "mean": 24.8203125,
+            "min": 17,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_specific": {
+            "max": 0.3650793650793651,
+            "mean": 0.0652845375305773,
+            "min": -0.3488095238095239,
+            "negative": 34,
+            "positive": 94
+          },
+          "late_breadth": {
+            "max": 1.6583333333333334,
+            "mean": 1.379201633008469,
+            "min": 1.126984126984127,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_eligible": {
+            "max": 38,
+            "mean": 20.3984375,
+            "min": 8,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_specific": {
+            "max": 0.3571428571428572,
+            "mean": -0.0440332440935955,
+            "min": -0.3333333333333335,
+            "negative": 78,
+            "positive": 50
+          },
+          "observed_minus_expected_delta": {
+            "max": 0.17607843137254897,
+            "mean": 0.008243514525251815,
+            "min": -0.16326190476190483,
+            "negative": 57,
+            "positive": 71
+          },
+          "observed_minus_expected_turnover": {
+            "max": 0.3950714285714285,
+            "mean": -0.02019088248894432,
+            "min": -0.5686904761904765,
+            "negative": 76,
+            "positive": 52
+          },
+          "record_exchangeable_expected_turnover": {
+            "max": 0.4350194805194805,
+            "mean": 0.041442175925926125,
+            "min": -0.1603921568627451,
+            "negative": 44,
+            "positive": 84
+          },
+          "record_exchangeable_expected_within": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "negative": 0,
+            "positive": 0
+          },
+          "shared": {
+            "max": 13,
+            "mean": 6.8046875,
+            "min": 2,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_decrease": {
+            "max": 7,
+            "mean": 2.109375,
+            "min": 0,
+            "negative": 0,
+            "positive": 105
+          },
+          "shared_early": {
+            "max": 1.7380952380952381,
+            "mean": 1.3948004800878684,
+            "min": 1,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_increase": {
+            "max": 7,
+            "mean": 2.6796875,
+            "min": 0,
+            "negative": 0,
+            "positive": 120
+          },
+          "shared_late": {
+            "max": 1.8,
+            "mean": 1.4232348771020646,
+            "min": 1,
+            "negative": 0,
+            "positive": 128
+          },
+          "turnover": {
+            "max": 0.43221978021978025,
+            "mean": 0.021251293436981802,
+            "min": -0.6821428571428574,
+            "negative": 56,
+            "positive": 72
+          },
+          "within_shared": {
+            "max": 0.6666666666666667,
+            "mean": 0.028434397014196134,
+            "min": -0.5583333333333333,
+            "negative": 58,
+            "positive": 70
+          }
+        }
+      },
+      "SEW": {
+        "estimable_draws": 128,
+        "summary": {
+          "delta": {
+            "max": 0.1708333333333334,
+            "mean": 0.051930559201859613,
+            "min": -0.06930144430144414,
+            "negative": 26,
+            "positive": 102
+          },
+          "early_breadth": {
+            "max": 1.4403439153439153,
+            "mean": 1.329489239749534,
+            "min": 1.2427083333333333,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_eligible": {
+            "max": 40,
+            "mean": 36.1953125,
+            "min": 32,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_specific": {
+            "max": 0.17456140350877192,
+            "mean": 0.10455472639461594,
+            "min": 0.018830128205128194,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_breadth": {
+            "max": 1.4314425770308123,
+            "mean": 1.3814197989513937,
+            "min": 1.346984126984127,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_eligible": {
+            "max": 37,
+            "mean": 33.65625,
+            "min": 30,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_specific": {
+            "max": -0.03928571428571437,
+            "mean": -0.09079978599797077,
+            "min": -0.13517628205128207,
+            "negative": 128,
+            "positive": 0
+          },
+          "observed_minus_expected_delta": {
+            "max": 0.18229166666666674,
+            "mean": 0.04143464888828849,
+            "min": -0.052004710338043436,
+            "negative": 42,
+            "positive": 86
+          },
+          "observed_minus_expected_turnover": {
+            "max": 0.07470646312751561,
+            "mean": 0.0032590300830740437,
+            "min": -0.10488782051282053,
+            "negative": 49,
+            "positive": 79
+          },
+          "record_exchangeable_expected_turnover": {
+            "max": 0.05990612461200695,
+            "mean": 0.010495910313571121,
+            "min": -0.027446646920331164,
+            "negative": 71,
+            "positive": 57
+          },
+          "record_exchangeable_expected_within": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "negative": 0,
+            "positive": 0
+          },
+          "shared": {
+            "max": 17,
+            "mean": 13.5859375,
+            "min": 10,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_decrease": {
+            "max": 9,
+            "mean": 5.3046875,
+            "min": 2,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_early": {
+            "max": 1.546218487394958,
+            "mean": 1.43404396614415,
+            "min": 1.2615384615384615,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_increase": {
+            "max": 6,
+            "mean": 4.7890625,
+            "min": 4,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_late": {
+            "max": 1.5487179487179488,
+            "mean": 1.4722195849493644,
+            "min": 1.4152380952380952,
+            "negative": 0,
+            "positive": 128
+          },
+          "turnover": {
+            "max": 0.08720488195278109,
+            "mean": 0.013754940396645165,
+            "min": -0.11634615384615388,
+            "negative": 49,
+            "positive": 79
+          },
+          "within_shared": {
+            "max": 0.28717948717948727,
+            "mean": 0.038175618805214445,
+            "min": -0.12380952380952381,
+            "negative": 65,
+            "positive": 63
+          }
+        }
+      }
+    },
+    "regions": 3,
+    "status": "DESCRIPTIVE_COMPLETE",
+    "summary": {
+      "delta": {
+        "max": 0.24871739728548614,
+        "mean": 0.029159530302217546,
+        "min": -0.09609682448164558,
+        "negative": 44,
+        "positive": 84
+      },
+      "early_breadth": {
+        "max": 1.4462108681440764,
+        "mean": 1.3499046953170142,
+        "min": 1.2348082473082473,
+        "negative": 0,
+        "positive": 128
+      },
+      "early_eligible": {
+        "max": 69,
+        "mean": 61.921875,
+        "min": 51,
+        "negative": 0,
+        "positive": 128
+      },
+      "early_specific": {
+        "max": 0.18640362743981154,
+        "mean": 0.0920490531906114,
+        "min": 0.007202891485823537,
+        "negative": 0,
+        "positive": 128
+      },
+      "late_breadth": {
+        "max": 1.5013515628269727,
+        "mean": 1.3790642256192318,
+        "min": 1.2606947697111632,
+        "negative": 0,
+        "positive": 128
+      },
+      "late_eligible": {
+        "max": 77,
+        "mean": 63.265625,
+        "min": 53,
+        "negative": 0,
+        "positive": 128
+      },
+      "late_specific": {
+        "max": 0.06949710222437488,
+        "mean": -0.026322472918563558,
+        "min": -0.12076431985522884,
+        "negative": 95,
+        "positive": 33
+      },
+      "observed_minus_expected_delta": {
+        "max": 0.16474004140172593,
+        "mean": 0.0031746310440805992,
+        "min": -0.10721457964243242,
+        "negative": 64,
+        "positive": 64
+      },
+      "observed_minus_expected_turnover": {
+        "max": 0.13185990535180814,
+        "mean": 0.03974168101391089,
+        "min": -0.08862099599253237,
+        "negative": 19,
+        "positive": 109
+      },
+      "record_exchangeable_expected_turnover": {
+        "max": 0.13390288079249202,
+        "mean": 0.025984899258136948,
+        "min": -0.06678861352208676,
+        "negative": 29,
+        "positive": 99
+      },
+      "record_exchangeable_expected_within": {
+        "max": 0,
+        "mean": 0,
+        "min": 0,
+        "negative": 0,
+        "positive": 0
+      },
+      "shared": {
+        "max": 42,
+        "mean": 30.96875,
+        "min": 25,
+        "negative": 0,
+        "positive": 128
+      },
+      "shared_decrease": {
+        "max": 22,
+        "mean": 13.6640625,
+        "min": 3,
+        "negative": 0,
+        "positive": 128
+      },
+      "shared_early": {
+        "max": 1.5689572063903614,
+        "mean": 1.4419537485076255,
+        "min": 1.2936414696414698,
+        "negative": 0,
+        "positive": 128
+      },
+      "shared_increase": {
+        "max": 24,
+        "mean": 11.34375,
+        "min": 5,
+        "negative": 0,
+        "positive": 128
+      },
+      "shared_late": {
+        "max": 1.5582371876489525,
+        "mean": 1.4053866985377952,
+        "min": 1.3078483245149912,
+        "negative": 0,
+        "positive": 128
+      },
+      "turnover": {
+        "max": 0.1848342593079435,
+        "mean": 0.06572658027204784,
+        "min": -0.08737567368399013,
+        "negative": 12,
+        "positive": 116
+      },
+      "within_shared": {
+        "max": 0.2504855144855145,
+        "mean": -0.03656704996983028,
+        "min": -0.1777762811663739,
+        "negative": 88,
+        "positive": 40
+      }
+    }
+  },
+  "raw_rows_exported": false,
+  "source": {
+    "affirmative_adults": 87517,
+    "complete_six_year_positive_logs": 268,
+    "physical_logs": 379,
+    "rows": 59850,
+    "source_hosts": [
+      "AH",
+      "BI",
+      "BU",
+      "DG",
+      "EI",
+      "ES",
+      "FI",
+      "HB",
+      "KB",
+      "KI",
+      "LA",
+      "LI",
+      "PA"
+    ]
+  },
+  "status": "DESCRIPTIVE_COMPLETE",
+  "v1_strict_stops_preserved": true
+}

@@ -1,0 +1,174 @@
+{
+  "archive_sha256": "42a0c2dc732e91506f7d23c28ab70dfea67d48c99b610a9b1f0bb7e2ab7623f2",
+  "author_code_evidence": {
+    "Sup_CODE/Code/Fig_R5A.py": {
+      "relevant_code": [
+        {
+          "context": [
+            "# Let's see if there is a relationship between the sampling effort of a year and the number of species or links in that network.",
+            "from Functions import*",
+            "import seaborn as sns"
+          ],
+          "line": 1
+        }
+      ],
+      "sha256": "7050eeb589278e2f383a939abd0a7319f03e910dea5eafa3cb96e17c01354b27"
+    },
+    "Sup_CODE/Code/Fig_S10_S11_S12_TableS4.py": {
+      "relevant_code": [
+        {
+          "context": [
+            "#Generate SEM diagram without singletons: filter data from abundance to just the singleton species",
+            "filename=\"../Data/Abn_Pheno.csv\"",
+            "PPols_df=pd.read_csv(filename, index_col=0)",
+            "PPols_df.set_index([\"Site_ID\",\"Year\",\"Pol_gen_sp\"],inplace=True)"
+          ],
+          "line": 384
+        },
+        {
+          "context": [
+            "",
+            "filename=\"../Data/Abn_Pheno_P.csv\"",
+            "PPlants_df=pd.read_csv(filename)",
+            "PPlants_df.set_index([\"Site_ID\",\"Year\",\"Plant_gen_sp\"],inplace=True)"
+          ],
+          "line": 388
+        }
+      ],
+      "sha256": "8784a4d5e8affcd8ba968ac18ee57b1a3ab771e0464ad0caad86f5d0251f2c04"
+    },
+    "Sup_CODE/Code/Figure4_Table1_FigS5.py": {
+      "relevant_code": [
+        {
+          "context": [
+            "",
+            "filename=\"../Data/Abn_Pheno.csv\"",
+            "PPols_df=pd.read_csv(filename, index_col=0)",
+            "PPols_df.set_index([\"Site_ID\",\"Year\",\"Pol_gen_sp\"],inplace=True)"
+          ],
+          "line": 88
+        },
+        {
+          "context": [
+            "",
+            "filename=\"../Data/Abn_Pheno_P.csv\"",
+            "PPlants_df=pd.read_csv(filename)",
+            "PPlants_df.set_index([\"Site_ID\",\"Year\",\"Plant_gen_sp\"],inplace=True)"
+          ],
+          "line": 92
+        }
+      ],
+      "sha256": "9e7ca2b71ccafa9630af639c535f79819f1c5e7e28c117144f43c1d922249816"
+    },
+    "Sup_CODE/Code/Functions.py": {
+      "relevant_code": [
+        {
+          "context": [
+            "def read_database():",
+            "    filename=\"../Data/Ilist_byyear.csv\" ",
+            "    ",
+            "    Ilist=pd.read_csv(filename,index_col=0)"
+          ],
+          "line": 20
+        }
+      ],
+      "sha256": "197e594e0ed6fa43098e08c052d0da21cd6765bf03e12716b4b0db8153d55269"
+    },
+    "Sup_CODE/Code/Table_S2.py": {
+      "relevant_code": [
+        {
+          "context": [
+            "",
+            "filename=\"../Data/A_Abn.pickle\"",
+            "A_Abn_df  = pd.read_pickle(filename)",
+            ""
+          ],
+          "line": 6
+        },
+        {
+          "context": [
+            "",
+            "filename=\"../Data/P_Abn.pickle\"",
+            "P_Abn_df  = pd.read_pickle(filename)",
+            ""
+          ],
+          "line": 9
+        }
+      ],
+      "sha256": "d3803ce7dd0e7b529750bdc6a6dc679233e7654ba1826176b81c1ea5ea8cdc8f"
+    }
+  },
+  "ecological_effects": 0,
+  "model_fits": 0,
+  "original_data_rows_decoded": 0,
+  "readme_relevant_lines": [
+    "Raw data is stored in the Data folder, containing the interaction matrices of each year (Ilist_byyear.csv), and the phenology and abundances of the pollinator and plant species (Abn_Pheno.csv and Ab_PhenoP.csv). In this updated version we have also aded the dataframe of land uses (land_uses), as well as the interaction matrices excluding singleton species (Ilist_byyear_NS.csv), and the interaction matrices based on overlapping coexistence (Overlap_matrices.csv). The abundances of pollinators and",
+    "Interactions. The file Ilist_byyear contains the unweighted interaction networks of each year.",
+    "The files \"Abn_Pheno.csv\" and \"Abn_PhenoP.csv\" contains the phenologies and abundances of the permanent pollinator and plant species respectively.",
+    "Abundance, number of pollinators recorded in the field in a given year and site, normalized by the sampling effort, or number of flowers of the plant species, normalized by the sampling effort.",
+    "Phenology, number of days the species was recorded on the field in a given year and site",
+    "area: the percentage of area with a particular use within 1km buffer circular area around the study site.",
+    "Table S5 requires an intensive simulation effort. The analysiis  can be exacuted with following line of command:"
+  ],
+  "readme_sha256": "7c580e8e02d5a069dfdf0df4f825f2b89e370ff9d3532854739ec31c172e10b8",
+  "status": "NAMED_INPUT_SCHEMA_AUDITED",
+  "tables": {
+    "Abn_Pheno.csv": {
+      "bytes": 62602,
+      "fields": [
+        "",
+        "Site_ID",
+        "Year",
+        "Pol_gen_sp",
+        "Abundance",
+        "Phenology"
+      ],
+      "sha256": "5c283dce4e624fb330a133ffb955c73c0b7113e5bfff811b7ffa33a988c8cd50"
+    },
+    "Abn_Pheno_P.csv": {
+      "bytes": 32554,
+      "fields": [
+        "Site_ID",
+        "Year",
+        "Plant_gen_sp",
+        "AbundanceP",
+        "PhenologyP"
+      ],
+      "sha256": "7cfdc26b7af07c10509aa9fd323ca2c3b5048139a295e4ae1cc0f17449f544ca"
+    },
+    "Ilist_byyear.csv": {
+      "bytes": 197535,
+      "fields": [
+        "",
+        "Site_ID",
+        "Year",
+        "Pollinator_gen_sp",
+        "Plant_gen_sp"
+      ],
+      "sha256": "6b7485e6fc380bfb6b2579e681c95971b08d58dc5b2403b9c5d698832db23542"
+    },
+    "Overlap_matrices.csv": {
+      "bytes": 550947,
+      "fields": [
+        "Site_ID",
+        "Year",
+        "Plant_gen_sp",
+        "Pollinator_gen_sp"
+      ],
+      "sha256": "f8476b5e7cbb3e22b29df3be2c197f5206d9be58ef42c093e0321f2fc39a4492"
+    }
+  },
+  "provenance": {
+    "run": 48483313219,
+    "job": 148935983705,
+    "commit": "d3dc5a303ce956cb5b779747b3f5bdb9e40a7762",
+    "artifacts": [
+      {
+        "id": 16371766268,
+        "digest": "sha256:b9ce7f9ab002f17a12766d10d8588237c4c8cecafbade22841bd6e544b9350b4",
+        "size": 2050
+      }
+    ],
+    "receipt_scope": "Actual job stdout; archive not independently replayed."
+  }
+}

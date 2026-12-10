@@ -1,0 +1,20 @@
+name: Forest BELongDead fixed cross-experiment host breadth
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - ".github/workflows/forest-belongdead-cross-experiment-breadth.yml"
+permissions:
+  contents: read
+jobs:
+  onepass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/belongdead_cross_experiment_breadth.py --test
+      # Empirical run 48475832116 consumed; both panels stopped without scores.

@@ -1,0 +1,12 @@
+name: Forest beetle Liebhold island checklist source gate
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-beetle-liebhold-island-source-gate.yml"
+permissions:
+  contents: read
+jobs:
+  frozen-source-receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Original public publisher file returned HTTP401; source receipt frozen. No repeated source acquisition."

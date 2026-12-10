@@ -1,0 +1,12 @@
+name: Forest beetle actual distribution public source admission
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-beetle-distribution-source-admission.yml"
+permissions:
+  contents: read
+jobs:
+  frozen-source-receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Source admission consumed. No original source replay. See documented receipt."
