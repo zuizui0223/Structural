@@ -1,0 +1,118 @@
+{
+  "analysis": "earlier-release conditional measured resource buffering",
+  "author_data_readme": "This folder contians the data on abundances, interactions and patch sizes.\n\nHow to interpret the datasets of abundance (Flower_abundances.csv, Pollinator_abundances.csv):\nFor plants and pollinators yearly abundances at each site are stored in a CSV with multiple indexes.\n\tRows: Pollinator/Plant_gen_sp: Includes the genus and species of the different species recorded.\n\n\tColumns: Both Site_ID and year are used as vertical indexes.\n\n\tValues: The cell value indicates the abundance (corrected by the sampling effort of that year) of each species, at each site on a given year. \n\nHow to interpret the dataset of unweighted or weighted interactions (Interactions.csv,  InteractionsW_new.csv):\nThe different networks of plant-pollinator interactions are stored in a CSV with multiple indexes:\n\tRows: each of the different interactions\n\n\tColumns: Site_ID, pollinator_gen_sp (genus and species of the pollinator), Plant_gen_sp (genus and species of the plant), \"0\" (Interaction, 0=NO, 1=YES) in unweigted data-base, or a number indicating \tthe frequency of the interaction in the weighted data-base. \n\nSince some plants were present in the field, even if they were not recorded interacting with any pollinator, we included them in the interaction dataset with the interaction value of \"0\". This is because in order to compare the theoretical model with the empirical prediction we needed these plants to be included, even if they did not interact with any pollinator.",
+  "author_zero_column_code_evidence": [
+    {
+      "file": "1-Community_stability.py",
+      "line": 91,
+      "text": "web=siteweb_list.reset_index().pivot(index=\"Plant_gen_sp\",columns=\"Pollinator_gen_sp\",values=\"0\")"
+    },
+    {
+      "file": "2-Species_stability.py",
+      "line": 26,
+      "text": "myweb=siteweb_list.reset_index().pivot(index=\"Plant_gen_sp\",columns=\"Pollinator_gen_sp\",values=\"0\").T"
+    },
+    {
+      "file": "Figure_S4.py",
+      "line": 28,
+      "text": "myweb=siteweb_list.reset_index().pivot(index=\"Plant_gen_sp\",columns=\"Pollinator_gen_sp\",values=\"0\")"
+    },
+    {
+      "file": "Table_S2.py",
+      "line": 30,
+      "text": "web=siteweb_list.reset_index().pivot(index=\"Plant_gen_sp\",columns=\"Pollinator_gen_sp\",values=\"0\").T"
+    },
+    {
+      "file": "Table_S2.py",
+      "line": 51,
+      "text": "web=siteweb_list.reset_index().pivot(index=\"Plant_gen_sp\",columns=\"Pollinator_gen_sp\",values=\"0\").T"
+    }
+  ],
+  "documented_date_semantics": false,
+  "documented_observation_context": true,
+  "endpoint": "local annual link redetection",
+  "feature_names": [
+    "visitor_initial",
+    "local_degree",
+    "donor_degree",
+    "donor_sites",
+    "alternative_count",
+    "local_partner_flower_initial",
+    "total_flower_initial",
+    "total_flower_next",
+    "plant_richness_initial",
+    "plant_richness_next",
+    "gain",
+    "loss",
+    "alternative_fraction",
+    "year_index",
+    "next_effort",
+    "donor_census_coverage"
+  ],
+  "fresh_confirmation": false,
+  "model_fits": 0,
+  "prior_strict_stop_preserved": true,
+  "reason": "ValueError: author documentation does not establish observed annual links and column-0 date/year",
+  "source_census": {
+    "plant": {
+      "column_levels": [
+        "Site_ID",
+        "Year"
+      ],
+      "noninteger_cells": 1096,
+      "positive_cells": 1164,
+      "sha256": "6e653a67dc765622c26facbe33ab6053d557e363e643d8f42584203987dfc022",
+      "shape": [
+        123,
+        72
+      ],
+      "sites": 12,
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "zero_cells": 7692
+    },
+    "visitor": {
+      "column_levels": [
+        "Site_ID",
+        "Year"
+      ],
+      "noninteger_cells": 1266,
+      "positive_cells": 1280,
+      "sha256": "613d05a5d74d3e8be49e497cb3fd19cb26b67927ff2373c12def2e6203ea5173",
+      "shape": [
+        167,
+        72
+      ],
+      "sites": 12,
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "zero_cells": 10744
+    }
+  },
+  "status": "SOURCE_OR_MODEL_STOP",
+  "provenance": {
+    "run": 48495040603,
+    "job": 148975117695,
+    "commit": "33c312e4ca3462c4b0711edaeb02be10bde8dc87",
+    "artifacts": [
+      {
+        "id": 16376068350,
+        "digest": "sha256:278652899d9e03f34cf52137cf1a16bb47a62c13caf4d120b9a9bc05d2a264f6",
+        "size": 1672
+      }
+    ],
+    "scope": "Actual aggregate log; archive not independently replayed."
+  }
+}
