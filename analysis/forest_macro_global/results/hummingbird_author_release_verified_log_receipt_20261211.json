@@ -1,0 +1,1653 @@
+{
+  "analysis": "public author release identity inventory",
+  "archive_bytes": 7968135,
+  "archive_md5": "107bfcc06117498aaee93d7c01fab5ba",
+  "archive_sha256": "355c27b8b047cc400bb374d0a3e7f36404687f8bd2310cf235b4e1a88b51dadd",
+  "author_method_lines": [
+    {
+      "method_lines": [
+        [
+          48,
+          "   |   |-- 04_analyzing_telemetry_data.Rmd"
+        ],
+        [
+          58,
+          "   |   |   |-- 04_analyzing_telemetry_data.html"
+        ],
+        [
+          93,
+          "   |   |-- 04_calculating_capture_and_recapture_rates.Rmd"
+        ],
+        [
+          95,
+          "   |   |-- 06_processing_telemetry_data.Rmd"
+        ],
+        [
+          96,
+          "   |   |-- 07_calculating_telemetry_effort.Rmd"
+        ],
+        [
+          97,
+          "   |   |-- 08_calculating_telemetry_time_at_location.Rmd"
+        ],
+        [
+          98,
+          "   |   |-- 09_creating_telemetry_response_variables.Rmd"
+        ],
+        [
+          106,
+          "   |   |   |-- 04_calculating_capture_and_recapture_rates.html"
+        ],
+        [
+          108,
+          "   |   |   |-- 06_processing_telemetry_data.html"
+        ],
+        [
+          109,
+          "   |   |   |-- 07_calculating_telemetry_effort.html"
+        ],
+        [
+          110,
+          "   |   |   |-- 08_calculating_telemetry_time_at_location.html"
+        ],
+        [
+          111,
+          "   |   |   |-- 09_creating_telemetry_response_variables.html"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/README.md"
+    },
+    {
+      "method_lines": [
+        [
+          59,
+          "visit_data <- read.csv(\"../../data/export/for_analysis/Camera_visitation_rates.csv\") %>%"
+        ],
+        [
+          65,
+          "visit_data_marked <- read.csv(\"../../data/export/for_analysis/Camera_visitation_rates_marked_birds.csv\") %>%"
+        ],
+        [
+          67,
+          "  mutate(subanalysis = \"marked_birds\")"
+        ],
+        [
+          70,
+          "heto_removed <- read.csv(\"../../data/export/for_analysis/Site_and_replicate_characteristics.csv\") %>%"
+        ],
+        [
+          74,
+          "plant_species_names <- read.csv(\"../../data/import/data/Plant_codes_species_list.csv\") %>%"
+        ],
+        [
+          129,
+          "visit_data_for_analysis %>% filter(subanalysis == \"marked_birds\") %>% pull(plant_species) %>% unique() %>% length()"
+        ],
+        [
+          145,
+          "subanalysis = c(\"all_birds\", \"marked_birds\")"
+        ],
+        [
+          398,
+          "  filter(analysis == \"camera_HETO\" & subanalysis == \"marked_birds\" & bird_group == \"all_spp\" & model_type == \"categorical\") %>%"
+        ],
+        [
+          436,
+          "  filter(analysis == \"camera_non-HETO\" & subanalysis == \"marked_birds\" & bird_group == \"all_spp\" & model_type == \"categorical\") %>%"
+        ],
+        [
+          490,
+          "    if(subanalysis == \"marked_birds\"){"
+        ],
+        [
+          507,
+          "    if(subanalysis == \"marked_birds\"){"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/01_analyzing_camera_data.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          16,
+          "- Hummingbird recapture rate (number of birds tagged 'pre' that were recaptured 'post')"
+        ],
+        [
+          52,
+          "capture_data <- read.csv(\"../../data/export/for_analysis/Capture_rates.csv\") %>%"
+        ],
+        [
+          59,
+          "#Recapture data"
+        ],
+        [
+          62,
+          "recapture_data <- read.csv(\"../../data/export/for_analysis/Recapture_rates.csv\") %>%"
+        ],
+        [
+          63,
+          "  mutate(subanalysis = \"recaptures\") %>%"
+        ],
+        [
+          67,
+          "head(recapture_data)"
+        ],
+        [
+          70,
+          "heto_removed <- read.csv(\"../../data/export/for_analysis/Site_and_replicate_characteristics.csv\") %>%"
+        ],
+        [
+          77,
+          "  bind_rows(recapture_data) %>%"
+        ],
+        [
+          95,
+          "**Explore recap data: what is average recapture rate?**"
+        ],
+        [
+          98,
+          "recap_sum01 <- recapture_data %>%"
+        ],
+        [
+          104,
+          "#Summary in a slightly different way: out of all birds captured, across sites/years, what percentage were recaptured?"
+        ],
+        [
+          105,
+          "recap_sum02 <- recapture_data %>%"
+        ],
+        [
+          121,
+          "subanalysis = c(\"captures\", \"recaptures\")"
+        ],
+        [
+          210,
+          "**Recaptures**"
+        ],
+        [
+          213,
+          "  filter(analysis == \"captures\" & subanalysis == \"recaptures\" & bird_group == \"all_spp\" & model_type == \"categorical\") %>%"
+        ],
+        [
+          259,
+          "  if(subanalysis == \"recaptures\"){"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/02_analyzing_capture_data.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          2,
+          "title: \"Analyzing body mass of recaptures\""
+        ],
+        [
+          15,
+          "- The body mass of hummingbirds captured during both experimental periods (pre and post; 'recaptures')"
+        ],
+        [
+          37,
+          "2. For each recaptured hummingbird from the experiment (2016-2018), use the allometric equation to calculate predicted body mass for a given wing length. For each bird, I therefore need data about wing length and body mass."
+        ],
+        [
+          60,
+          "data_mass_wing_regressions <- read.csv(\"../../data/export/for_analysis/Capture_morphological_measurements.csv\") %>%"
+        ],
+        [
+          68,
+          "heto_removed <- read.csv(\"../../data/export/for_analysis/Site_and_replicate_characteristics.csv\") %>%"
+        ],
+        [
+          73,
+          "Create recapture dataset for analysis"
+        ],
+        [
+          75,
+          "#Recaptures that I will analyze body mass for"
+        ],
+        [
+          76,
+          "recaptures_experiment_all_spp <- data_mass_wing_regressions %>%"
+        ],
+        [
+          81,
+          "recaptures_experiment_greh_visa <- recaptures_experiment_all_spp %>%"
+        ],
+        [
+          86,
+          "recaptures_experiment_for_analysis <- recaptures_experiment_all_spp %>%"
+        ],
+        [
+          87,
+          "  bind_rows(recaptures_experiment_greh_visa) %>%"
+        ],
+        [
+          220,
+          "  filter(bird_id %in% recaptures_experiment_for_analysis$bird_id)"
+        ],
+        [
+          263,
+          "data_for_analysis <- recaptures_experiment_for_analysis %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/03_analyzing_relative_body_mass.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          2,
+          "title: \"Analyzing telemetry data\""
+        ],
+        [
+          48,
+          "#Telemetry data, all hummingbird species"
+        ],
+        [
+          49,
+          "telem_data <- read.csv(\"../../data/export/for_analysis/Telemetry_proportion_time_in_patch.csv\") %>%"
+        ],
+        [
+          61,
+          "heto_removed <- read.csv(\"../../data/export/for_analysis/Site_and_replicate_characteristics.csv\") %>%"
+        ],
+        [
+          75,
+          "  mutate(analysis = \"telemetry\") %>%"
+        ],
+        [
+          76,
+          "  mutate(subanalysis = \"telemetry\") %>%"
+        ],
+        [
+          93,
+          "analysis = c(\"telemetry\")"
+        ],
+        [
+          142,
+          "  filter(analysis == \"telemetry\" & subanalysis == \"telemetry\" & bird_group == \"all_spp\")"
+        ],
+        [
+          222,
+          "path_name <- c(\"../../results/analysis/assumption_checks/telemetry\")"
+        ],
+        [
+          253,
+          "saveRDS(results, \"../../results/analysis/rds_files/Telemetry_results.rds\")"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/04_analyzing_telemetry_data.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          55,
+          "tube_data <- read.csv(\"../../data/export/for_analysis/Pollen_tube_pollination_success.csv\") %>%"
+        ],
+        [
+          59,
+          "heto_removed <- read.csv(\"../../data/export/for_analysis/Site_and_replicate_characteristics.csv\") %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/05_analyzing_pollen_tubes.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          47,
+          "captures <- readRDS(\"../../results/analysis/rds_files/Capture_results.rds\")"
+        ],
+        [
+          49,
+          "telemetry <- readRDS(\"../../results/analysis/rds_files/Telemetry_results.rds\")"
+        ],
+        [
+          51,
+          "cameras <- readRDS(\"../../results/analysis/rds_files/Camera_results.rds\") %>%"
+        ],
+        [
+          55,
+          "pollen_tubes <- readRDS(\"../../results/analysis/rds_files/Pollen_tube_results.rds\") %>%"
+        ],
+        [
+          59,
+          "body_mass <- readRDS(\"../../results/analysis/rds_files/Body_mass_results.rds\")"
+        ],
+        [
+          62,
+          "  bind_rows(telemetry) %>%"
+        ],
+        [
+          74,
+          "nonheto_species <- read.csv(\"../../data/export/supp_tables/List_of_non-Heliconia_camera_species.csv\") %>%"
+        ],
+        [
+          147,
+          "  filter(subanalysis == \"recaptures\") %>%"
+        ],
+        [
+          191,
+          "* Telemetry (betabinomial; proportion of time spent in focal area)"
+        ],
+        [
+          193,
+          "* Recaptures (binomial; proportion of birds recaptured during 'post' period)"
+        ],
+        [
+          214,
+          "#TELEMETRY AND POLLEN TUBES (logit link)"
+        ],
+        [
+          215,
+          "contrasts_telemetry_pollen_tubes <- results_categorical %>%"
+        ],
+        [
+          216,
+          "  filter(analysis == \"telemetry\" | analysis == \"pollen_tubes\") %>%"
+        ],
+        [
+          222,
+          "#RECAPTURES (logit link, but don't have the treatment x period interaction)"
+        ],
+        [
+          224,
+          "  filter(subanalysis == \"recaptures\") %>%"
+        ],
+        [
+          243,
+          "  bind_rows(contrasts_telemetry_pollen_tubes) %>%"
+        ],
+        [
+          246,
+          "#Contrasts reflecting the coefficient of interest (interaction term for all analyses except recaptures)"
+        ],
+        [
+          250,
+          "  bind_rows(contrasts_telemetry_pollen_tubes) %>%"
+        ],
+        [
+          280,
+          "           (subanalysis == \"recaptures\" & (term == \"control_treatmenttreatment\" | term == \"log_calories_removed_per_ha\"))) %>%"
+        ],
+        [
+          287,
+          "  mutate(primary_vs_additional = ifelse(subanalysis == \"recaptures\" | subanalysis == \"marked_birds\" | subanalysis == \"body_mass\", \"additional\", \"primary\")) %>% "
+        ],
+        [
+          288,
+          "  mutate(analysis = factor(analysis, levels = c(\"captures\", \"telemetry\", \"camera_HETO\", \"camera_non-HETO\", \"camera_non-HETO_separate\", \"pollen_tubes\"))) %>%"
+        ],
+        [
+          303,
+          "  mutate(primary_vs_additional = ifelse(subanalysis == \"recaptures\" | subanalysis == \"marked_birds\" | subanalysis == \"body_mass\", \"additional\", \"primary\")) %>% "
+        ],
+        [
+          304,
+          "  mutate(analysis = factor(analysis, levels = c(\"captures\", \"telemetry\", \"camera_HETO\", \"camera_non-HETO\", \"camera_non-HETO_separate\", \"pollen_tubes\"))) %>%"
+        ],
+        [
+          348,
+          "  filter(subanalysis != \"recaptures\") %>%"
+        ],
+        [
+          351,
+          "  mutate(ymax = ifelse(analysis == \"telemetry\", 0.6, ymax)) %>%"
+        ],
+        [
+          353,
+          "  mutate(ybreak = ifelse(analysis == \"pollen_tubes\" | analysis == \"telemetry\", 25, ybreak)) %>%"
+        ],
+        [
+          359,
+          "#This is only for recapture probability (recaptures were only quantified during 'post' period)"
+        ],
+        [
+          361,
+          "  filter(subanalysis == \"recaptures\") %>%"
+        ],
+        [
+          384,
+          "#TELEMETRY"
+        ],
+        [
+          385,
+          "telemetry_contrast_plot <- contrasts_of_contrasts_df %>%"
+        ],
+        [
+          386,
+          "  filter(analysis == \"telemetry\" & subanalysis == \"all_replicates\") %>%"
+        ],
+        [
+          391,
+          "telemetry_contrast_plot"
+        ],
+        [
+          443,
+          "  filter(analysis == \"camera_HETO\" & subanalysis == \"marked_birds\") %>%"
+        ],
+        [
+          454,
+          "  filter(analysis == \"camera_non-HETO\" & subanalysis == \"marked_birds\") %>%"
+        ],
+        [
+          463,
+          "#RECAPTURES"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/06_compiling_visualizing_results.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          53,
+          "sighting_durations_for_analysis <- read.csv(\"../../data/export/for_analysis/Camera_visit_durations.csv\") %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/07_analyzing_camera_data_visit_duration.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          34,
+          "site_characteristics <- read.csv(\"../../data/export/for_analysis/Site_and_replicate_characteristics.csv\") %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/08_comparing_site_characteristics_control_vs_treatment.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          25,
+          "weights <- read.csv(\"../../data/export/for_analysis/Weights.csv\")"
+        ],
+        [
+          26,
+          "percentage_calories_removed_tailored <- read.csv(\"../../data/export/for_analysis/Percentage_calories_removed.csv\")"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/09_visualizing_weights_and_percentage_resources_removed.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          86,
+          "    ylabel <- c(\"Proportion of birds recaptured\")"
+        ],
+        [
+          92,
+          "    ylabel <- c(\"Recapture probability (%)\")"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/helper_functions/Plotting_helper_functions.R"
+    },
+    {
+      "method_lines": [
+        [
+          49,
+          "exp_info <- read.csv(\"data/import/data/Experiment_dates_2016-2018.csv\") %>%"
+        ],
+        [
+          65,
+          "centroids <- read.csv(\"data/export/intermediate/Focal_area_sizes_and_centroids.csv\") %>%"
+        ],
+        [
+          86,
+          "nets <- read.csv(\"data/import/data/captures/Nets_2016-2018.csv\") %>%"
+        ],
+        [
+          95,
+          "cameras <- read.csv(\"data/import/data/cameras/Camera_locations_2016-2018.csv\") %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/maps/Making_maps_Calculating_distance_between_sites.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          42,
+          "resource_data <- read.csv(\"../../data/import/data/resource_counts/Resource_counts_2016-2018.csv\") %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/01_handling_unknown_count_units.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          73,
+          "resource_data <- read.csv(\"../../data/export/intermediate/Resource_counts_2016-2018_with_count_units.csv\") %>%"
+        ],
+        [
+          92,
+          "birkett_thesis <- read.csv(file.path(path_name, \"nectar_measurements/import/Nectar_data_2014_Birkett_FLOWERS_PER_INFLOR.csv\"))"
+        ],
+        [
+          95,
+          "notes_column <- read.csv(file.path(path_name, \"resource_counts/flowers_per_inflor/Resource_counts_notes_column_flowers_per_inflorescence.csv\"))"
+        ],
+        [
+          98,
+          "nectar <- read.csv(file.path(path_name, \"nectar_measurements/Nectar_measurements_2014_2018.csv\"))"
+        ],
+        [
+          101,
+          "camera_counts <- read.csv(file.path(path_name, \"cameras/Camera_flower_counts_2016-2018.csv\")) %>%"
+        ],
+        [
+          427,
+          "atencio_estimates <- read.csv(\"../../data/import/data/resource_counts/flowers_per_inflor/Atencio_flores_por_inflorescencia_20200525.csv\", check.names = FALSE) %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/02_estimating_flowers_per_inflorescence.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          41,
+          "nectar <- read.csv(file.path(path_name, \"Nectar_measurements_2014_2018.csv\"))"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/03_summarizing_nectar_measurements.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          38,
+          "nectar_field <- read.csv(\"../../data/export/supp_tables/extra/Nectar_volume_and_concentration_summary.csv\") %>%"
+        ],
+        [
+          46,
+          "conversion_table <- read.csv(file.path(path_name, \"Kearns_Inouye_1993_Table_5-2.csv\")) %>%"
+        ],
+        [
+          50,
+          "nectar_lit <- read.csv(file.path(path_name, \"Nectar_measurements_from_literature_20200528.csv\")) %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/04_calculating_calories_per_flower.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          47,
+          "resource_counts <- read.csv(file.path(path_name, \"Resource_counts_2016-2018_with_count_units.csv\")) %>%"
+        ],
+        [
+          53,
+          "flowers_per_bracts <- read.csv(file.path(path_name, \"Heliconia_flowers_per_bracts_key.csv\")) %>%"
+        ],
+        [
+          58,
+          "flowers_per_inflor <- read.csv(file.path(path_name, \"Non-Heliconia_flowers_per_inflorescence_key.csv\")) %>% "
+        ],
+        [
+          62,
+          "calories_per_flower <- read.csv(file.path(path_name, \"Nectar_volume_concentration_and_calories_summary.csv\")) %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/05_calculating_calories_per_plant.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          53,
+          "resource_data <- read.csv(\"../../data/export/intermediate/Resource_counts_2016-2018_with_calories.csv\") %>% "
+        ],
+        [
+          58,
+          "focal_area_sizes <- read.csv(\"../../data/export/intermediate/Focal_area_sizes_and_centroids.csv\") %>%"
+        ],
+        [
+          65,
+          "plant_names <- read.csv(\"../../data/import/data/Plant_codes_species_list.csv\") %>%"
+        ],
+        [
+          70,
+          "camera_data <- read.csv(\"../../data/export/intermediate/Camera_data_filtered_for_normal_visitation.csv\") %>%"
+        ],
+        [
+          343,
+          "  summarise(video_hours = sum(video_length)) %>%"
+        ],
+        [
+          349,
+          "  summarise(video_hours = sum(video_hours)) %>%"
+        ],
+        [
+          378,
+          "- Any other bird groups of interest, which can be added as needed. In previous versions, I included subsets for telemetry species, etc."
+        ],
+        [
+          403,
+          "  mutate(video_hours = round(video_hours, digits = 0)) %>%"
+        ],
+        [
+          404,
+          "  select(plant_family, plant_species, plant_scientific_name, video_hours, num_cameras, num_sites, starts_with(\"all_spp\"), contains(\"greh_visa\"), everything())"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/06_summarizing_resource_availability.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          19,
+          "2. In the analysis of telemetry data, to determine the amount of time radio-tagged birds spent in the area"
+        ],
+        [
+          40,
+          "resource_data <- read.csv(\"../../data/import/data/resource_counts/Resource_counts_2016-2018.csv\") %>%"
+        ],
+        [
+          104,
+          "exp_info <- read.csv(\"../../data/import/data/Experiment_dates_2016-2018.csv\") %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/01_delineating_focal_areas.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          51,
+          "camera_data <- read.csv(\"../../data/import/data/cameras/Camera_data_with_flower_counts_2016-2018.csv\") %>%"
+        ],
+        [
+          57,
+          "bird_names <- read.csv(\"../../data/import/data/Hummingbird_codes_species_list.csv\") %>%"
+        ],
+        [
+          61,
+          "plant_names <- read.csv(\"../../data/import/data/Plant_codes_species_list.csv\") %>%"
+        ],
+        [
+          145,
+          "Calculate total number of video hours in full dataset (from which smaller datasets are created)"
+        ],
+        [
+          150,
+          "  summarise(video_hours = sum(video_length)) %>%"
+        ],
+        [
+          155,
+          "  summarise(video_hours = sum(video_hours)) %>%"
+        ],
+        [
+          195,
+          "  summarise(video_hours = sum(video_length)) %>%"
+        ],
+        [
+          197,
+          "  summarise(video_hours = sum(video_hours)) %>%"
+        ],
+        [
+          222,
+          "  summarise(video_hours = sum(video_length)) %>%"
+        ],
+        [
+          224,
+          "  summarise(video_hours = sum(video_hours)) %>%"
+        ],
+        [
+          267,
+          "#How many video hours are there for 2017-2018? Calculate hours in this dataset"
+        ],
+        [
+          272,
+          "  summarise(video_hours = sum(video_length)) %>%"
+        ],
+        [
+          274,
+          "  summarise(video_hours = sum(video_hours)) %>%"
+        ],
+        [
+          286,
+          "captures <- read.csv(\"../../data/import/data/captures/Hummingbird_captures_2010-2018.csv\") %>%"
+        ],
+        [
+          289,
+          "captures_marked_birds <- captures %>%"
+        ],
+        [
+          296,
+          "(num_marked_indivduals <- unique(captures_marked_birds$color_id) %>% length())"
+        ],
+        [
+          298,
+          "duplicated_marks <- captures_marked_birds %>%"
+        ],
+        [
+          335,
+          "#How many video hours for this dataset?"
+        ],
+        [
+          340,
+          "  summarise(video_hours = sum(video_length)) %>%"
+        ],
+        [
+          342,
+          "  summarise(video_hours = sum(video_hours)) %>%"
+        ],
+        [
+          377,
+          "write.csv(sighting_rates, \"../../data/export/for_analysis/Camera_visitation_rates.csv\", row.names = FALSE) "
+        ],
+        [
+          378,
+          "write.csv(marked_sighting_rates, \"../../data/export/for_analysis/Camera_visitation_rates_marked_birds.csv\", row.names = FALSE)"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/02_filtering_summarizing_camera_data.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          45,
+          "nets <- read.csv(\"../../data/import/data/captures/Nets_2016-2018.csv\") %>%"
+        ],
+        [
+          51,
+          "times <- read.csv(\"../../data/import/data/captures/Capture_session_times_2016-2018.csv\") %>%"
+        ],
+        [
+          152,
+          "Question: when was there a pre-to-post difference in capture effort? This will be important to know for the analysis of recaptures, because that analysis does not control for effort."
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/03_calculating_capture_effort.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          2,
+          "title: \"Calculating capture & recapture rates\""
+        ],
+        [
+          19,
+          "2. Recapture rates: proportion of birds captured (and tagged) during the 'pre' period that were recaptured during the 'post' period"
+        ],
+        [
+          25,
+          "Explore capture data and summarize for results/methods. How many total hummingbirds captured? Recaptures? etc."
+        ],
+        [
+          42,
+          "#3. Remove day recaptures"
+        ],
+        [
+          43,
+          "#4. Remove bird that died during first capture (not around to be recaptured in post)"
+        ],
+        [
+          45,
+          "captures <- read.csv(\"../../data/import/data/captures/Hummingbird_captures_2010-2018.csv\") %>%"
+        ],
+        [
+          57,
+          "net_hours <- read.csv(\"../../data/export/intermediate/Net-hours_2016-2018.csv\") %>%"
+        ],
+        [
+          63,
+          "bird_species_names <- read.csv(\"../../data/import/data/Hummingbird_codes_species_list.csv\")"
+        ],
+        [
+          73,
+          "- Total number of captures, omitting day recaptures"
+        ],
+        [
+          76,
+          "First, double check to make sure day recaptures have been removed. I filtered them out above (status != \"DR\"), but it's possible some could have slipped through."
+        ],
+        [
+          90,
+          "#Total number of captures (omitting day recaptures)"
+        ],
+        [
+          125,
+          "## Step 3: Identify and summarize recaptures on different levels"
+        ],
+        [
+          131,
+          "Birds recaptured in different sites"
+        ],
+        [
+          133,
+          "#Calculate number of sites/bird to get recaptures across sites"
+        ],
+        [
+          144,
+          "#Possible recaptures across sites: "
+        ],
+        [
+          149,
+          "#Unlikely recaptures across sites"
+        ],
+        [
+          150,
+          "#RTAH SA4722 - both captures in 2017, p204/p49. Confirmed data entry error for initial capture - new band, NOT a recapture. Missing datashet for supposed (new) capture on 29-Apr-17 but probably a typo in that band number."
+        ],
+        [
+          151,
+          "#STRH SA4207 - both captures in 2018, p29/p10. Suspected typo - new band in both, NOT a recapture."
+        ],
+        [
+          157,
+          "Birds recaptured across years"
+        ],
+        [
+          168,
+          "#15 birds caught in different years. This includes 1 bird (GCBR SA4102) recaptured across sites"
+        ],
+        [
+          172,
+          "Birds recaptured within an experiment (i.e., birds caught pre and post); this is what I'm interested in"
+        ],
+        [
+          182,
+          "#34 birds caught in both pre and post. Will use this later on to calculate recapture rate (proportion of birds tagged pre that were re-captured post)"
+        ],
+        [
+          187,
+          "The breakdown in the difference between 383 total captures and 332 unique individuals (i.e., how the 51 recaptures are partitioned)"
+        ],
+        [
+          189,
+          "- 2 bird recaptured across sites --> +2"
+        ],
+        [
+          190,
+          "- 15 birds recaptured across years, but 1 of those birds already accounted for in birds recaptured across sites (-1). But then two birds were re-caught 3 times, not 2 (+2) --> +16"
+        ],
+        [
+          191,
+          "- 34 birds recaptured within experiment, but 1 of those birds already accounted for in birds recaptured across years (STRH SA4200) --> +33"
+        ],
+        [
+          279,
+          "DECISION: For space use variables (captures + telemetry), remove replicates without confirmed presence of hummingbird(s) in focal area during 'pre' period. This also makes since because if bird was not using site during pre period, we wouldn't expect"
+        ],
+        [
+          295,
+          "## Step 6: Summarize recapture data for analysis"
+        ],
+        [
+          297,
+          "Here, 'recaptures' = birds caught during both of the capture sessions, pre AND post"
+        ],
+        [
+          299,
+          "Recapture rate = proportion of birds tagged in first capture that were caught during second capture"
+        ],
+        [
+          301,
+          "Filter data to be used in recapture analysis"
+        ],
+        [
+          304,
+          "#2. Remove birds with suspect band numbers (likely typos in band number are indicated by asterisk as of 1/25/2021). Need to remove these birds from recapture analysis, because recaptures based on band number match"
+        ],
+        [
+          305,
+          "data_for_recaptures <- captures %>%"
+        ],
+        [
+          310,
+          "Identify recaptures"
+        ],
+        [
+          313,
+          "pre_birds <- data_for_recaptures %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/04_calculating_capture_and_recapture_rates.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          21,
+          "2. For each recaptured hummingbird from the experiment (2016-2018), use the allometric equation to calculate predicted body mass for a given wing length. For each bird, I therefore need data about wing length and body mass."
+        ],
+        [
+          42,
+          "bird_names <- read.csv(\"../../data/import/data/Hummingbird_codes_species_list.csv\") %>%"
+        ],
+        [
+          48,
+          "#Remove day recaptures (hummingbirds captured twice during same capture session)"
+        ],
+        [
+          49,
+          "captures_all_years <- read.csv(\"../../data/import/data/captures/Hummingbird_captures_2010-2018.csv\") %>%"
+        ],
+        [
+          60,
+          "recap_list <- read.csv(\"../../data/export/intermediate/Birds_recaptured_post.csv\")"
+        ],
+        [
+          63,
+          "## Step 2: Prepare recapture data (experiment only) for further analysis"
+        ],
+        [
+          65,
+          "Subset capture data to hummingbirds recaptured during Heliconia removal experiment (2016-2018)"
+        ],
+        [
+          67,
+          "recaptures_experiment <- captures_all_years %>%"
+        ],
+        [
+          71,
+          "To calculate a relative body mass, I need wing length (the measure of structural size) and the measured body mass. Make sure recaptured birds have morphometric measurements."
+        ],
+        [
+          73,
+          "#However, sometimes a recaptured bird had multiple wing measurements. Will average across these measurements."
+        ],
+        [
+          74,
+          "average_wing_lengths <- recaptures_experiment %>%"
+        ],
+        [
+          81,
+          "recaptures_experiment_measurements <- recaptures_experiment %>%"
+        ],
+        [
+          91,
+          "birds_missing_periods <- recaptures_experiment_measurements %>%"
+        ],
+        [
+          98,
+          "recaptures_experiment_for_analysis <- recaptures_experiment_measurements %>%"
+        ],
+        [
+          103,
+          "unique(recaptures_experiment_for_analysis$bird_id) %>% length()"
+        ],
+        [
+          106,
+          "recaptures_experiment_for_analysis %>%"
+        ],
+        [
+          115,
+          "#Remove original data for recaptures and replace with average wing lengths"
+        ],
+        [
+          116,
+          "#Remove data for bird species that are not in recapture dataset. I only need allometric equations for recaptured species"
+        ],
+        [
+          117,
+          "#Add column indicating whether bird is a recapture bird from experiment"
+        ],
+        [
+          118,
+          "recaptures_bird_species <- recaptures_experiment_for_analysis %>%"
+        ],
+        [
+          122,
+          "  filter(!(bird_id %in% recaptures_experiment_measurements$bird_id)) %>% #Remove original data associated with recaptures (i.e., bird caught in pre and post)"
+        ],
+        [
+          123,
+          "  bind_rows(recaptures_experiment_measurements) %>% #Add in averaged measurements"
+        ],
+        [
+          126,
+          "  filter(bird_species %in% recaptures_bird_species$bird_species) %>%"
+        ],
+        [
+          127,
+          "  mutate(experiment_bird = ifelse(bird_id %in% recaptures_experiment_for_analysis$bird_id, \"yes\", \"no\"))"
+        ],
+        [
+          132,
+          "#This dataset has all the data I need for analysis; recaptured individuals can be identified by the 'experiment_bird\" column"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/05_filtering_data_for_relative_body_mass.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          2,
+          "title: \"Processing telemetry data\""
+        ],
+        [
+          17,
+          "- Continue cleaning telemetry data, with focus on spatial data"
+        ],
+        [
+          41,
+          "telem_data <- read.csv(\"../../data/import/data/telemetry/Telemetry_data_2016-2018.csv\") %>%"
+        ],
+        [
+          50,
+          "nets <- read.csv(\"../../data/import/data/captures/Nets_2016-2018.csv\")"
+        ],
+        [
+          184,
+          "#Make telemetry points spatial. Only want the row_id and the coordinates, with missing coordinate values removed"
+        ],
+        [
+          190,
+          "#Make telemetry points into spatial (sf) object. use \"identity\" when the attributes uniquely identifies the geometry of particular \"thing\""
+        ],
+        [
+          215,
+          "#Add points back into telemetry data based on row_id"
+        ],
+        [
+          290,
+          "write.csv(telem_data04, \"../../data/export/intermediate/Telemetry_data_2016-2018_projected_coords.csv\", row.names = FALSE) "
+        ],
+        [
+          293,
+          "*Note: for analysis, will still need to filter out rows with missing data. But, some of these rows have information about telemetry effort, so leaving them in here for now.*"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/06_processing_telemetry_data.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          2,
+          "title: \"Calculating telemetry effort\""
+        ],
+        [
+          13,
+          "Due to missing data, it is not possible to calculate observation effort at level of individual bird; here, I calculate telemetry observation effort for each site and date."
+        ],
+        [
+          29,
+          "#Telemetry data"
+        ],
+        [
+          30,
+          "telem_data <- read.csv(\"../../data/export/intermediate/Telemetry_data_2016-2018_time_at_location.csv\") %>%"
+        ],
+        [
+          34,
+          "exp_info <- read.csv(\"../../data/import/data/Experiment_dates_2016-2018.csv\") %>%"
+        ],
+        [
+          39,
+          "obs_effort <- read.csv(\"../../data/import/data/telemetry/Telemetry_effort_time_per_bird_20211214.csv\") %>%"
+        ],
+        [
+          50,
+          "#1. Remove rows where 'bird_found' = 'yes_presence_only' (from when people scanned for signal) because there are no GPS points in telemetry data for these efforts"
+        ],
+        [
+          64,
+          "Also uses times recorded in the telemetry data to supplement explicitly recorded effort data. This was Matt's suggestion to deal with missing (i.e., not explicitly recorded) observation effort. Logic is that if at least one person is still in the fie"
+        ],
+        [
+          88,
+          "Extract first and last times from TELEMETRY DATA for a given patch and date"
+        ],
+        [
+          117,
+          "Extract first and last times across recorded observation effort AND telemetry data"
+        ],
+        [
+          156,
+          "That is, does recorded observation effort compare to observation effort estimated from start/end times of telemetry points? If pretty similar, it would be reasonable to fill in missing effort data with first/last telemetry points.)"
+        ],
+        [
+          219,
+          "The different ways of calculating observation effort are pretty correlated, but not always. Likely makes the most sense to take the smallest and largest times out of recorded observation effort *AND* first/last telemetry points, as done above."
+        ],
+        [
+          232,
+          "There are still dates where effort was not available. This could be because (a) nobody went out to do telemetry, or (b) people did telemetry but did not find the bird. Unfortunately I am not able to reconstruct what exactly happened; the observation "
+        ],
+        [
+          252,
+          "#There should be 6 dates per site, according to experimental design. However, there are sometimes fewer dates (mean: 5.3; median: 5), presumably due to scheduling need or unrecorded observation effort (coupled with no telemetry records)"
+        ],
+        [
+          295,
+          "When was telemetry typically conducted? In the morning, but from when to when?"
+        ],
+        [
+          313,
+          "- Typically did telemetry for ~5-6 days/site, ~3 hours per day"
+        ],
+        [
+          315,
+          "- 450 hours doing telemetry over three years (conservative estimate since some effort data are missing)"
+        ],
+        [
+          324,
+          "write.csv(effort_date, \"../../data/export/intermediate/Telemetry_effort_by_date.csv\", row.names = FALSE)"
+        ],
+        [
+          325,
+          "write.csv(effort_pp, \"../../data/export/intermediate/Telemetry_effort_pre_post.csv\", row.names = FALSE)"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/07_calculating_telemetry_effort.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          26,
+          "telem_data <- read.csv(\"../../data/export/intermediate/Telemetry_data_2016-2018_projected_coords.csv\") %>%"
+        ],
+        [
+          54,
+          "The challenge with calculating time spent in in patch: how much time did the bird spend at a location? Unfortunately, the time that the bird left the point was usually not recorded during 2016-2017 telemetry data. How to deal with rows missing this d"
+        ],
+        [
+          67,
+          "    Search keywords relating to stopping telemetry: 'STOP', 'END', 'FINISH', 'DONE', 'BREAK'"
+        ],
+        [
+          128,
+          "#But wait...I won't be using ALL of the telemetry data. There will be some filtering before I get to analysis. Hopefully filtering will get rid of some of the extremeness in times."
+        ],
+        [
+          246,
+          "write.csv(telem_data03, \"../../data/export/intermediate/Telemetry_data_2016-2018_time_at_location.csv\", row.names = FALSE)"
+        ],
+        [
+          249,
+          "*Note: for analysis, will still need to filter out rows with missing data. But, some of these rows have information about telemetry effort, so leaving them in here for now.*"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/08_calculating_telemetry_time_at_location.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          2,
+          "title: \"Creating telemetry response variables\""
+        ],
+        [
+          31,
+          "#Telemetry data"
+        ],
+        [
+          32,
+          "telem_data <- read.csv(\"../../data/export/intermediate/Telemetry_data_2016-2018_time_at_location.csv\") %>%"
+        ],
+        [
+          36,
+          "effort_date <- read.csv(\"../../data/export/intermediate/Telemetry_effort_by_date.csv\") %>%"
+        ],
+        [
+          43,
+          "birds_tagged <- read.csv(\"../../data/import/data/telemetry/Telemetry_birds.csv\") %>%"
+        ],
+        [
+          47,
+          "#Camera data, for checking telemetry data"
+        ],
+        [
+          48,
+          "camera_data <- read.csv(\"../../data/import/data/cameras/Camera_data_with_flower_counts_2016-2018.csv\")"
+        ],
+        [
+          51,
+          "bird_names <- read.csv(\"../../data/import/data/Hummingbird_codes_species_list.csv\") %>%"
+        ],
+        [
+          77,
+          "#Add time-in-patch data to list of all telemetry birds, so it's clear which birds are missing data"
+        ],
+        [
+          94,
+          "* **Never found:** How many were never detected again? Either during telemetry OR on camera"
+        ],
+        [
+          95,
+          "* **Data reliability:** How many birds were unreliably detected? I.e., not detected during telemetry but seen on camera during period of radio telemetry"
+        ],
+        [
+          96,
+          "* **Never found in focal area:** How many were never detected in focal area again? Either during telemetry OR on camera"
+        ],
+        [
+          97,
+          "* **Never found in focal area during 'pre' period:** How many were detected in focal area again, but never in during pre period? Either during telemetry OR on camera"
+        ],
+        [
+          109,
+          "- Determine whether birds never found during radio telemetry were indeed never detected on camera"
+        ],
+        [
+          111,
+          "- Check the reliability of the telemetry data on any given date. That is, if birds that were detected on camera during telemetry observations but were not included in telemetry data during that time, then those data are suspect."
+        ],
+        [
+          123,
+          "#Sights of marked birds with transmitters, but only when they appeared on camera *during telemetry observation on a given date*"
+        ],
+        [
+          132,
+          "**Identify birds never found in telemetry data OR camera data**"
+        ],
+        [
+          134,
+          "#These birds were never found during telemetry (i.e., aren't in telemetry data at all). Though note that they might be detected on camera!"
+        ],
+        [
+          142,
+          "#Were any birds that were completely missing from telemetry data then found on camera?"
+        ],
+        [
+          148,
+          "#Nope, if they weren't found in telemetry data, they weren't found at all."
+        ],
+        [
+          151,
+          "**Identify birds with data reliability issues (mismatch between telemetry and camera data)**"
+        ],
+        [
+          153,
+          "#Find birds/dates where bird was in patch according to camera, but not according to telemetry"
+        ],
+        [
+          163,
+          "#Remove the birds + dates where there is a mismatch between telemetry and camera data"
+        ],
+        [
+          164,
+          "#Does the bird still have data pre and post? If not, 'absence' during one of the periods (pre/post) could be artificial absence due to mismatch between telemetry and cameras, not a true absence. Will have to remove these birds."
+        ],
+        [
+          180,
+          "Seven birds were seen at cameras during telemetry observation period but NOT recorded in telemetry data. Overall, perhaps due to more limited ability to do telemetry in control patches, that ended up in us assigning fewer and/or less experienced obse"
+        ],
+        [
+          243,
+          "#Remove problem birds AND dates with mismatch between camera and telemetry data"
+        ],
+        [
+          255,
+          "#ALSO REMOVE THESE BIRD-DATE COMBINATIONS FROM THE ORIGINAL TELEMETRY DATA!"
+        ],
+        [
+          264,
+          "*Note: if want to analyze telemetry data outside context of experiment (i.e., space-for-time-approach from dissertation), then don't remove birds that were never in patch/never in patch during pre; those zeroes are useful data. Then calculate propoti"
+        ],
+        [
+          406,
+          "write.csv(prop_time_for_analysis, \"../../data/export/for_analysis/Telemetry_proportion_time_in_patch.csv\", row.names = FALSE)"
+        ],
+        [
+          407,
+          "write.csv(telem_data_for_analysis, \"../../data/export/intermediate/Telemetry_data_filtered_for_analysis.csv\", row.names = FALSE)"
+        ],
+        [
+          410,
+          "write.csv(outcomes_by_species_sex, \"../../data/export/supp_tables/Telemetry_outcomes_by_species_and_sex.csv\", row.names = FALSE)"
+        ],
+        [
+          411,
+          "write.csv(outcomes_by_species, \"../../data/export/supp_tables/Telemetry_outcomes_by_species.csv\", row.names = FALSE)"
+        ],
+        [
+          412,
+          "write.csv(outcomes, \"../../data/export/supp_tables/Telemetry_outcomes.csv\", row.names = FALSE)"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/09_creating_telemetry_response_variables.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          33,
+          "tubes <- read.csv(\"../../data/import/data/pollen_tubes/Pollen_tubes_2016-2018.csv\")"
+        ],
+        [
+          35,
+          "plant_names <- read.csv(\"../../data/import/data/Plant_codes_species_list.csv\") %>%"
+        ],
+        [
+          46,
+          "- Numbered experimental days (i.e. days assigned pre/post), which are the days between the capture 1 and capture 2. These days also correspond to when we have telemetry and camera data."
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/10_processing_summarizing_pollen_tubes.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          35,
+          "data_for_experiment <- read.csv(\"../../data/export/intermediate/Camera_data_filtered_for_experiment.csv\")"
+        ],
+        [
+          38,
+          "plant_names <- read.csv(\"../../data/import/data/Plant_codes_species_list.csv\") %>%"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/11_filtering_summarizing_camera_data_visit_duration.Rmd"
+    },
+    {
+      "method_lines": [
+        [
+          28,
+          "[Note: video hours have already been summarizing in script summarizing camera data]"
+        ],
+        [
+          39,
+          "data_experiment <- read.csv(\"../../data/export/intermediate/Camera_data_filtered_for_experiment.csv\")"
+        ],
+        [
+          42,
+          "exp_info <- read.csv(\"../../data/import/data/Experiment_dates_2016-2018.csv\")"
+        ],
+        [
+          45,
+          "camera_locations <- read.csv(\"../../data/import/data/cameras/Camera_locations_2016-2018.csv\")"
+        ],
+        [
+          48,
+          "plant_info <- read.csv(\"../../data/import/data/Plant_codes_species_list.csv\")"
+        ]
+      ],
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/12_summarizing_camera_methods.Rmd"
+    }
+  ],
+  "exact_matches": 0,
+  "matching_names": [
+    {
+      "basename": "README.md",
+      "bytes": 5653,
+      "matches_dryad": false,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/README.md",
+      "sha256": "d5b55a1fc9b9903111f11eebc0c9644bda815dc9971a8d2ded1dd876bd215d9d"
+    }
+  ],
+  "member_count": 70,
+  "members": [
+    {
+      "bytes": 77,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/.gitattributes"
+    },
+    {
+      "bytes": 642,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/.gitignore"
+    },
+    {
+      "bytes": 104,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/.gitmodules"
+    },
+    {
+      "bytes": 1072,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/LICENSE"
+    },
+    {
+      "bytes": 5653,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/README.md"
+    },
+    {
+      "bytes": 36779,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/01_analyzing_camera_data.Rmd"
+    },
+    {
+      "bytes": 17128,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/02_analyzing_capture_data.Rmd"
+    },
+    {
+      "bytes": 15867,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/03_analyzing_relative_body_mass.Rmd"
+    },
+    {
+      "bytes": 13064,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/04_analyzing_telemetry_data.Rmd"
+    },
+    {
+      "bytes": 14929,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/05_analyzing_pollen_tubes.Rmd"
+    },
+    {
+      "bytes": 35877,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/06_compiling_visualizing_results.Rmd"
+    },
+    {
+      "bytes": 16193,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/07_analyzing_camera_data_visit_duration.Rmd"
+    },
+    {
+      "bytes": 4662,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/08_comparing_site_characteristics_control_vs_treatment.Rmd"
+    },
+    {
+      "bytes": 5013,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/09_visualizing_weights_and_percentage_resources_removed.Rmd"
+    },
+    {
+      "bytes": 652345,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/knitted_markdown_files/01_analyzing_camera_data.html"
+    },
+    {
+      "bytes": 639956,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/knitted_markdown_files/02_analyzing_capture_data.html"
+    },
+    {
+      "bytes": 1525201,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/knitted_markdown_files/03_analyzing_relative_body_mass.html"
+    },
+    {
+      "bytes": 636737,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/knitted_markdown_files/04_analyzing_telemetry_data.html"
+    },
+    {
+      "bytes": 635095,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/knitted_markdown_files/05_analyzing_pollen_tubes.html"
+    },
+    {
+      "bytes": 960252,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/knitted_markdown_files/06_compiling_visualizing_results.html"
+    },
+    {
+      "bytes": 875657,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/knitted_markdown_files/07_analyzing_camera_data_visit_duration.html"
+    },
+    {
+      "bytes": 674135,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/knitted_markdown_files/08_comparing_site_characteristics_control_vs_treatment.html"
+    },
+    {
+      "bytes": 763706,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/analysis/knitted_markdown_files/09_visualizing_weights_and_percentage_resources_removed.html"
+    },
+    {
+      "bytes": 647,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/helper_functions/Calculate_basic_summary_stats.R"
+    },
+    {
+      "bytes": 382,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/helper_functions/Extract_data_from_safely_and_quietly_lists.R"
+    },
+    {
+      "bytes": 1474,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/helper_functions/Make_barplot.R"
+    },
+    {
+      "bytes": 6121,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/helper_functions/Modeling_helper_functions.R"
+    },
+    {
+      "bytes": 10311,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/helper_functions/Plotting_helper_functions.R"
+    },
+    {
+      "bytes": 11491,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/helper_functions/Summarize_camera_data.R"
+    },
+    {
+      "bytes": 18073,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/maps/Camera_icon_for_map_circle.png"
+    },
+    {
+      "bytes": 9232,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/maps/Camera_icon_for_map_no_circle.png"
+    },
+    {
+      "bytes": 21040,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/maps/Making_maps_Calculating_distance_between_sites.Rmd"
+    },
+    {
+      "bytes": 13666,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/01_handling_unknown_count_units.Rmd"
+    },
+    {
+      "bytes": 26740,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/02_estimating_flowers_per_inflorescence.Rmd"
+    },
+    {
+      "bytes": 6684,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/03_summarizing_nectar_measurements.Rmd"
+    },
+    {
+      "bytes": 5909,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/04_calculating_calories_per_flower.Rmd"
+    },
+    {
+      "bytes": 7573,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/05_calculating_calories_per_plant.Rmd"
+    },
+    {
+      "bytes": 30555,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/06_summarizing_resource_availability.Rmd"
+    },
+    {
+      "bytes": 748950,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/knitted_markdown_files/01_handling_unknown_count_units.html"
+    },
+    {
+      "bytes": 681739,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/knitted_markdown_files/02_estimating_flowers_per_inflorescence.html"
+    },
+    {
+      "bytes": 631473,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/knitted_markdown_files/03_summarizing_nectar_measurements.html"
+    },
+    {
+      "bytes": 629536,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/knitted_markdown_files/04_calculating_calories_per_flower.html"
+    },
+    {
+      "bytes": 631660,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/knitted_markdown_files/05_calculating_calories_per_plant.html"
+    },
+    {
+      "bytes": 713600,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/resource_estimate/knitted_markdown_files/06_summarizing_resource_availability.html"
+    },
+    {
+      "bytes": 5841,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/01_delineating_focal_areas.Rmd"
+    },
+    {
+      "bytes": 17706,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/02_filtering_summarizing_camera_data.Rmd"
+    },
+    {
+      "bytes": 10133,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/03_calculating_capture_effort.Rmd"
+    },
+    {
+      "bytes": 16282,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/04_calculating_capture_and_recapture_rates.Rmd"
+    },
+    {
+      "bytes": 6154,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/05_filtering_data_for_relative_body_mass.Rmd"
+    },
+    {
+      "bytes": 14081,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/06_processing_telemetry_data.Rmd"
+    },
+    {
+      "bytes": 14360,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/07_calculating_telemetry_effort.Rmd"
+    },
+    {
+      "bytes": 15152,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/08_calculating_telemetry_time_at_location.Rmd"
+    },
+    {
+      "bytes": 18784,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/09_creating_telemetry_response_variables.Rmd"
+    },
+    {
+      "bytes": 9797,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/10_processing_summarizing_pollen_tubes.Rmd"
+    },
+    {
+      "bytes": 5538,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/11_filtering_summarizing_camera_data_visit_duration.Rmd"
+    },
+    {
+      "bytes": 14313,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/12_summarizing_camera_methods.Rmd"
+    },
+    {
+      "bytes": 635472,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/01_delineating_focal_areas.html"
+    },
+    {
+      "bytes": 644455,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/02_filtering_summarizing_camera_data.html"
+    },
+    {
+      "bytes": 686371,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/03_calculating_capture_effort.html"
+    },
+    {
+      "bytes": 643509,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/04_calculating_capture_and_recapture_rates.html"
+    },
+    {
+      "bytes": 629959,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/05_filtering_data_for_relative_body_mass.html"
+    },
+    {
+      "bytes": 1146339,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/06_processing_telemetry_data.html"
+    },
+    {
+      "bytes": 712080,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/07_calculating_telemetry_effort.html"
+    },
+    {
+      "bytes": 807420,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/08_calculating_telemetry_time_at_location.html"
+    },
+    {
+      "bytes": 670742,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/09_creating_telemetry_response_variables.html"
+    },
+    {
+      "bytes": 887798,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/10_processing_summarizing_pollen_tubes.html"
+    },
+    {
+      "bytes": 654263,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/11_filtering_summarizing_camera_data_visit_duration.html"
+    },
+    {
+      "bytes": 669685,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/knitted_markdown_files/12_summarizing_camera_methods.html"
+    },
+    {
+      "bytes": 19471,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/code/response_variables/unit_circle.png"
+    },
+    {
+      "bytes": 205,
+      "path": "kleimberger-hummingbird-persistence-4e4a0b7/hummingbird-persistence.Rproj"
+    }
+  ],
+  "model_fits": 0,
+  "status": "AUTHOR_RELEASE_VERIFIED",
+  "provenance": {
+    "run": 48586874536,
+    "job": 149295719335,
+    "commit": "f6e70a85555cd2e6829a3850be130f09a97c6e89",
+    "artifact_id": 16426340223,
+    "artifact_sha256": "7ccd6509aabf8782ae20f12d2bae89081c0ff60b8df45f8d0796973024d1305a",
+    "scope": "Actual aggregate job log; archive not independently replayed."
+  }
+}
