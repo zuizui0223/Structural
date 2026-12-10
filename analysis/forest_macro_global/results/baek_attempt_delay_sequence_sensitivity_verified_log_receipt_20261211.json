@@ -1,0 +1,3558 @@
+{
+  "all": {
+    "bees": 68,
+    "both_reward_routes": {
+      "max": 1,
+      "mean": 0.5441176470588235,
+      "median": 1,
+      "min": 0,
+      "n": 68
+    },
+    "completion_bounds": {
+      "1": {
+        "indeterminate": 0,
+        "lower": 0.38235294117647056,
+        "observed_by_k": 26,
+        "upper": 0.38235294117647056
+      },
+      "3": {
+        "indeterminate": 0,
+        "lower": 0.7058823529411765,
+        "observed_by_k": 48,
+        "upper": 0.7058823529411765
+      },
+      "5": {
+        "indeterminate": 0,
+        "lower": 0.8235294117647058,
+        "observed_by_k": 56,
+        "upper": 0.8235294117647058
+      },
+      "10": {
+        "indeterminate": 0,
+        "lower": 0.9411764705882353,
+        "observed_by_k": 64,
+        "upper": 0.9411764705882353
+      }
+    },
+    "delay_mass": {
+      "excess_different_all": -5.062402624905212,
+      "excess_failures": 133.36621479642315,
+      "excess_same_all": 138.4286174213284,
+      "expected_different_all": 8.062402624905213,
+      "expected_failures": 61.63378520357687,
+      "expected_same_all": 53.57138257867166,
+      "failed_before": 195,
+      "pre_different_all": 3,
+      "pre_same_all": 192
+    },
+    "eventual_same_tactic_share": {
+      "max": 1,
+      "mean": 0.7340659653107354,
+      "median": 0.95,
+      "min": 0,
+      "n": 68
+    },
+    "excess_different_all": {
+      "max": 1.1666666666666667,
+      "mean": -0.07444709742507662,
+      "median": -0.037868162692847124,
+      "min": -0.6956521739130435,
+      "n": 68
+    },
+    "excess_failures": {
+      "max": 48.142857142857146,
+      "mean": 1.9612678646532815,
+      "median": 0.19375,
+      "min": -1.0769230769230769,
+      "n": 68
+    },
+    "excess_same_all": {
+      "max": 48.785714285714285,
+      "mean": 2.035714962078358,
+      "median": 0.20204081632653062,
+      "min": -1,
+      "n": 68
+    },
+    "expected_different_all": {
+      "max": 1.8333333333333333,
+      "mean": 0.11856474448390014,
+      "median": 0.043478260869565216,
+      "min": 0,
+      "n": 68
+    },
+    "expected_failures": {
+      "max": 4.833333333333333,
+      "mean": 0.9063791941702479,
+      "median": 0.80625,
+      "min": 0.28,
+      "n": 68
+    },
+    "expected_same_all": {
+      "max": 3,
+      "mean": 0.7878144496863477,
+      "median": 0.7699353448275862,
+      "min": 0.16279069767441862,
+      "n": 68
+    },
+    "failed_before": {
+      "max": 51,
+      "mean": 2.8676470588235294,
+      "median": 1,
+      "min": 0,
+      "n": 68
+    },
+    "first10_reward": {
+      "max": 0.8,
+      "mean": 0.40441176470588236,
+      "median": 0.5,
+      "min": 0,
+      "n": 68
+    },
+    "first10_reward_minus_full": {
+      "max": 0.21666666666666667,
+      "mean": -0.14806895950520363,
+      "median": -0.12873563218390804,
+      "min": -0.6368421052631579,
+      "n": 68
+    },
+    "first10_same_all": {
+      "max": 1,
+      "mean": 0.5779411764705883,
+      "median": 0.5,
+      "min": 0.2,
+      "n": 68
+    },
+    "first10_same_all_minus_full": {
+      "max": 0.6368421052631579,
+      "mean": 0.17921083875902913,
+      "median": 0.14631217838765007,
+      "min": -0.21666666666666667,
+      "n": 68
+    },
+    "first_reward_rank": {
+      "max": 52,
+      "mean": 3.8676470588235294,
+      "median": 2,
+      "min": 1,
+      "n": 68
+    },
+    "first_reward_route": {
+      "same_flower": 18,
+      "same_tactic": 50
+    },
+    "individual_excess_negative": 28,
+    "individual_excess_positive": 40,
+    "last10_minus_first10_reward": {
+      "max": 1,
+      "mean": 0.2723076923076923,
+      "median": 0.20000000000000007,
+      "min": -0.20000000000000007,
+      "n": 65
+    },
+    "last10_reward": {
+      "max": 1,
+      "mean": 0.676923076923077,
+      "median": 0.7,
+      "min": 0.2,
+      "n": 65
+    },
+    "last10_same_all": {
+      "max": 0.6,
+      "mean": 0.25384615384615383,
+      "median": 0.3,
+      "min": 0,
+      "n": 65
+    },
+    "n": {
+      "max": 134,
+      "mean": 57.11764705882353,
+      "median": 54,
+      "min": 16,
+      "n": 68
+    },
+    "no_reward_observed": 0,
+    "pre_different_all": {
+      "max": 3,
+      "mean": 0.04411764705882353,
+      "median": 0,
+      "min": 0,
+      "n": 68
+    },
+    "pre_same_all": {
+      "max": 51,
+      "mean": 2.823529411764706,
+      "median": 1,
+      "min": 0,
+      "n": 68
+    },
+    "r": {
+      "max": 90,
+      "mean": 31.83823529411765,
+      "median": 29,
+      "min": 5,
+      "n": 68
+    },
+    "reward_fraction": {
+      "max": 0.7777777777777778,
+      "mean": 0.552480724211086,
+      "median": 0.5455147302217809,
+      "min": 0.14705882352941177,
+      "n": 68
+    },
+    "reward_observed": 68,
+    "same_all_fraction": {
+      "max": 0.625,
+      "mean": 0.39873033771155914,
+      "median": 0.4272486772486772,
+      "min": 0.125,
+      "n": 68
+    }
+  },
+  "analysis": "Baek sequence-defined attempt delay; cached category sensitivity",
+  "cached_category_matched_sensitivity": {
+    "bees": 67,
+    "both_reward_routes": {
+      "max": 1,
+      "mean": 0.5373134328358209,
+      "median": 1,
+      "min": 0,
+      "n": 67
+    },
+    "completion_bounds": {
+      "1": {
+        "indeterminate": 0,
+        "lower": 0.373134328358209,
+        "observed_by_k": 25,
+        "upper": 0.373134328358209
+      },
+      "3": {
+        "indeterminate": 0,
+        "lower": 0.7014925373134329,
+        "observed_by_k": 47,
+        "upper": 0.7014925373134329
+      },
+      "5": {
+        "indeterminate": 0,
+        "lower": 0.8208955223880597,
+        "observed_by_k": 55,
+        "upper": 0.8208955223880597
+      },
+      "10": {
+        "indeterminate": 0,
+        "lower": 0.9402985074626866,
+        "observed_by_k": 63,
+        "upper": 0.9402985074626866
+      }
+    },
+    "delay_mass": {
+      "excess_different_all": -4.953706972731299,
+      "excess_failures": 133.99664957903187,
+      "excess_same_all": 138.95035655176318,
+      "expected_different_all": 7.9537069727312995,
+      "expected_failures": 61.003350420968175,
+      "expected_same_all": 53.04964344823688,
+      "failed_before": 195,
+      "pre_different_all": 3,
+      "pre_same_all": 192
+    },
+    "eventual_same_tactic_share": {
+      "max": 1,
+      "mean": 0.731755175406584,
+      "median": 0.95,
+      "min": 0,
+      "n": 67
+    },
+    "excess_different_all": {
+      "max": 1.1666666666666667,
+      "mean": -0.07393592496613877,
+      "median": -0.03225806451612903,
+      "min": -0.6956521739130435,
+      "n": 67
+    },
+    "excess_failures": {
+      "max": 48.142857142857146,
+      "mean": 1.9999499937168932,
+      "median": 0.2,
+      "min": -1.0769230769230769,
+      "n": 67
+    },
+    "excess_same_all": {
+      "max": 48.785714285714285,
+      "mean": 2.073885918683032,
+      "median": 0.20408163265306123,
+      "min": -1,
+      "n": 67
+    },
+    "expected_different_all": {
+      "max": 1.8333333333333333,
+      "mean": 0.11871204436912383,
+      "median": 0.043478260869565216,
+      "min": 0,
+      "n": 67
+    },
+    "expected_failures": {
+      "max": 4.833333333333333,
+      "mean": 0.9104977674771367,
+      "median": 0.8125,
+      "min": 0.28,
+      "n": 67
+    },
+    "expected_same_all": {
+      "max": 3,
+      "mean": 0.7917857231080129,
+      "median": 0.78125,
+      "min": 0.16279069767441862,
+      "n": 67
+    },
+    "failed_before": {
+      "max": 51,
+      "mean": 2.91044776119403,
+      "median": 1,
+      "min": 0,
+      "n": 67
+    },
+    "first10_reward": {
+      "max": 0.8,
+      "mean": 0.4014925373134328,
+      "median": 0.5,
+      "min": 0,
+      "n": 67
+    },
+    "first10_reward_minus_full": {
+      "max": 0.21666666666666667,
+      "mean": -0.15015792743650358,
+      "median": -0.1333333333333333,
+      "min": -0.6368421052631579,
+      "n": 67
+    },
+    "first10_same_all": {
+      "max": 1,
+      "mean": 0.5805970149253732,
+      "median": 0.5,
+      "min": 0.2,
+      "n": 67
+    },
+    "first10_same_all_minus_full": {
+      "max": 0.6368421052631579,
+      "mean": 0.1807561397005717,
+      "median": 0.14716981132075468,
+      "min": -0.21666666666666667,
+      "n": 67
+    },
+    "first_reward_rank": {
+      "max": 52,
+      "mean": 3.91044776119403,
+      "median": 2,
+      "min": 1,
+      "n": 67
+    },
+    "first_reward_route": {
+      "same_flower": 18,
+      "same_tactic": 49
+    },
+    "individual_excess_negative": 27,
+    "individual_excess_positive": 40,
+    "last10_minus_first10_reward": {
+      "max": 1,
+      "mean": 0.2765625,
+      "median": 0.20000000000000007,
+      "min": -0.20000000000000007,
+      "n": 64
+    },
+    "last10_reward": {
+      "max": 1,
+      "mean": 0.678125,
+      "median": 0.7,
+      "min": 0.2,
+      "n": 64
+    },
+    "last10_same_all": {
+      "max": 0.6,
+      "mean": 0.2546875,
+      "median": 0.3,
+      "min": 0,
+      "n": 64
+    },
+    "n": {
+      "max": 134,
+      "mean": 56.865671641791046,
+      "median": 54,
+      "min": 16,
+      "n": 67
+    },
+    "no_reward_observed": 0,
+    "pre_different_all": {
+      "max": 3,
+      "mean": 0.04477611940298507,
+      "median": 0,
+      "min": 0,
+      "n": 67
+    },
+    "pre_same_all": {
+      "max": 51,
+      "mean": 2.8656716417910446,
+      "median": 1,
+      "min": 0,
+      "n": 67
+    },
+    "r": {
+      "max": 90,
+      "mean": 31.64179104477612,
+      "median": 29,
+      "min": 5,
+      "n": 67
+    },
+    "reward_fraction": {
+      "max": 0.7777777777777778,
+      "mean": 0.5516504647499364,
+      "median": 0.543859649122807,
+      "min": 0.14705882352941177,
+      "n": 67
+    },
+    "reward_observed": 67,
+    "same_all_fraction": {
+      "max": 0.625,
+      "mean": 0.39984087522480144,
+      "median": 0.42857142857142855,
+      "min": 0.125,
+      "n": 67
+    }
+  },
+  "colonies": [
+    {
+      "bees": 25,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.48,
+        "median": 0,
+        "min": 0,
+        "n": 25
+      },
+      "colony_index": 1,
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0.4,
+          "observed_by_k": 10,
+          "upper": 0.4
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0.76,
+          "observed_by_k": 19,
+          "upper": 0.76
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 0.84,
+          "observed_by_k": 21,
+          "upper": 0.84
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 0.88,
+          "observed_by_k": 22,
+          "upper": 0.88
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -1.697803781315569,
+        "excess_failures": 71.6892669434031,
+        "excess_same_all": 73.38707072471867,
+        "expected_different_all": 4.69780378131557,
+        "expected_failures": 27.310733056596913,
+        "expected_same_all": 22.61292927528134,
+        "failed_before": 99,
+        "pre_different_all": 3,
+        "pre_same_all": 96
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.6556105594423702,
+        "median": 0.8421052631578947,
+        "min": 0,
+        "n": 25
+      },
+      "excess_different_all": {
+        "max": 1.1666666666666667,
+        "mean": -0.06791215125262275,
+        "median": 0,
+        "min": -0.6956521739130435,
+        "n": 25
+      },
+      "excess_failures": {
+        "max": 48.142857142857146,
+        "mean": 2.867570677736124,
+        "median": 0.1111111111111111,
+        "min": -1,
+        "n": 25
+      },
+      "excess_same_all": {
+        "max": 48.785714285714285,
+        "mean": 2.9354828289887465,
+        "median": 0.1111111111111111,
+        "min": -0.8461538461538461,
+        "n": 25
+      },
+      "expected_different_all": {
+        "max": 1.8333333333333333,
+        "mean": 0.18791215125262276,
+        "median": 0.02631578947368421,
+        "min": 0,
+        "n": 25
+      },
+      "expected_failures": {
+        "max": 4.833333333333333,
+        "mean": 1.0924293222638763,
+        "median": 0.7586206896551724,
+        "min": 0.34545454545454546,
+        "n": 25
+      },
+      "expected_same_all": {
+        "max": 3,
+        "mean": 0.9045171710112536,
+        "median": 0.7586206896551724,
+        "min": 0.34545454545454546,
+        "n": 25
+      },
+      "failed_before": {
+        "max": 51,
+        "mean": 3.96,
+        "median": 1,
+        "min": 0,
+        "n": 25
+      },
+      "first10_reward": {
+        "max": 0.8,
+        "mean": 0.396,
+        "median": 0.5,
+        "min": 0,
+        "n": 25
+      },
+      "first10_reward_minus_full": {
+        "max": 0.18775510204081636,
+        "mean": -0.1304140942973387,
+        "median": -0.14705882352941177,
+        "min": -0.5440677966101695,
+        "n": 25
+      },
+      "first10_same_all": {
+        "max": 1,
+        "mean": 0.588,
+        "median": 0.5,
+        "min": 0.2,
+        "n": 25
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.5555555555555556,
+        "mean": 0.17536498925233265,
+        "median": 0.15454545454545454,
+        "min": -0.1877551020408163,
+        "n": 25
+      },
+      "first_reward_rank": {
+        "max": 52,
+        "mean": 4.96,
+        "median": 2,
+        "min": 1,
+        "n": 25
+      },
+      "first_reward_route": {
+        "same_flower": 9,
+        "same_tactic": 16
+      },
+      "individual_excess_negative": 12,
+      "individual_excess_positive": 13,
+      "last10_minus_first10_reward": {
+        "max": 1,
+        "mean": 0.28750000000000003,
+        "median": 0.25,
+        "min": -0.20000000000000007,
+        "n": 24
+      },
+      "last10_reward": {
+        "max": 1,
+        "mean": 0.6791666666666667,
+        "median": 0.7,
+        "min": 0.2,
+        "n": 24
+      },
+      "last10_same_all": {
+        "max": 0.6,
+        "mean": 0.23750000000000002,
+        "median": 0.2,
+        "min": 0,
+        "n": 24
+      },
+      "n": {
+        "max": 107,
+        "mean": 54.8,
+        "median": 50,
+        "min": 16,
+        "n": 25
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 3,
+        "mean": 0.12,
+        "median": 0,
+        "min": 0,
+        "n": 25
+      },
+      "pre_same_all": {
+        "max": 51,
+        "mean": 3.84,
+        "median": 1,
+        "min": 0,
+        "n": 25
+      },
+      "r": {
+        "max": 67,
+        "mean": 28.84,
+        "median": 29,
+        "min": 5,
+        "n": 25
+      },
+      "reward_fraction": {
+        "max": 0.7397260273972602,
+        "mean": 0.5264140942973387,
+        "median": 0.56,
+        "min": 0.14705882352941177,
+        "n": 25
+      },
+      "reward_observed": 25,
+      "same_all_fraction": {
+        "max": 0.6086956521739131,
+        "mean": 0.41263501074766734,
+        "median": 0.42592592592592593,
+        "min": 0.2602739726027397,
+        "n": 25
+      }
+    },
+    {
+      "bees": 2,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1,
+        "n": 2
+      },
+      "colony_index": 2,
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0,
+          "observed_by_k": 0,
+          "upper": 0
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0,
+          "observed_by_k": 0,
+          "upper": 0
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 2,
+          "upper": 1
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 2,
+          "upper": 1
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -0.21052631578947367,
+        "excess_failures": 5.471291866028707,
+        "excess_same_all": 5.681818181818182,
+        "expected_different_all": 0.21052631578947367,
+        "expected_failures": 1.5287081339712918,
+        "expected_same_all": 1.3181818181818183,
+        "failed_before": 7,
+        "pre_different_all": 0,
+        "pre_same_all": 7
+      },
+      "eventual_same_tactic_share": {
+        "max": 0.9,
+        "mean": 0.8418918918918918,
+        "median": 0.8418918918918918,
+        "min": 0.7837837837837838,
+        "n": 2
+      },
+      "excess_different_all": {
+        "max": 0,
+        "mean": -0.10526315789473684,
+        "median": -0.10526315789473684,
+        "min": -0.21052631578947367,
+        "n": 2
+      },
+      "excess_failures": {
+        "max": 3.289473684210526,
+        "mean": 2.7356459330143537,
+        "median": 2.7356459330143537,
+        "min": 2.1818181818181817,
+        "n": 2
+      },
+      "excess_same_all": {
+        "max": 3.5,
+        "mean": 2.840909090909091,
+        "median": 2.840909090909091,
+        "min": 2.1818181818181817,
+        "n": 2
+      },
+      "expected_different_all": {
+        "max": 0.21052631578947367,
+        "mean": 0.10526315789473684,
+        "median": 0.10526315789473684,
+        "min": 0,
+        "n": 2
+      },
+      "expected_failures": {
+        "max": 0.8181818181818182,
+        "mean": 0.7643540669856459,
+        "median": 0.7643540669856459,
+        "min": 0.7105263157894737,
+        "n": 2
+      },
+      "expected_same_all": {
+        "max": 0.8181818181818182,
+        "mean": 0.6590909090909092,
+        "median": 0.6590909090909092,
+        "min": 0.5,
+        "n": 2
+      },
+      "failed_before": {
+        "max": 4,
+        "mean": 3.5,
+        "median": 3.5,
+        "min": 3,
+        "n": 2
+      },
+      "first10_reward": {
+        "max": 0.5,
+        "mean": 0.35,
+        "median": 0.35,
+        "min": 0.2,
+        "n": 2
+      },
+      "first10_reward_minus_full": {
+        "max": -0.02631578947368418,
+        "mean": -0.20222039473684209,
+        "median": -0.20222039473684209,
+        "min": -0.378125,
+        "n": 2
+      },
+      "first10_same_all": {
+        "max": 0.8,
+        "mean": 0.65,
+        "median": 0.65,
+        "min": 0.5,
+        "n": 2
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.503125,
+        "mean": 0.26472039473684217,
+        "median": 0.26472039473684217,
+        "min": 0.026315789473684237,
+        "n": 2
+      },
+      "first_reward_rank": {
+        "max": 5,
+        "mean": 4.5,
+        "median": 4.5,
+        "min": 4,
+        "n": 2
+      },
+      "first_reward_route": {
+        "same_tactic": 2
+      },
+      "individual_excess_negative": 0,
+      "individual_excess_positive": 2,
+      "last10_minus_first10_reward": {
+        "max": 0.2,
+        "mean": 0.2,
+        "median": 0.2,
+        "min": 0.2,
+        "n": 1
+      },
+      "last10_reward": {
+        "max": 0.4,
+        "mean": 0.4,
+        "median": 0.4,
+        "min": 0.4,
+        "n": 1
+      },
+      "last10_same_all": {
+        "max": 0.4,
+        "mean": 0.4,
+        "median": 0.4,
+        "min": 0.4,
+        "n": 1
+      },
+      "n": {
+        "max": 64,
+        "mean": 41.5,
+        "median": 41.5,
+        "min": 19,
+        "n": 2
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "n": 2
+      },
+      "pre_same_all": {
+        "max": 4,
+        "mean": 3.5,
+        "median": 3.5,
+        "min": 3,
+        "n": 2
+      },
+      "r": {
+        "max": 37,
+        "mean": 23.5,
+        "median": 23.5,
+        "min": 10,
+        "n": 2
+      },
+      "reward_fraction": {
+        "max": 0.578125,
+        "mean": 0.552220394736842,
+        "median": 0.552220394736842,
+        "min": 0.5263157894736842,
+        "n": 2
+      },
+      "reward_observed": 2,
+      "same_all_fraction": {
+        "max": 0.47368421052631576,
+        "mean": 0.38527960526315785,
+        "median": 0.38527960526315785,
+        "min": 0.296875,
+        "n": 2
+      }
+    },
+    {
+      "bees": 17,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.5882352941176471,
+        "median": 1,
+        "min": 0,
+        "n": 17
+      },
+      "colony_index": 3,
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0.29411764705882354,
+          "observed_by_k": 5,
+          "upper": 0.29411764705882354
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0.7058823529411765,
+          "observed_by_k": 12,
+          "upper": 0.7058823529411765
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 0.7058823529411765,
+          "observed_by_k": 12,
+          "upper": 0.7058823529411765
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 0.9411764705882353,
+          "observed_by_k": 16,
+          "upper": 0.9411764705882353
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -0.853600909057912,
+        "excess_failures": 31.794711384165424,
+        "excess_same_all": 32.648312293223334,
+        "expected_different_all": 0.853600909057912,
+        "expected_failures": 13.205288615834581,
+        "expected_same_all": 12.35168770677667,
+        "failed_before": 45,
+        "pre_different_all": 0,
+        "pre_same_all": 45
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.8146890073655106,
+        "median": 0.9714285714285714,
+        "min": 0.03333333333333333,
+        "n": 17
+      },
+      "excess_different_all": {
+        "max": 0,
+        "mean": -0.050211818179877174,
+        "median": -0.03225806451612903,
+        "min": -0.16279069767441862,
+        "n": 17
+      },
+      "excess_failures": {
+        "max": 10.173913043478262,
+        "mean": 1.8702771402450247,
+        "median": 0.1875,
+        "min": -0.9565217391304348,
+        "n": 17
+      },
+      "excess_same_all": {
+        "max": 10.217391304347826,
+        "mean": 1.9204889584249019,
+        "median": 0.2,
+        "min": -0.9130434782608695,
+        "n": 17
+      },
+      "expected_different_all": {
+        "max": 0.16279069767441862,
+        "mean": 0.050211818179877174,
+        "median": 0.03225806451612903,
+        "min": 0,
+        "n": 17
+      },
+      "expected_failures": {
+        "max": 1.4285714285714286,
+        "mean": 0.776781683284387,
+        "median": 0.8125,
+        "min": 0.32558139534883723,
+        "n": 17
+      },
+      "expected_same_all": {
+        "max": 1.4285714285714286,
+        "mean": 0.7265698651045098,
+        "median": 0.782608695652174,
+        "min": 0.16279069767441862,
+        "n": 17
+      },
+      "failed_before": {
+        "max": 11,
+        "mean": 2.6470588235294117,
+        "median": 1,
+        "min": 0,
+        "n": 17
+      },
+      "first10_reward": {
+        "max": 0.6,
+        "mean": 0.40588235294117647,
+        "median": 0.5,
+        "min": 0,
+        "n": 17
+      },
+      "first10_reward_minus_full": {
+        "max": 0.09999999999999998,
+        "mean": -0.16179112601640125,
+        "median": -0.14385964912280702,
+        "min": -0.55,
+        "n": 17
+      },
+      "first10_same_all": {
+        "max": 1,
+        "mean": 0.5647058823529412,
+        "median": 0.5,
+        "min": 0.2,
+        "n": 17
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.575,
+        "mean": 0.16499253850190254,
+        "median": 0.10588235294117648,
+        "min": -0.1772727272727273,
+        "n": 17
+      },
+      "first_reward_rank": {
+        "max": 12,
+        "mean": 3.6470588235294117,
+        "median": 2,
+        "min": 1,
+        "n": 17
+      },
+      "first_reward_route": {
+        "same_flower": 3,
+        "same_tactic": 14
+      },
+      "individual_excess_negative": 5,
+      "individual_excess_positive": 12,
+      "last10_minus_first10_reward": {
+        "max": 1,
+        "mean": 0.275,
+        "median": 0.24999999999999994,
+        "min": -0.19999999999999996,
+        "n": 16
+      },
+      "last10_reward": {
+        "max": 1,
+        "mean": 0.69375,
+        "median": 0.6499999999999999,
+        "min": 0.4,
+        "n": 16
+      },
+      "last10_same_all": {
+        "max": 0.6,
+        "mean": 0.275,
+        "median": 0.35,
+        "min": 0,
+        "n": 16
+      },
+      "n": {
+        "max": 79,
+        "mean": 48.94117647058823,
+        "median": 50,
+        "min": 16,
+        "n": 17
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "n": 17
+      },
+      "pre_same_all": {
+        "max": 11,
+        "mean": 2.6470588235294117,
+        "median": 1,
+        "min": 0,
+        "n": 17
+      },
+      "r": {
+        "max": 55,
+        "mean": 28.235294117647058,
+        "median": 29,
+        "min": 6,
+        "n": 17
+      },
+      "reward_fraction": {
+        "max": 0.75,
+        "mean": 0.5676734789575777,
+        "median": 0.543859649122807,
+        "min": 0.375,
+        "n": 17
+      },
+      "reward_observed": 17,
+      "same_all_fraction": {
+        "max": 0.625,
+        "mean": 0.3997133438510386,
+        "median": 0.43902439024390244,
+        "min": 0.125,
+        "n": 17
+      }
+    },
+    {
+      "bees": 16,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.5,
+        "median": 0.5,
+        "min": 0,
+        "n": 16
+      },
+      "colony_index": 4,
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0.4375,
+          "observed_by_k": 7,
+          "upper": 0.4375
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0.75,
+          "observed_by_k": 12,
+          "upper": 0.75
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 0.875,
+          "observed_by_k": 14,
+          "upper": 0.875
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 16,
+          "upper": 1
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -1.5028008986577424,
+        "excess_failures": 15.37753084784653,
+        "excess_same_all": 16.88033174650427,
+        "expected_different_all": 1.5028008986577424,
+        "expected_failures": 13.622469152153467,
+        "expected_same_all": 12.119668253495727,
+        "failed_before": 29,
+        "pre_different_all": 0,
+        "pre_same_all": 29
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.7620703835717423,
+        "median": 0.9541666666666666,
+        "min": 0,
+        "n": 16
+      },
+      "excess_different_all": {
+        "max": 0,
+        "mean": -0.09392505616610891,
+        "median": -0.05380200860832138,
+        "min": -0.48936170212765956,
+        "n": 16
+      },
+      "excess_failures": {
+        "max": 6.649122807017544,
+        "mean": 0.9610956779904081,
+        "median": 0.5242630385487528,
+        "min": -1.0769230769230769,
+        "n": 16
+      },
+      "excess_same_all": {
+        "max": 6.649122807017544,
+        "mean": 1.055020734156517,
+        "median": 0.5242630385487528,
+        "min": -1,
+        "n": 16
+      },
+      "expected_different_all": {
+        "max": 0.48936170212765956,
+        "mean": 0.09392505616610891,
+        "median": 0.05380200860832138,
+        "min": 0,
+        "n": 16
+      },
+      "expected_failures": {
+        "max": 1.8333333333333333,
+        "mean": 0.8514043220095919,
+        "median": 0.8887195121951219,
+        "min": 0.28,
+        "n": 16
+      },
+      "expected_same_all": {
+        "max": 1.5,
+        "mean": 0.757479265843483,
+        "median": 0.7604591836734693,
+        "min": 0.28,
+        "n": 16
+      },
+      "failed_before": {
+        "max": 7,
+        "mean": 1.8125,
+        "median": 1.5,
+        "min": 0,
+        "n": 16
+      },
+      "first10_reward": {
+        "max": 0.8,
+        "mean": 0.45,
+        "median": 0.5,
+        "min": 0.1,
+        "n": 16
+      },
+      "first10_reward_minus_full": {
+        "max": 0.21666666666666667,
+        "mean": -0.102832742236864,
+        "median": -0.06626344086021504,
+        "min": -0.6368421052631579,
+        "n": 16
+      },
+      "first10_same_all": {
+        "max": 0.9,
+        "mean": 0.5375,
+        "median": 0.5,
+        "min": 0.2,
+        "n": 16
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.6368421052631579,
+        "mean": 0.13601976437998584,
+        "median": 0.06626344086021506,
+        "min": -0.21666666666666667,
+        "n": 16
+      },
+      "first_reward_rank": {
+        "max": 8,
+        "mean": 2.8125,
+        "median": 2.5,
+        "min": 1,
+        "n": 16
+      },
+      "first_reward_route": {
+        "same_flower": 4,
+        "same_tactic": 12
+      },
+      "individual_excess_negative": 7,
+      "individual_excess_positive": 9,
+      "last10_minus_first10_reward": {
+        "max": 0.9,
+        "mean": 0.20625,
+        "median": 0.19999999999999996,
+        "min": -0.20000000000000007,
+        "n": 16
+      },
+      "last10_reward": {
+        "max": 1,
+        "mean": 0.65625,
+        "median": 0.6,
+        "min": 0.5,
+        "n": 16
+      },
+      "last10_same_all": {
+        "max": 0.5,
+        "mean": 0.28125,
+        "median": 0.3,
+        "min": 0,
+        "n": 16
+      },
+      "n": {
+        "max": 102,
+        "mean": 59.4375,
+        "median": 63,
+        "min": 26,
+        "n": 16
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "n": 16
+      },
+      "pre_same_all": {
+        "max": 7,
+        "mean": 1.8125,
+        "median": 1.5,
+        "min": 0,
+        "n": 16
+      },
+      "r": {
+        "max": 56,
+        "mean": 32.375,
+        "median": 33,
+        "min": 11,
+        "n": 16
+      },
+      "reward_fraction": {
+        "max": 0.7741935483870968,
+        "mean": 0.552832742236864,
+        "median": 0.5232537732537732,
+        "min": 0.3333333333333333,
+        "n": 16
+      },
+      "reward_observed": 16,
+      "same_all_fraction": {
+        "max": 0.5454545454545454,
+        "mean": 0.40148023562001417,
+        "median": 0.43247126436781613,
+        "min": 0.22580645161290322,
+        "n": 16
+      }
+    },
+    {
+      "bees": 8,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.625,
+        "median": 1,
+        "min": 0,
+        "n": 8
+      },
+      "colony_index": 5,
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0.5,
+          "observed_by_k": 4,
+          "upper": 0.5
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0.625,
+          "observed_by_k": 5,
+          "upper": 0.625
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 0.875,
+          "observed_by_k": 7,
+          "upper": 0.875
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 8,
+          "upper": 1
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -0.7976707200845131,
+        "excess_failures": 9.033413754979394,
+        "excess_same_all": 9.831084475063907,
+        "expected_different_all": 0.7976707200845131,
+        "expected_failures": 5.966586245020605,
+        "expected_same_all": 5.168915524936091,
+        "failed_before": 15,
+        "pre_different_all": 0,
+        "pre_same_all": 15
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.7249498261156768,
+        "median": 0.9066998892580288,
+        "min": 0.24,
+        "n": 8
+      },
+      "excess_different_all": {
+        "max": 0,
+        "mean": -0.09970884001056415,
+        "median": -0.0645446507515473,
+        "min": -0.4230769230769231,
+        "n": 8
+      },
+      "excess_failures": {
+        "max": 3.5164835164835164,
+        "mean": 1.1291767193724245,
+        "median": 0.5523076923076923,
+        "min": -0.9302325581395349,
+        "n": 8
+      },
+      "excess_same_all": {
+        "max": 3.6483516483516483,
+        "mean": 1.2288855593829886,
+        "median": 0.5651282051282052,
+        "min": -0.9302325581395349,
+        "n": 8
+      },
+      "expected_different_all": {
+        "max": 0.4230769230769231,
+        "mean": 0.09970884001056415,
+        "median": 0.0645446507515473,
+        "min": 0,
+        "n": 8
+      },
+      "expected_failures": {
+        "max": 1.8076923076923077,
+        "mean": 0.7458232806275756,
+        "median": 0.6372377622377623,
+        "min": 0.28,
+        "n": 8
+      },
+      "expected_same_all": {
+        "max": 1.3846153846153846,
+        "mean": 0.6461144406170115,
+        "median": 0.5675990675990676,
+        "min": 0.28,
+        "n": 8
+      },
+      "failed_before": {
+        "max": 5,
+        "mean": 1.875,
+        "median": 1,
+        "min": 0,
+        "n": 8
+      },
+      "first10_reward": {
+        "max": 0.6,
+        "mean": 0.35,
+        "median": 0.35,
+        "min": 0.1,
+        "n": 8
+      },
+      "first10_reward_minus_full": {
+        "max": -0.012195121951219523,
+        "mean": -0.2510153851722563,
+        "median": -0.23006272401433692,
+        "min": -0.5706422018348625,
+        "n": 8
+      },
+      "first10_same_all": {
+        "max": 0.9,
+        "mean": 0.6375,
+        "median": 0.6499999999999999,
+        "min": 0.4,
+        "n": 8
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.5706422018348625,
+        "mean": 0.28644776627748286,
+        "median": 0.25155316606929506,
+        "min": 0.012195121951219523,
+        "n": 8
+      },
+      "first_reward_rank": {
+        "max": 6,
+        "mean": 2.875,
+        "median": 2,
+        "min": 1,
+        "n": 8
+      },
+      "first_reward_route": {
+        "same_flower": 2,
+        "same_tactic": 6
+      },
+      "individual_excess_negative": 4,
+      "individual_excess_positive": 4,
+      "last10_minus_first10_reward": {
+        "max": 0.8,
+        "mean": 0.3625,
+        "median": 0.44999999999999996,
+        "min": 0,
+        "n": 8
+      },
+      "last10_reward": {
+        "max": 1,
+        "mean": 0.7125,
+        "median": 0.6499999999999999,
+        "min": 0.5,
+        "n": 8
+      },
+      "last10_same_all": {
+        "max": 0.5,
+        "mean": 0.1875,
+        "median": 0.15,
+        "min": 0,
+        "n": 8
+      },
+      "n": {
+        "max": 134,
+        "mean": 81,
+        "median": 72,
+        "min": 54,
+        "n": 8
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "n": 8
+      },
+      "pre_same_all": {
+        "max": 5,
+        "mean": 1.875,
+        "median": 1,
+        "min": 0,
+        "n": 8
+      },
+      "r": {
+        "max": 90,
+        "mean": 49.875,
+        "median": 42.5,
+        "min": 25,
+        "n": 8
+      },
+      "reward_fraction": {
+        "max": 0.7777777777777778,
+        "mean": 0.6010153851722563,
+        "median": 0.6050627240143369,
+        "min": 0.3472222222222222,
+        "n": 8
+      },
+      "reward_observed": 8,
+      "same_all_fraction": {
+        "max": 0.5,
+        "mean": 0.35105223372251715,
+        "median": 0.3521505376344086,
+        "min": 0.2222222222222222,
+        "n": 8
+      }
+    }
+  ],
+  "equal_colony_means": {
+    "excess_different_all": -0.08340420470078197,
+    "excess_failures": 1.912753229671667,
+    "excess_same_all": 1.9961574343724489,
+    "failed_before": 2.7589117647058825,
+    "first10_reward_minus_full": -0.16965474849194045,
+    "last10_minus_first10_reward": 0.26625
+  },
+  "fresh_confirmation": false,
+  "key_sheet": [
+    [
+      "Column headers",
+      "Descriptions"
+    ],
+    [
+      "Date",
+      "Date of the assay"
+    ],
+    [
+      "Time",
+      "Time of the assay"
+    ],
+    [
+      "Colony",
+      "ID of the bee colony"
+    ],
+    [
+      "Bee",
+      "Number tag ID of each bee"
+    ],
+    [
+      "Observer",
+      "Observer initials and names (e.g., MB: Minjung Baek; JG: Jonathan Garcia)"
+    ],
+    [
+      "Flowers",
+      "Type of flowers used in each phase (e.g., BL->BR,DL means Blue legitimate flowers in the training phase and then Blue robbing and Dark blue legitimate flowers in the test phase)"
+    ],
+    [
+      "Location",
+      "Type of flower located in the uppermost left position of the test array"
+    ],
+    [
+      "Tot_BL",
+      "Total attempts on blue legitimate flowers"
+    ],
+    [
+      "Tot_BR",
+      "Total attempts on blue robbing flowers"
+    ],
+    [
+      "Tot_YL",
+      "Total attempts on yellow legitimate flowers"
+    ],
+    [
+      "Tot_YR",
+      "Total attempts on yellow robbing flowers"
+    ],
+    [
+      "Tot_DL",
+      "Total attempts on dark blue legitimate flowers"
+    ],
+    [
+      "Tot_DR",
+      "Total attempts on dark blue robbing flowers"
+    ],
+    [
+      "Tot_Attempts",
+      "Total attempts made on flowers, noting that bees may attempt more than once during a single visit."
+    ],
+    [
+      "Tot_Visits",
+      "Total number of visits to flowers"
+    ],
+    [
+      "Notes",
+      "Additional notes"
+    ],
+    [
+      "Visits ->",
+      "Indicates that recording of behaviors for each visit to the flowers starts after this column"
+    ],
+    [
+      "Number columns (1~130)",
+      "Type of attempt for each visit to the flowers, listed sequentially"
+    ],
+    [
+      "FLOWER TYPES + BEHAVIOR TYPES"
+    ],
+    [
+      "BL",
+      "Blue legitimate"
+    ],
+    [
+      "BR",
+      "Blue robbing"
+    ],
+    [
+      "YL",
+      "Yellow legitimate"
+    ],
+    [
+      "YR",
+      "Yellow robbing"
+    ],
+    [
+      "DL",
+      "Dark blue legitimate"
+    ],
+    [
+      "DR",
+      "Dark blue robbing"
+    ],
+    [
+      "BEE COLOR LABELS"
+    ],
+    [
+      "Y",
+      "Yellow"
+    ],
+    [
+      "R",
+      "Red"
+    ],
+    [
+      "W",
+      "White"
+    ],
+    [
+      "G",
+      "Green"
+    ],
+    [
+      "O",
+      "Orange"
+    ],
+    [
+      "B",
+      "Blue"
+    ],
+    [
+      "C",
+      "Cyan (light blue)"
+    ]
+  ],
+  "matched_colonies": [
+    {
+      "bees": 25,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.48,
+        "median": 0,
+        "min": 0,
+        "n": 25
+      },
+      "colony_index": 1,
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0.4,
+          "observed_by_k": 10,
+          "upper": 0.4
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0.76,
+          "observed_by_k": 19,
+          "upper": 0.76
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 0.84,
+          "observed_by_k": 21,
+          "upper": 0.84
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 0.88,
+          "observed_by_k": 22,
+          "upper": 0.88
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -1.697803781315569,
+        "excess_failures": 71.6892669434031,
+        "excess_same_all": 73.38707072471867,
+        "expected_different_all": 4.69780378131557,
+        "expected_failures": 27.310733056596913,
+        "expected_same_all": 22.61292927528134,
+        "failed_before": 99,
+        "pre_different_all": 3,
+        "pre_same_all": 96
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.6556105594423702,
+        "median": 0.8421052631578947,
+        "min": 0,
+        "n": 25
+      },
+      "excess_different_all": {
+        "max": 1.1666666666666667,
+        "mean": -0.06791215125262275,
+        "median": 0,
+        "min": -0.6956521739130435,
+        "n": 25
+      },
+      "excess_failures": {
+        "max": 48.142857142857146,
+        "mean": 2.867570677736124,
+        "median": 0.1111111111111111,
+        "min": -1,
+        "n": 25
+      },
+      "excess_same_all": {
+        "max": 48.785714285714285,
+        "mean": 2.9354828289887465,
+        "median": 0.1111111111111111,
+        "min": -0.8461538461538461,
+        "n": 25
+      },
+      "expected_different_all": {
+        "max": 1.8333333333333333,
+        "mean": 0.18791215125262276,
+        "median": 0.02631578947368421,
+        "min": 0,
+        "n": 25
+      },
+      "expected_failures": {
+        "max": 4.833333333333333,
+        "mean": 1.0924293222638763,
+        "median": 0.7586206896551724,
+        "min": 0.34545454545454546,
+        "n": 25
+      },
+      "expected_same_all": {
+        "max": 3,
+        "mean": 0.9045171710112536,
+        "median": 0.7586206896551724,
+        "min": 0.34545454545454546,
+        "n": 25
+      },
+      "failed_before": {
+        "max": 51,
+        "mean": 3.96,
+        "median": 1,
+        "min": 0,
+        "n": 25
+      },
+      "first10_reward": {
+        "max": 0.8,
+        "mean": 0.396,
+        "median": 0.5,
+        "min": 0,
+        "n": 25
+      },
+      "first10_reward_minus_full": {
+        "max": 0.18775510204081636,
+        "mean": -0.1304140942973387,
+        "median": -0.14705882352941177,
+        "min": -0.5440677966101695,
+        "n": 25
+      },
+      "first10_same_all": {
+        "max": 1,
+        "mean": 0.588,
+        "median": 0.5,
+        "min": 0.2,
+        "n": 25
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.5555555555555556,
+        "mean": 0.17536498925233265,
+        "median": 0.15454545454545454,
+        "min": -0.1877551020408163,
+        "n": 25
+      },
+      "first_reward_rank": {
+        "max": 52,
+        "mean": 4.96,
+        "median": 2,
+        "min": 1,
+        "n": 25
+      },
+      "first_reward_route": {
+        "same_flower": 9,
+        "same_tactic": 16
+      },
+      "individual_excess_negative": 12,
+      "individual_excess_positive": 13,
+      "last10_minus_first10_reward": {
+        "max": 1,
+        "mean": 0.28750000000000003,
+        "median": 0.25,
+        "min": -0.20000000000000007,
+        "n": 24
+      },
+      "last10_reward": {
+        "max": 1,
+        "mean": 0.6791666666666667,
+        "median": 0.7,
+        "min": 0.2,
+        "n": 24
+      },
+      "last10_same_all": {
+        "max": 0.6,
+        "mean": 0.23750000000000002,
+        "median": 0.2,
+        "min": 0,
+        "n": 24
+      },
+      "n": {
+        "max": 107,
+        "mean": 54.8,
+        "median": 50,
+        "min": 16,
+        "n": 25
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 3,
+        "mean": 0.12,
+        "median": 0,
+        "min": 0,
+        "n": 25
+      },
+      "pre_same_all": {
+        "max": 51,
+        "mean": 3.84,
+        "median": 1,
+        "min": 0,
+        "n": 25
+      },
+      "r": {
+        "max": 67,
+        "mean": 28.84,
+        "median": 29,
+        "min": 5,
+        "n": 25
+      },
+      "reward_fraction": {
+        "max": 0.7397260273972602,
+        "mean": 0.5264140942973387,
+        "median": 0.56,
+        "min": 0.14705882352941177,
+        "n": 25
+      },
+      "reward_observed": 25,
+      "same_all_fraction": {
+        "max": 0.6086956521739131,
+        "mean": 0.41263501074766734,
+        "median": 0.42592592592592593,
+        "min": 0.2602739726027397,
+        "n": 25
+      }
+    },
+    {
+      "bees": 2,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1,
+        "n": 2
+      },
+      "colony_index": 2,
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0,
+          "observed_by_k": 0,
+          "upper": 0
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0,
+          "observed_by_k": 0,
+          "upper": 0
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 2,
+          "upper": 1
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 2,
+          "upper": 1
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -0.21052631578947367,
+        "excess_failures": 5.471291866028707,
+        "excess_same_all": 5.681818181818182,
+        "expected_different_all": 0.21052631578947367,
+        "expected_failures": 1.5287081339712918,
+        "expected_same_all": 1.3181818181818183,
+        "failed_before": 7,
+        "pre_different_all": 0,
+        "pre_same_all": 7
+      },
+      "eventual_same_tactic_share": {
+        "max": 0.9,
+        "mean": 0.8418918918918918,
+        "median": 0.8418918918918918,
+        "min": 0.7837837837837838,
+        "n": 2
+      },
+      "excess_different_all": {
+        "max": 0,
+        "mean": -0.10526315789473684,
+        "median": -0.10526315789473684,
+        "min": -0.21052631578947367,
+        "n": 2
+      },
+      "excess_failures": {
+        "max": 3.289473684210526,
+        "mean": 2.7356459330143537,
+        "median": 2.7356459330143537,
+        "min": 2.1818181818181817,
+        "n": 2
+      },
+      "excess_same_all": {
+        "max": 3.5,
+        "mean": 2.840909090909091,
+        "median": 2.840909090909091,
+        "min": 2.1818181818181817,
+        "n": 2
+      },
+      "expected_different_all": {
+        "max": 0.21052631578947367,
+        "mean": 0.10526315789473684,
+        "median": 0.10526315789473684,
+        "min": 0,
+        "n": 2
+      },
+      "expected_failures": {
+        "max": 0.8181818181818182,
+        "mean": 0.7643540669856459,
+        "median": 0.7643540669856459,
+        "min": 0.7105263157894737,
+        "n": 2
+      },
+      "expected_same_all": {
+        "max": 0.8181818181818182,
+        "mean": 0.6590909090909092,
+        "median": 0.6590909090909092,
+        "min": 0.5,
+        "n": 2
+      },
+      "failed_before": {
+        "max": 4,
+        "mean": 3.5,
+        "median": 3.5,
+        "min": 3,
+        "n": 2
+      },
+      "first10_reward": {
+        "max": 0.5,
+        "mean": 0.35,
+        "median": 0.35,
+        "min": 0.2,
+        "n": 2
+      },
+      "first10_reward_minus_full": {
+        "max": -0.02631578947368418,
+        "mean": -0.20222039473684209,
+        "median": -0.20222039473684209,
+        "min": -0.378125,
+        "n": 2
+      },
+      "first10_same_all": {
+        "max": 0.8,
+        "mean": 0.65,
+        "median": 0.65,
+        "min": 0.5,
+        "n": 2
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.503125,
+        "mean": 0.26472039473684217,
+        "median": 0.26472039473684217,
+        "min": 0.026315789473684237,
+        "n": 2
+      },
+      "first_reward_rank": {
+        "max": 5,
+        "mean": 4.5,
+        "median": 4.5,
+        "min": 4,
+        "n": 2
+      },
+      "first_reward_route": {
+        "same_tactic": 2
+      },
+      "individual_excess_negative": 0,
+      "individual_excess_positive": 2,
+      "last10_minus_first10_reward": {
+        "max": 0.2,
+        "mean": 0.2,
+        "median": 0.2,
+        "min": 0.2,
+        "n": 1
+      },
+      "last10_reward": {
+        "max": 0.4,
+        "mean": 0.4,
+        "median": 0.4,
+        "min": 0.4,
+        "n": 1
+      },
+      "last10_same_all": {
+        "max": 0.4,
+        "mean": 0.4,
+        "median": 0.4,
+        "min": 0.4,
+        "n": 1
+      },
+      "n": {
+        "max": 64,
+        "mean": 41.5,
+        "median": 41.5,
+        "min": 19,
+        "n": 2
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "n": 2
+      },
+      "pre_same_all": {
+        "max": 4,
+        "mean": 3.5,
+        "median": 3.5,
+        "min": 3,
+        "n": 2
+      },
+      "r": {
+        "max": 37,
+        "mean": 23.5,
+        "median": 23.5,
+        "min": 10,
+        "n": 2
+      },
+      "reward_fraction": {
+        "max": 0.578125,
+        "mean": 0.552220394736842,
+        "median": 0.552220394736842,
+        "min": 0.5263157894736842,
+        "n": 2
+      },
+      "reward_observed": 2,
+      "same_all_fraction": {
+        "max": 0.47368421052631576,
+        "mean": 0.38527960526315785,
+        "median": 0.38527960526315785,
+        "min": 0.296875,
+        "n": 2
+      }
+    },
+    {
+      "bees": 17,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.5882352941176471,
+        "median": 1,
+        "min": 0,
+        "n": 17
+      },
+      "colony_index": 3,
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0.29411764705882354,
+          "observed_by_k": 5,
+          "upper": 0.29411764705882354
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0.7058823529411765,
+          "observed_by_k": 12,
+          "upper": 0.7058823529411765
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 0.7058823529411765,
+          "observed_by_k": 12,
+          "upper": 0.7058823529411765
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 0.9411764705882353,
+          "observed_by_k": 16,
+          "upper": 0.9411764705882353
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -0.853600909057912,
+        "excess_failures": 31.794711384165424,
+        "excess_same_all": 32.648312293223334,
+        "expected_different_all": 0.853600909057912,
+        "expected_failures": 13.205288615834581,
+        "expected_same_all": 12.35168770677667,
+        "failed_before": 45,
+        "pre_different_all": 0,
+        "pre_same_all": 45
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.8146890073655106,
+        "median": 0.9714285714285714,
+        "min": 0.03333333333333333,
+        "n": 17
+      },
+      "excess_different_all": {
+        "max": 0,
+        "mean": -0.050211818179877174,
+        "median": -0.03225806451612903,
+        "min": -0.16279069767441862,
+        "n": 17
+      },
+      "excess_failures": {
+        "max": 10.173913043478262,
+        "mean": 1.8702771402450247,
+        "median": 0.1875,
+        "min": -0.9565217391304348,
+        "n": 17
+      },
+      "excess_same_all": {
+        "max": 10.217391304347826,
+        "mean": 1.9204889584249019,
+        "median": 0.2,
+        "min": -0.9130434782608695,
+        "n": 17
+      },
+      "expected_different_all": {
+        "max": 0.16279069767441862,
+        "mean": 0.050211818179877174,
+        "median": 0.03225806451612903,
+        "min": 0,
+        "n": 17
+      },
+      "expected_failures": {
+        "max": 1.4285714285714286,
+        "mean": 0.776781683284387,
+        "median": 0.8125,
+        "min": 0.32558139534883723,
+        "n": 17
+      },
+      "expected_same_all": {
+        "max": 1.4285714285714286,
+        "mean": 0.7265698651045098,
+        "median": 0.782608695652174,
+        "min": 0.16279069767441862,
+        "n": 17
+      },
+      "failed_before": {
+        "max": 11,
+        "mean": 2.6470588235294117,
+        "median": 1,
+        "min": 0,
+        "n": 17
+      },
+      "first10_reward": {
+        "max": 0.6,
+        "mean": 0.40588235294117647,
+        "median": 0.5,
+        "min": 0,
+        "n": 17
+      },
+      "first10_reward_minus_full": {
+        "max": 0.09999999999999998,
+        "mean": -0.16179112601640125,
+        "median": -0.14385964912280702,
+        "min": -0.55,
+        "n": 17
+      },
+      "first10_same_all": {
+        "max": 1,
+        "mean": 0.5647058823529412,
+        "median": 0.5,
+        "min": 0.2,
+        "n": 17
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.575,
+        "mean": 0.16499253850190254,
+        "median": 0.10588235294117648,
+        "min": -0.1772727272727273,
+        "n": 17
+      },
+      "first_reward_rank": {
+        "max": 12,
+        "mean": 3.6470588235294117,
+        "median": 2,
+        "min": 1,
+        "n": 17
+      },
+      "first_reward_route": {
+        "same_flower": 3,
+        "same_tactic": 14
+      },
+      "individual_excess_negative": 5,
+      "individual_excess_positive": 12,
+      "last10_minus_first10_reward": {
+        "max": 1,
+        "mean": 0.275,
+        "median": 0.24999999999999994,
+        "min": -0.19999999999999996,
+        "n": 16
+      },
+      "last10_reward": {
+        "max": 1,
+        "mean": 0.69375,
+        "median": 0.6499999999999999,
+        "min": 0.4,
+        "n": 16
+      },
+      "last10_same_all": {
+        "max": 0.6,
+        "mean": 0.275,
+        "median": 0.35,
+        "min": 0,
+        "n": 16
+      },
+      "n": {
+        "max": 79,
+        "mean": 48.94117647058823,
+        "median": 50,
+        "min": 16,
+        "n": 17
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "n": 17
+      },
+      "pre_same_all": {
+        "max": 11,
+        "mean": 2.6470588235294117,
+        "median": 1,
+        "min": 0,
+        "n": 17
+      },
+      "r": {
+        "max": 55,
+        "mean": 28.235294117647058,
+        "median": 29,
+        "min": 6,
+        "n": 17
+      },
+      "reward_fraction": {
+        "max": 0.75,
+        "mean": 0.5676734789575777,
+        "median": 0.543859649122807,
+        "min": 0.375,
+        "n": 17
+      },
+      "reward_observed": 17,
+      "same_all_fraction": {
+        "max": 0.625,
+        "mean": 0.3997133438510386,
+        "median": 0.43902439024390244,
+        "min": 0.125,
+        "n": 17
+      }
+    },
+    {
+      "bees": 15,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.4666666666666667,
+        "median": 0,
+        "min": 0,
+        "n": 15
+      },
+      "colony_index": 4,
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0.4,
+          "observed_by_k": 6,
+          "upper": 0.4
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0.7333333333333333,
+          "observed_by_k": 11,
+          "upper": 0.7333333333333333
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 0.8666666666666667,
+          "observed_by_k": 13,
+          "upper": 0.8666666666666667
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 15,
+          "upper": 1
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -1.3941052464838295,
+        "excess_failures": 16.007965630455224,
+        "excess_same_all": 17.402070876939057,
+        "expected_different_all": 1.3941052464838295,
+        "expected_failures": 12.992034369544772,
+        "expected_same_all": 11.597929123060943,
+        "failed_before": 29,
+        "pre_different_all": 0,
+        "pre_same_all": 29
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.7536158165505992,
+        "median": 0.9583333333333334,
+        "min": 0,
+        "n": 15
+      },
+      "excess_different_all": {
+        "max": 0,
+        "mean": -0.09294034976558863,
+        "median": -0.04878048780487805,
+        "min": -0.48936170212765956,
+        "n": 15
+      },
+      "excess_failures": {
+        "max": 6.649122807017544,
+        "mean": 1.067197708697015,
+        "median": 0.8444444444444444,
+        "min": -1.0769230769230769,
+        "n": 15
+      },
+      "excess_same_all": {
+        "max": 6.649122807017544,
+        "mean": 1.1601380584626035,
+        "median": 0.8444444444444444,
+        "min": -1,
+        "n": 15
+      },
+      "expected_different_all": {
+        "max": 0.48936170212765956,
+        "mean": 0.09294034976558863,
+        "median": 0.04878048780487805,
+        "min": 0,
+        "n": 15
+      },
+      "expected_failures": {
+        "max": 1.8333333333333333,
+        "mean": 0.8661356246363183,
+        "median": 0.9024390243902439,
+        "min": 0.28,
+        "n": 15
+      },
+      "expected_same_all": {
+        "max": 1.5,
+        "mean": 0.7731952748707297,
+        "median": 0.7959183673469388,
+        "min": 0.28,
+        "n": 15
+      },
+      "failed_before": {
+        "max": 7,
+        "mean": 1.9333333333333333,
+        "median": 2,
+        "min": 0,
+        "n": 15
+      },
+      "first10_reward": {
+        "max": 0.8,
+        "mean": 0.44,
+        "median": 0.5,
+        "min": 0.1,
+        "n": 15
+      },
+      "first10_reward_minus_full": {
+        "max": 0.21666666666666667,
+        "mean": -0.10914771784544773,
+        "median": -0.0741935483870968,
+        "min": -0.6368421052631579,
+        "n": 15
+      },
+      "first10_same_all": {
+        "max": 0.9,
+        "mean": 0.5466666666666666,
+        "median": 0.5,
+        "min": 0.2,
+        "n": 15
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.6368421052631579,
+        "mean": 0.14004270362693985,
+        "median": 0.05833333333333335,
+        "min": -0.21666666666666667,
+        "n": 15
+      },
+      "first_reward_rank": {
+        "max": 8,
+        "mean": 2.933333333333333,
+        "median": 3,
+        "min": 1,
+        "n": 15
+      },
+      "first_reward_route": {
+        "same_flower": 4,
+        "same_tactic": 11
+      },
+      "individual_excess_negative": 6,
+      "individual_excess_positive": 9,
+      "last10_minus_first10_reward": {
+        "max": 0.9,
+        "mean": 0.22,
+        "median": 0.19999999999999996,
+        "min": -0.20000000000000007,
+        "n": 15
+      },
+      "last10_reward": {
+        "max": 1,
+        "mean": 0.66,
+        "median": 0.6,
+        "min": 0.5,
+        "n": 15
+      },
+      "last10_same_all": {
+        "max": 0.5,
+        "mean": 0.2866666666666667,
+        "median": 0.3,
+        "min": 0,
+        "n": 15
+      },
+      "n": {
+        "max": 102,
+        "mean": 58.46666666666667,
+        "median": 54,
+        "min": 26,
+        "n": 15
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "n": 15
+      },
+      "pre_same_all": {
+        "max": 7,
+        "mean": 1.9333333333333333,
+        "median": 2,
+        "min": 0,
+        "n": 15
+      },
+      "r": {
+        "max": 56,
+        "mean": 31.533333333333335,
+        "median": 27,
+        "min": 11,
+        "n": 15
+      },
+      "reward_fraction": {
+        "max": 0.7741935483870968,
+        "mean": 0.5491477178454477,
+        "median": 0.5194805194805194,
+        "min": 0.3333333333333333,
+        "n": 15
+      },
+      "reward_observed": 15,
+      "same_all_fraction": {
+        "max": 0.5454545454545454,
+        "mean": 0.4066239630397268,
+        "median": 0.4482758620689655,
+        "min": 0.22580645161290322,
+        "n": 15
+      }
+    },
+    {
+      "bees": 8,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.625,
+        "median": 1,
+        "min": 0,
+        "n": 8
+      },
+      "colony_index": 5,
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0.5,
+          "observed_by_k": 4,
+          "upper": 0.5
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0.625,
+          "observed_by_k": 5,
+          "upper": 0.625
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 0.875,
+          "observed_by_k": 7,
+          "upper": 0.875
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 8,
+          "upper": 1
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -0.7976707200845131,
+        "excess_failures": 9.033413754979394,
+        "excess_same_all": 9.831084475063907,
+        "expected_different_all": 0.7976707200845131,
+        "expected_failures": 5.966586245020605,
+        "expected_same_all": 5.168915524936091,
+        "failed_before": 15,
+        "pre_different_all": 0,
+        "pre_same_all": 15
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.7249498261156768,
+        "median": 0.9066998892580288,
+        "min": 0.24,
+        "n": 8
+      },
+      "excess_different_all": {
+        "max": 0,
+        "mean": -0.09970884001056415,
+        "median": -0.0645446507515473,
+        "min": -0.4230769230769231,
+        "n": 8
+      },
+      "excess_failures": {
+        "max": 3.5164835164835164,
+        "mean": 1.1291767193724245,
+        "median": 0.5523076923076923,
+        "min": -0.9302325581395349,
+        "n": 8
+      },
+      "excess_same_all": {
+        "max": 3.6483516483516483,
+        "mean": 1.2288855593829886,
+        "median": 0.5651282051282052,
+        "min": -0.9302325581395349,
+        "n": 8
+      },
+      "expected_different_all": {
+        "max": 0.4230769230769231,
+        "mean": 0.09970884001056415,
+        "median": 0.0645446507515473,
+        "min": 0,
+        "n": 8
+      },
+      "expected_failures": {
+        "max": 1.8076923076923077,
+        "mean": 0.7458232806275756,
+        "median": 0.6372377622377623,
+        "min": 0.28,
+        "n": 8
+      },
+      "expected_same_all": {
+        "max": 1.3846153846153846,
+        "mean": 0.6461144406170115,
+        "median": 0.5675990675990676,
+        "min": 0.28,
+        "n": 8
+      },
+      "failed_before": {
+        "max": 5,
+        "mean": 1.875,
+        "median": 1,
+        "min": 0,
+        "n": 8
+      },
+      "first10_reward": {
+        "max": 0.6,
+        "mean": 0.35,
+        "median": 0.35,
+        "min": 0.1,
+        "n": 8
+      },
+      "first10_reward_minus_full": {
+        "max": -0.012195121951219523,
+        "mean": -0.2510153851722563,
+        "median": -0.23006272401433692,
+        "min": -0.5706422018348625,
+        "n": 8
+      },
+      "first10_same_all": {
+        "max": 0.9,
+        "mean": 0.6375,
+        "median": 0.6499999999999999,
+        "min": 0.4,
+        "n": 8
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.5706422018348625,
+        "mean": 0.28644776627748286,
+        "median": 0.25155316606929506,
+        "min": 0.012195121951219523,
+        "n": 8
+      },
+      "first_reward_rank": {
+        "max": 6,
+        "mean": 2.875,
+        "median": 2,
+        "min": 1,
+        "n": 8
+      },
+      "first_reward_route": {
+        "same_flower": 2,
+        "same_tactic": 6
+      },
+      "individual_excess_negative": 4,
+      "individual_excess_positive": 4,
+      "last10_minus_first10_reward": {
+        "max": 0.8,
+        "mean": 0.3625,
+        "median": 0.44999999999999996,
+        "min": 0,
+        "n": 8
+      },
+      "last10_reward": {
+        "max": 1,
+        "mean": 0.7125,
+        "median": 0.6499999999999999,
+        "min": 0.5,
+        "n": 8
+      },
+      "last10_same_all": {
+        "max": 0.5,
+        "mean": 0.1875,
+        "median": 0.15,
+        "min": 0,
+        "n": 8
+      },
+      "n": {
+        "max": 134,
+        "mean": 81,
+        "median": 72,
+        "min": 54,
+        "n": 8
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "n": 8
+      },
+      "pre_same_all": {
+        "max": 5,
+        "mean": 1.875,
+        "median": 1,
+        "min": 0,
+        "n": 8
+      },
+      "r": {
+        "max": 90,
+        "mean": 49.875,
+        "median": 42.5,
+        "min": 25,
+        "n": 8
+      },
+      "reward_fraction": {
+        "max": 0.7777777777777778,
+        "mean": 0.6010153851722563,
+        "median": 0.6050627240143369,
+        "min": 0.3472222222222222,
+        "n": 8
+      },
+      "reward_observed": 8,
+      "same_all_fraction": {
+        "max": 0.5,
+        "mean": 0.35105223372251715,
+        "median": 0.3521505376344086,
+        "min": 0.2222222222222222,
+        "n": 8
+      }
+    }
+  ],
+  "model_fits": 0,
+  "prior_strict_stop_preserved": true,
+  "source_profile": {
+    "attempt_count_mismatch_bees": 0,
+    "bees": 68,
+    "code_total_mismatch_bees": 1,
+    "colonies": 5,
+    "mismatch_detail": [
+      {
+        "code_mismatches": 1,
+        "declared_attempts": 74,
+        "observed_attempts": 74,
+        "signed_differences": {
+          "BL": 24
+        }
+      }
+    ],
+    "totals": {
+      "attempts": 3884,
+      "declared_visits": 3732,
+      "nominal_reward": 2165,
+      "visit_cells": 3732
+    },
+    "treatments": {
+      "legitimate/darkblue": 18,
+      "legitimate/yellow": 18,
+      "rob/darkblue": 16,
+      "rob/yellow": 16
+    },
+    "trimmed_tokens": 2,
+    "unknown_token_counts": {},
+    "visit_count_mismatch_bees": 0,
+    "visit_count_relation": {
+      "equals_attempts": 35,
+      "equals_nominal_reward_attempts": 0,
+      "equals_nonempty_cells": 68
+    }
+  },
+  "status": "DESCRIPTIVE_ACCOUNTING_COMPLETE",
+  "treatments": {
+    "legitimate/darkblue": {
+      "bees": 18,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.6666666666666666,
+        "median": 1,
+        "min": 0,
+        "n": 18
+      },
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0.6111111111111112,
+          "observed_by_k": 11,
+          "upper": 0.6111111111111112
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 18,
+          "upper": 1
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 18,
+          "upper": 1
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 18,
+          "upper": 1
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -0.9079511387081384,
+        "excess_failures": -2.8721299650244827,
+        "excess_same_all": -1.9641788263163438,
+        "expected_different_all": 0.9079511387081384,
+        "expected_failures": 10.872129965024481,
+        "expected_same_all": 9.964178826316344,
+        "failed_before": 8,
+        "pre_different_all": 0,
+        "pre_same_all": 8
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.9554528125876489,
+        "median": 0.9695852534562213,
+        "min": 0.8421052631578947,
+        "n": 18
+      },
+      "excess_different_all": {
+        "max": 0,
+        "mean": -0.05044172992822991,
+        "median": -0.027046783625730993,
+        "min": -0.2,
+        "n": 18
+      },
+      "excess_failures": {
+        "max": 1.0357142857142858,
+        "mean": -0.15956277583469347,
+        "median": -0.3444272445820433,
+        "min": -1,
+        "n": 18
+      },
+      "excess_same_all": {
+        "max": 1.1071428571428572,
+        "mean": -0.10912104590646356,
+        "median": -0.3137254901960784,
+        "min": -0.8461538461538461,
+        "n": 18
+      },
+      "expected_different_all": {
+        "max": 0.2,
+        "mean": 0.05044172992822991,
+        "median": 0.027046783625730993,
+        "min": 0,
+        "n": 18
+      },
+      "expected_failures": {
+        "max": 1,
+        "mean": 0.6040072202791379,
+        "median": 0.6093350383631714,
+        "min": 0.28,
+        "n": 18
+      },
+      "expected_same_all": {
+        "max": 0.8928571428571429,
+        "mean": 0.553565490350908,
+        "median": 0.5255754475703325,
+        "min": 0.28,
+        "n": 18
+      },
+      "failed_before": {
+        "max": 2,
+        "mean": 0.4444444444444444,
+        "median": 0,
+        "min": 0,
+        "n": 18
+      },
+      "first10_reward": {
+        "max": 0.8,
+        "mean": 0.5388888888888889,
+        "median": 0.6,
+        "min": 0.1,
+        "n": 18
+      },
+      "first10_reward_minus_full": {
+        "max": 0.21666666666666667,
+        "mean": -0.08859535559367833,
+        "median": -0.037387387387387394,
+        "min": -0.5706422018348625,
+        "n": 18
+      },
+      "first10_same_all": {
+        "max": 0.9,
+        "mean": 0.4388888888888889,
+        "median": 0.4,
+        "min": 0.2,
+        "n": 18
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.5706422018348625,
+        "mean": 0.09698989580919254,
+        "median": 0.04922027290448344,
+        "min": -0.21666666666666667,
+        "n": 18
+      },
+      "first_reward_rank": {
+        "max": 3,
+        "mean": 1.4444444444444444,
+        "median": 1,
+        "min": 1,
+        "n": 18
+      },
+      "first_reward_route": {
+        "same_tactic": 18
+      },
+      "individual_excess_negative": 11,
+      "individual_excess_positive": 7,
+      "last10_minus_first10_reward": {
+        "max": 0.8,
+        "mean": 0.17777777777777778,
+        "median": 0.10000000000000003,
+        "min": -0.20000000000000007,
+        "n": 18
+      },
+      "last10_reward": {
+        "max": 1,
+        "mean": 0.7166666666666667,
+        "median": 0.6499999999999999,
+        "min": 0.5,
+        "n": 18
+      },
+      "last10_same_all": {
+        "max": 0.5,
+        "mean": 0.2611111111111111,
+        "median": 0.25,
+        "min": 0,
+        "n": 18
+      },
+      "n": {
+        "max": 109,
+        "mean": 60.27777777777778,
+        "median": 55.5,
+        "min": 26,
+        "n": 18
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "n": 18
+      },
+      "pre_same_all": {
+        "max": 2,
+        "mean": 0.4444444444444444,
+        "median": 0,
+        "min": 0,
+        "n": 18
+      },
+      "r": {
+        "max": 84,
+        "mean": 38.388888888888886,
+        "median": 36,
+        "min": 16,
+        "n": 18
+      },
+      "reward_fraction": {
+        "max": 0.7777777777777778,
+        "mean": 0.6274842444825672,
+        "median": 0.6117463617463618,
+        "min": 0.4935064935064935,
+        "n": 18
+      },
+      "reward_observed": 18,
+      "same_all_fraction": {
+        "max": 0.46296296296296297,
+        "mean": 0.34189899307969635,
+        "median": 0.33523908523908524,
+        "min": 0.2222222222222222,
+        "n": 18
+      }
+    },
+    "legitimate/yellow": {
+      "bees": 18,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.5,
+        "median": 0.5,
+        "min": 0,
+        "n": 18
+      },
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0,
+          "observed_by_k": 0,
+          "upper": 0
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0.16666666666666666,
+          "observed_by_k": 3,
+          "upper": 0.16666666666666666
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 0.5,
+          "observed_by_k": 9,
+          "upper": 0.5
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 0.7777777777777778,
+          "observed_by_k": 14,
+          "upper": 0.7777777777777778
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -3.0994704023865003,
+        "excess_failures": 118.67468810549487,
+        "excess_same_all": 121.77415850788134,
+        "expected_different_all": 6.099470402386501,
+        "expected_failures": 24.325311894505166,
+        "expected_same_all": 18.22584149211867,
+        "failed_before": 143,
+        "pre_different_all": 3,
+        "pre_same_all": 140
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.27444585813901157,
+        "median": 0.06212121212121212,
+        "min": 0,
+        "n": 18
+      },
+      "excess_different_all": {
+        "max": 1.1666666666666667,
+        "mean": -0.17219280013258334,
+        "median": -0.16472868217054265,
+        "min": -0.6956521739130435,
+        "n": 18
+      },
+      "excess_failures": {
+        "max": 48.142857142857146,
+        "mean": 6.593038228083047,
+        "median": 3.402978600347021,
+        "min": -0.7391304347826086,
+        "n": 18
+      },
+      "excess_same_all": {
+        "max": 48.785714285714285,
+        "mean": 6.76523102821563,
+        "median": 3.631868131868132,
+        "min": -0.043478260869565216,
+        "n": 18
+      },
+      "expected_different_all": {
+        "max": 1.8333333333333333,
+        "mean": 0.33885946679925,
+        "median": 0.18859649122807015,
+        "min": 0,
+        "n": 18
+      },
+      "expected_failures": {
+        "max": 4.833333333333333,
+        "mean": 1.3514062163613982,
+        "median": 0.9812661498708011,
+        "min": 0.32558139534883723,
+        "n": 18
+      },
+      "expected_same_all": {
+        "max": 3,
+        "mean": 1.0125467495621483,
+        "median": 0.8079710144927537,
+        "min": 0.16279069767441862,
+        "n": 18
+      },
+      "failed_before": {
+        "max": 51,
+        "mean": 7.944444444444445,
+        "median": 4.5,
+        "min": 1,
+        "n": 18
+      },
+      "first10_reward": {
+        "max": 0.5,
+        "mean": 0.16111111111111112,
+        "median": 0.1,
+        "min": 0,
+        "n": 18
+      },
+      "first10_reward_minus_full": {
+        "max": -0.1333333333333333,
+        "mean": -0.324673506984695,
+        "median": -0.2535875791377751,
+        "min": -0.6368421052631579,
+        "n": 18
+      },
+      "first10_same_all": {
+        "max": 1,
+        "mean": 0.8055555555555556,
+        "median": 0.8,
+        "min": 0.5,
+        "n": 18
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.6368421052631579,
+        "mean": 0.41203317576229354,
+        "median": 0.41028037383177574,
+        "min": 0.054545454545454564,
+        "n": 18
+      },
+      "first_reward_rank": {
+        "max": 52,
+        "mean": 8.944444444444445,
+        "median": 5.5,
+        "min": 2,
+        "n": 18
+      },
+      "first_reward_route": {
+        "same_flower": 15,
+        "same_tactic": 3
+      },
+      "individual_excess_negative": 1,
+      "individual_excess_positive": 17,
+      "last10_minus_first10_reward": {
+        "max": 1,
+        "mean": 0.55,
+        "median": 0.5,
+        "min": 0.2,
+        "n": 18
+      },
+      "last10_reward": {
+        "max": 1,
+        "mean": 0.7111111111111111,
+        "median": 0.75,
+        "min": 0.2,
+        "n": 18
+      },
+      "last10_same_all": {
+        "max": 0.4,
+        "mean": 0.10555555555555556,
+        "median": 0,
+        "min": 0,
+        "n": 18
+      },
+      "n": {
+        "max": 134,
+        "mean": 65.66666666666667,
+        "median": 63,
+        "min": 33,
+        "n": 18
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 3,
+        "mean": 0.16666666666666666,
+        "median": 0,
+        "min": 0,
+        "n": 18
+      },
+      "pre_same_all": {
+        "max": 51,
+        "mean": 7.777777777777778,
+        "median": 4.5,
+        "min": 1,
+        "n": 18
+      },
+      "r": {
+        "max": 90,
+        "mean": 32.72222222222222,
+        "median": 29.5,
+        "min": 5,
+        "n": 18
+      },
+      "reward_fraction": {
+        "max": 0.75,
+        "mean": 0.4857846180958061,
+        "median": 0.49537037037037035,
+        "min": 0.14705882352941177,
+        "n": 18
+      },
+      "reward_observed": 18,
+      "same_all_fraction": {
+        "max": 0.6086956521739131,
+        "mean": 0.39352237979326204,
+        "median": 0.4042792792792793,
+        "min": 0.125,
+        "n": 18
+      }
+    },
+    "rob/darkblue": {
+      "bees": 16,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.5,
+        "median": 0.5,
+        "min": 0,
+        "n": 16
+      },
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0.625,
+          "observed_by_k": 10,
+          "upper": 0.625
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0.9375,
+          "observed_by_k": 15,
+          "upper": 0.9375
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 16,
+          "upper": 1
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 16,
+          "upper": 1
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -0.3390909090909091,
+        "excess_failures": -1.1765114210346783,
+        "excess_same_all": -0.8374205119437695,
+        "expected_different_all": 0.3390909090909091,
+        "expected_failures": 11.176511421034677,
+        "expected_same_all": 10.837420511943769,
+        "failed_before": 10,
+        "pre_different_all": 0,
+        "pre_same_all": 10
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.9344696934910867,
+        "median": 0.9880952380952381,
+        "min": 0.6896551724137931,
+        "n": 16
+      },
+      "excess_different_all": {
+        "max": 0,
+        "mean": -0.02119318181818182,
+        "median": 0,
+        "min": -0.11363636363636363,
+        "n": 16
+      },
+      "excess_failures": {
+        "max": 2.1818181818181817,
+        "mean": -0.07353196381466737,
+        "median": -0.4112554112554112,
+        "min": -0.9302325581395349,
+        "n": 16
+      },
+      "excess_same_all": {
+        "max": 2.1818181818181817,
+        "mean": -0.052338781996485555,
+        "median": -0.4112554112554112,
+        "min": -0.9302325581395349,
+        "n": 16
+      },
+      "expected_different_all": {
+        "max": 0.11363636363636363,
+        "mean": 0.02119318181818182,
+        "median": 0,
+        "min": 0,
+        "n": 16
+      },
+      "expected_failures": {
+        "max": 0.9666666666666667,
+        "mean": 0.6985319638146673,
+        "median": 0.7393103448275862,
+        "min": 0.28,
+        "n": 16
+      },
+      "expected_same_all": {
+        "max": 0.9666666666666667,
+        "mean": 0.6773387819964856,
+        "median": 0.7386853448275862,
+        "min": 0.28,
+        "n": 16
+      },
+      "failed_before": {
+        "max": 3,
+        "mean": 0.625,
+        "median": 0,
+        "min": 0,
+        "n": 16
+      },
+      "first10_reward": {
+        "max": 0.8,
+        "mean": 0.55,
+        "median": 0.5,
+        "min": 0.4,
+        "n": 16
+      },
+      "first10_reward_minus_full": {
+        "max": 0.18775510204081636,
+        "mean": -0.04077950678679407,
+        "median": -0.03901996370235933,
+        "min": -0.16000000000000003,
+        "n": 16
+      },
+      "first10_same_all": {
+        "max": 0.6,
+        "mean": 0.45,
+        "median": 0.5,
+        "min": 0.2,
+        "n": 16
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.16666666666666669,
+        "mean": 0.053540621138765954,
+        "median": 0.05656382335148216,
+        "min": -0.1877551020408163,
+        "n": 16
+      },
+      "first_reward_rank": {
+        "max": 4,
+        "mean": 1.625,
+        "median": 1,
+        "min": 1,
+        "n": 16
+      },
+      "first_reward_route": {
+        "same_flower": 1,
+        "same_tactic": 15
+      },
+      "individual_excess_negative": 10,
+      "individual_excess_positive": 6,
+      "last10_minus_first10_reward": {
+        "max": 0.29999999999999993,
+        "mean": 0.09999999999999999,
+        "median": 0.09999999999999998,
+        "min": -0.20000000000000007,
+        "n": 15
+      },
+      "last10_reward": {
+        "max": 0.8,
+        "mean": 0.6533333333333333,
+        "median": 0.7,
+        "min": 0.5,
+        "n": 15
+      },
+      "last10_same_all": {
+        "max": 0.5,
+        "mean": 0.32,
+        "median": 0.3,
+        "min": 0.1,
+        "n": 15
+      },
+      "n": {
+        "max": 87,
+        "mean": 52.8125,
+        "median": 49.5,
+        "min": 19,
+        "n": 16
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "n": 16
+      },
+      "pre_same_all": {
+        "max": 3,
+        "mean": 0.625,
+        "median": 0,
+        "min": 0,
+        "n": 16
+      },
+      "r": {
+        "max": 55,
+        "mean": 30.8125,
+        "median": 29,
+        "min": 10,
+        "n": 16
+      },
+      "reward_fraction": {
+        "max": 0.7741935483870968,
+        "mean": 0.590779506786794,
+        "median": 0.5657142857142857,
+        "min": 0.5,
+        "n": 16
+      },
+      "reward_observed": 16,
+      "same_all_fraction": {
+        "max": 0.5,
+        "mean": 0.39645937886123406,
+        "median": 0.432261208576998,
+        "min": 0.22580645161290322,
+        "n": 16
+      }
+    },
+    "rob/yellow": {
+      "bees": 16,
+      "both_reward_routes": {
+        "max": 1,
+        "mean": 0.5,
+        "median": 0.5,
+        "min": 0,
+        "n": 16
+      },
+      "completion_bounds": {
+        "1": {
+          "indeterminate": 0,
+          "lower": 0.3125,
+          "observed_by_k": 5,
+          "upper": 0.3125
+        },
+        "3": {
+          "indeterminate": 0,
+          "lower": 0.75,
+          "observed_by_k": 12,
+          "upper": 0.75
+        },
+        "5": {
+          "indeterminate": 0,
+          "lower": 0.8125,
+          "observed_by_k": 13,
+          "upper": 0.8125
+        },
+        "10": {
+          "indeterminate": 0,
+          "lower": 1,
+          "observed_by_k": 16,
+          "upper": 1
+        }
+      },
+      "delay_mass": {
+        "excess_different_all": -0.7158901747196625,
+        "excess_failures": 18.740168076987473,
+        "excess_same_all": 19.456058251707134,
+        "expected_different_all": 0.7158901747196625,
+        "expected_failures": 15.259831923012527,
+        "expected_same_all": 14.543941748292866,
+        "failed_before": 34,
+        "pre_different_all": 0,
+        "pre_same_all": 34
+      },
+      "eventual_same_tactic_share": {
+        "max": 1,
+        "mean": 0.8016746545120461,
+        "median": 0.9791666666666667,
+        "min": 0.22727272727272727,
+        "n": 16
+      },
+      "excess_different_all": {
+        "max": 0,
+        "mean": -0.0447431359199789,
+        "median": -0.034559643255295425,
+        "min": -0.16666666666666666,
+        "n": 16
+      },
+      "excess_failures": {
+        "max": 7.241379310344827,
+        "mean": 1.171260504811717,
+        "median": 0.13203463203463203,
+        "min": -1.0769230769230769,
+        "n": 16
+      },
+      "excess_same_all": {
+        "max": 7.241379310344827,
+        "mean": 1.2160036407316959,
+        "median": 0.15584415584415584,
+        "min": -1,
+        "n": 16
+      },
+      "expected_different_all": {
+        "max": 0.16666666666666666,
+        "mean": 0.0447431359199789,
+        "median": 0.034559643255295425,
+        "min": 0,
+        "n": 16
+      },
+      "expected_failures": {
+        "max": 1.4285714285714286,
+        "mean": 0.9537394951882829,
+        "median": 0.901219512195122,
+        "min": 0.6111111111111112,
+        "n": 16
+      },
+      "expected_same_all": {
+        "max": 1.4285714285714286,
+        "mean": 0.9089963592683041,
+        "median": 0.8844444444444444,
+        "min": 0.4444444444444444,
+        "n": 16
+      },
+      "failed_before": {
+        "max": 8,
+        "mean": 2.125,
+        "median": 1,
+        "min": 0,
+        "n": 16
+      },
+      "first10_reward": {
+        "max": 0.7,
+        "mean": 0.38125,
+        "median": 0.35,
+        "min": 0.2,
+        "n": 16
+      },
+      "first10_reward_minus_full": {
+        "max": 0.09999999999999998,
+        "mean": -0.12358610070965141,
+        "median": -0.1405094905094905,
+        "min": -0.36000000000000004,
+        "n": 16
+      },
+      "first10_same_all": {
+        "max": 0.8,
+        "mean": 0.60625,
+        "median": 0.6499999999999999,
+        "min": 0.3,
+        "n": 16
+      },
+      "first10_same_all_minus_full": {
+        "max": 0.36000000000000004,
+        "mean": 0.135454488069186,
+        "median": 0.1647727272727273,
+        "min": -0.1772727272727273,
+        "n": 16
+      },
+      "first_reward_rank": {
+        "max": 9,
+        "mean": 3.125,
+        "median": 2,
+        "min": 1,
+        "n": 16
+      },
+      "first_reward_route": {
+        "same_flower": 2,
+        "same_tactic": 14
+      },
+      "individual_excess_negative": 6,
+      "individual_excess_positive": 10,
+      "last10_minus_first10_reward": {
+        "max": 0.6000000000000001,
+        "mean": 0.22142857142857142,
+        "median": 0.24999999999999994,
+        "min": -0.19999999999999996,
+        "n": 14
+      },
+      "last10_reward": {
+        "max": 0.9,
+        "mean": 0.6071428571428571,
+        "median": 0.6,
+        "min": 0.4,
+        "n": 14
+      },
+      "last10_same_all": {
+        "max": 0.6,
+        "mean": 0.36428571428571427,
+        "median": 0.4,
+        "min": 0,
+        "n": 14
+      },
+      "n": {
+        "max": 96,
+        "mean": 48.25,
+        "median": 49.5,
+        "min": 16,
+        "n": 16
+      },
+      "no_reward_observed": 0,
+      "pre_different_all": {
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0,
+        "n": 16
+      },
+      "pre_same_all": {
+        "max": 8,
+        "mean": 2.125,
+        "median": 1,
+        "min": 0,
+        "n": 16
+      },
+      "r": {
+        "max": 44,
+        "mean": 24.5,
+        "median": 23.5,
+        "min": 6,
+        "n": 16
+      },
+      "reward_fraction": {
+        "max": 0.6129032258064516,
+        "mean": 0.5048361007096515,
+        "median": 0.5067567567567568,
+        "min": 0.375,
+        "n": 16
+      },
+      "reward_observed": 16,
+      "same_all_fraction": {
+        "max": 0.625,
+        "mean": 0.470795511930814,
+        "median": 0.4763412816691505,
+        "min": 0.2857142857142857,
+        "n": 16
+      }
+    }
+  },
+  "provenance": {
+    "run": 48649274500,
+    "job": 149519897266,
+    "commit": "9897a817fcc1aaf869c22405151d8fe6e773126f",
+    "artifact_id": 16457800316,
+    "artifact_sha256": "80eca3f06112bc34f440bbbf22df8cd4e87660319042b32c97846f96f484f10b",
+    "scope": "Actual aggregate job log; artifact ZIP not independently replayed."
+  },
+  "aggregate_influence_diagnostic": {
+    "max_individual_share_of_net_excess": 0.36098240634890033,
+    "excess_mean_without_max_individual": 1.2719904127397912,
+    "observed_over_conditional_expected": 3.1638491673992353,
+    "prior_combination_fraction": 0.9846153846153847
+  }
+}
