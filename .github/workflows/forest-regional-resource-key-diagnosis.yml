@@ -1,0 +1,28 @@
+name: Forest regional resource key diagnosis
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - ".github/workflows/forest-regional-resource-key-diagnosis.yml"
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 pandas==1.5.3 scikit-learn==1.5.2
+      - run: python analysis/forest_macro_global/regional_resource_key_diagnosis.py --test
+      - run: python analysis/forest_macro_global/regional_resource_key_diagnosis.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional-resource-key-diagnosis
+          path: regional_resource_key_diagnosis_receipt.json
+          if-no-files-found: error
