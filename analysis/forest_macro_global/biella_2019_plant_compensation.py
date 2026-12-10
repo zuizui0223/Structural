@@ -21,7 +21,7 @@ def site(x):
 def phase(x):
     s=re.sub(r"[\s_.-]+","",x.strip().casefold())
     if s in {"before","preremoval","0","0spremoved","0sppremoved","0sp","0spp","before0"}:return 0
-    m=re.fullmatch(r"([1234])(?:sp|spp|species)?(?:removed|removal)?",s)
+    m=re.fullmatch(r"(?:rem)?([1234])(?:sp|spp|species)?(?:removed|removal)?",s)
     if m:return int(m.group(1))
     m=re.fullmatch(r"(?:after|removal|stage)([1234])",s)
     if m:return int(m.group(1))
@@ -102,6 +102,7 @@ def evaluate(m,r):
         out[mode]={"steps":step,"all_steps":merge(step),"by_stage":{str(t):merge([x for x in step if x["stage"]==t]) for t in range(1,5)},"by_site":{str(s):merge([x for x in step if x["site"]==s]) for s in (1,2,3)},"cumulative_by_stage":{str(t):merge([x for x in cumulative if x["stage"]==t]) for t in range(1,5)}}
     r["accounting"]=out;r["status"]="ACCOUNTING_COMPLETE"
 def main():
+    assert phase("Rem_1sp")==1 and phase("Rem_4sp")==4
     z=budget({"a":10,"b":4,"c":2},{"b":8,"d":1},{"a"});assert z["L"]==10 and z["G"]==3 and z["net"]==-7
     r={"analysis":"2019 original plant-level removal compensation","strict_2020_stop_preserved":True,"model_fits":0}
     try:
