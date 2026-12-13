@@ -1,0 +1,932 @@
+{
+  "analysis": "trait provenance source only",
+  "avonet": {
+    "bytes": 44694613,
+    "header": [
+      "Sequence",
+      "Species1",
+      "Family1",
+      "Order1",
+      "Avibase.ID1",
+      "Total.individuals",
+      "Female",
+      "Male",
+      "Unknown",
+      "Complete.measures",
+      "Beak.Length_Culmen",
+      "Beak.Length_Nares",
+      "Beak.Width",
+      "Beak.Depth",
+      "Tarsus.Length",
+      "Wing.Length",
+      "Kipps.Distance",
+      "Secondary1",
+      "Hand-Wing.Index",
+      "Tail.Length",
+      "Mass",
+      "Mass.Source",
+      "Mass.Refs.Other",
+      "Inference",
+      "Traits.inferred",
+      "Reference.species",
+      "Habitat",
+      "Habitat.Density",
+      "Migration",
+      "Trophic.Level",
+      "Trophic.Niche",
+      "Primary.Lifestyle",
+      "Min.Latitude",
+      "Max.Latitude",
+      "Centroid.Latitude",
+      "Centroid.Longitude",
+      "Range.Size"
+    ],
+    "md5": "ea2dc83ad2736f0976fde0fcc187bc51",
+    "members": [
+      {
+        "name": "ELEData/",
+        "size": 0
+      },
+      {
+        "name": "ELEData/.DS_Store",
+        "size": 10244
+      },
+      {
+        "name": "__MACOSX/",
+        "size": 0
+      },
+      {
+        "name": "__MACOSX/ELEData/",
+        "size": 0
+      },
+      {
+        "name": "__MACOSX/ELEData/._.DS_Store",
+        "size": 212
+      },
+      {
+        "name": "ELEData/TraitData/",
+        "size": 0
+      },
+      {
+        "name": "ELEData/TraitData/AVONET1_Birdlife.xlsx",
+        "size": 2693704
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/",
+        "size": 0
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._AVONET1_Birdlife.xlsx",
+        "size": 302
+      },
+      {
+        "name": "ELEData/TraitData/.DS_Store",
+        "size": 6148
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._.DS_Store",
+        "size": 120
+      },
+      {
+        "name": "ELEData/TraitData/TaxonomySampling.txt",
+        "size": 179
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._TaxonomySampling.txt",
+        "size": 270
+      },
+      {
+        "name": "ELEData/TraitData/TraitDatabasesHistory.csv",
+        "size": 1164
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._TraitDatabasesHistory.csv",
+        "size": 270
+      },
+      {
+        "name": "ELEData/TraitData/AVONET_Data_Sources.csv",
+        "size": 12215
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._AVONET_Data_Sources.csv",
+        "size": 326
+      },
+      {
+        "name": "ELEData/TraitData/AVONET_Extant_Species_List.csv",
+        "size": 2059794
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._AVONET_Extant_Species_List.csv",
+        "size": 270
+      },
+      {
+        "name": "ELEData/TraitData/AVONET_Duplicate_Data.csv",
+        "size": 1345794
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._AVONET_Duplicate_Data.csv",
+        "size": 270
+      },
+      {
+        "name": "ELEData/TraitData/AVONET_Raw_Data.csv",
+        "size": 33138061
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._AVONET_Raw_Data.csv",
+        "size": 270
+      },
+      {
+        "name": "ELEData/TraitData/AVONET2_eBird.xlsx",
+        "size": 2008121
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._AVONET2_eBird.xlsx",
+        "size": 302
+      },
+      {
+        "name": "ELEData/TraitData/AVONET1_BirdLife.csv",
+        "size": 2662823
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._AVONET1_BirdLife.csv",
+        "size": 326
+      },
+      {
+        "name": "ELEData/TraitData/AVONET3_BirdTree.xlsx",
+        "size": 2319055
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._AVONET3_BirdTree.xlsx",
+        "size": 301
+      },
+      {
+        "name": "ELEData/TraitData/bl_Specimens_per_family.csv",
+        "size": 12178
+      },
+      {
+        "name": "__MACOSX/ELEData/TraitData/._bl_Specimens_per_family.csv",
+        "size": 270
+      },
+      {
+        "name": "__MACOSX/ELEData/._TraitData",
+        "size": 270
+      },
+      {
+        "name": "ELEData/PhylogeneticData/",
+        "size": 0
+      },
+      {
+        "name": "ELEData/PhylogeneticData/BirdLife-BirdTree crosswalk.csv",
+        "size": 609473
+      },
+      {
+        "name": "__MACOSX/ELEData/PhylogeneticData/",
+        "size": 0
+      },
+      {
+        "name": "__MACOSX/ELEData/PhylogeneticData/._BirdLife-BirdTree crosswalk.csv",
+        "size": 270
+      },
+      {
+        "name": "ELEData/PhylogeneticData/.DS_Store",
+        "size": 6148
+      },
+      {
+        "name": "__MACOSX/ELEData/PhylogeneticData/._.DS_Store",
+        "size": 212
+      },
+      {
+        "name": "ELEData/PhylogeneticData/Birdlife_Family_Phylogeny.nex",
+        "size": 15419
+      },
+      {
+        "name": "__MACOSX/ELEData/PhylogeneticData/._Birdlife_Family_Phylogeny.nex",
+        "size": 326
+      },
+      {
+        "name": "ELEData/PhylogeneticData/HackettStage1_0001_1000_MCCTreeTargetHeights.nex",
+        "size": 540730
+      },
+      {
+        "name": "__MACOSX/ELEData/PhylogeneticData/._HackettStage1_0001_1000_MCCTreeTargetHeights.nex",
+        "size": 326
+      },
+      {
+        "name": "__MACOSX/ELEData/._PhylogeneticData",
+        "size": 270
+      },
+      {
+        "name": "ELEData/SpatialData/",
+        "size": 0
+      },
+      {
+        "name": "ELEData/SpatialData/BehrmannMeterGrid_WGS84_land.dbf",
+        "size": 2543155
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/",
+        "size": 0
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._BehrmannMeterGrid_WGS84_land.dbf",
+        "size": 270
+      },
+      {
+        "name": "ELEData/SpatialData/BehrmannMeterGrid_WGS84_land.shx",
+        "size": 156588
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._BehrmannMeterGrid_WGS84_land.shx",
+        "size": 270
+      },
+      {
+        "name": "ELEData/SpatialData/AllSpeciesBirdLifeMaps2019.csv",
+        "size": 150532376
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._AllSpeciesBirdLifeMaps2019.csv",
+        "size": 270
+      },
+      {
+        "name": "ELEData/SpatialData/all_countries.prj",
+        "size": 143
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._all_countries.prj",
+        "size": 270
+      },
+      {
+        "name": "ELEData/SpatialData/BehrmannMeterGrid_WGS84_land.shp",
+        "size": 2660396
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._BehrmannMeterGrid_WGS84_land.shp",
+        "size": 270
+      },
+      {
+        "name": "ELEData/SpatialData/all_countries.dbf",
+        "size": 205494
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._all_countries.dbf",
+        "size": 270
+      },
+      {
+        "name": "ELEData/SpatialData/CountryBehrmannMeterGrid_WGS84_land.csv",
+        "size": 717370
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._CountryBehrmannMeterGrid_WGS84_land.csv",
+        "size": 270
+      },
+      {
+        "name": "ELEData/SpatialData/BehrmannMeterGrid_WGS84_land.shp.xml",
+        "size": 1241
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._BehrmannMeterGrid_WGS84_land.shp.xml",
+        "size": 474
+      },
+      {
+        "name": "ELEData/SpatialData/all_countries.shx",
+        "size": 2108
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._all_countries.shx",
+        "size": 270
+      },
+      {
+        "name": "ELEData/SpatialData/all_countries.shp",
+        "size": 8789676
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._all_countries.shp",
+        "size": 270
+      },
+      {
+        "name": "ELEData/SpatialData/all_countries.cpg",
+        "size": 5
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._all_countries.cpg",
+        "size": 270
+      },
+      {
+        "name": "ELEData/SpatialData/BehrmannMeterGrid_WGS84_land.prj",
+        "size": 145
+      },
+      {
+        "name": "__MACOSX/ELEData/SpatialData/._BehrmannMeterGrid_WGS84_land.prj",
+        "size": 270
+      },
+      {
+        "name": "__MACOSX/ELEData/._SpatialData",
+        "size": 270
+      },
+      {
+        "name": "__MACOSX/._ELEData",
+        "size": 270
+      }
+    ],
+    "metadata": [
+      [
+        "Variable",
+        "Description",
+        "Variable Types",
+        "Units",
+        "Source"
+      ],
+      [
+        "Sequence",
+        "Unique sequence identifier used by BirdLife international. Ordering the \"BirdLife taxonomy\" dataset this way will convert from alphabetical to the sequence used by BirdLife International",
+        "ID",
+        null,
+        "HBW-BirdLife Version 5.0 (December 2020)"
+      ],
+      [
+        "Species1",
+        "Species taxonomy according to BirdLife international",
+        "categorical",
+        null,
+        "HBW-BirdLife Version 5.0 (December 2020). Handbook of the Birds of the World and BirdLife International (2020). Handbook of the Birds of the World and BirdLife International digital checklist of the birds of the world. Version 5. Available at: http://datazone.birdlife.org/userfiles/file/Species/Taxonomy/HBW-BirdLife_Checklist_v5_Dec20.zip    \nCurre"
+      ],
+      [
+        "Family1",
+        "Family-level taxonomy according to BirdLife international ",
+        "categorical",
+        null,
+        "HBW-BirdLife Version 5.0 (December 2020). Handbook of the Birds of the World and BirdLife International (2020). Handbook of the Birds of the World and BirdLife International digital checklist of the birds of the world. Version 5. Available at: http://datazone.birdlife.org/userfiles/file/Species/Taxonomy/HBW-BirdLife_Checklist_v5_Dec20.zip    \nCurre"
+      ],
+      [
+        "Order1",
+        "Order-level taxonomy according to BirdLife international ",
+        "categorical",
+        null,
+        "HBW-BirdLife Version 5.0 (December 2020). Handbook of the Birds of the World and BirdLife International (2020). Handbook of the Birds of the World and BirdLife International digital checklist of the birds of the world. Version 5. Available at: http://datazone.birdlife.org/userfiles/file/Species/Taxonomy/HBW-BirdLife_Checklist_v5_Dec20.zip    \nCurre"
+      ],
+      [
+        "Species2",
+        "Species taxonomy according to eBird (following latest updates in the Clements checklist)",
+        "categorical",
+        null,
+        "eBird/Clements v2021 (Aug 2021). Clements, J.F., Schulenberg, T.S., Iliff, M.J., Billerman, S.M., Fredericks, T.A., Gerbracht, J.A., Lepage, D., Sullivan, B.L. & Wood, C.L. (2021). The eBird/Clements checklist of birds of the world: v2021. Available at https://www.birds.cornell.edu/clementschecklist/download/ Current \neBird/Clements taxonomy includ"
+      ],
+      [
+        "Family2",
+        "Family-level taxonomy according to eBird (following latest updates in the Clements checklist)",
+        "categorical",
+        null,
+        "eBird/Clements v2021 (Aug 2021). Clements, J.F., Schulenberg, T.S., Iliff, M.J., Billerman, S.M., Fredericks, T.A., Gerbracht, J.A., Lepage, D., Sullivan, B.L. & Wood, C.L. (2021). The eBird/Clements checklist of birds of the world: v2021. Available at https://www.birds.cornell.edu/clementschecklist/download/ Current \neBird/Clements taxonomy includ"
+      ],
+      [
+        "Order2",
+        "Order-level taxonomy according to eBird (following latest updates in the Clements checklist) ",
+        "categorical",
+        null,
+        "eBird/Clements v2021 (Aug 2021). Clements, J.F., Schulenberg, T.S., Iliff, M.J., Billerman, S.M., Fredericks, T.A., Gerbracht, J.A., Lepage, D., Sullivan, B.L. & Wood, C.L. (2021). The eBird/Clements checklist of birds of the world: v2021. Available at https://www.birds.cornell.edu/clementschecklist/download/ Current \neBird/Clements taxonomy includ"
+      ],
+      [
+        "Species3",
+        "Species taxonomy and nomenclature according to BirdTree, the most recent global bird phylogeny",
+        "categorical",
+        null,
+        "Jetz et al. 2012 Nature (www.birdtree.org) "
+      ],
+      [
+        "Family3",
+        "Family-level taxonomy and nomenclature according to BirdTree, the most recent global bird phylogeny",
+        "categorical",
+        null,
+        "Jetz et al. 2012 Nature (www.birdtree.org) "
+      ],
+      [
+        "Order3",
+        "Order-level taxonomy according to BirdTree, the most recent global bird phylogeny ",
+        "categorical",
+        null,
+        "Jetz et al. 2012 Nature (www.birdtree.org) "
+      ],
+      [
+        "Total.individuals",
+        "Number of individual specimens and live birds measured for each species",
+        "discrete",
+        null,
+        null
+      ],
+      [
+        "Female",
+        "Number of measured individuals identified as female",
+        "discrete",
+        null,
+        null
+      ],
+      [
+        "Male",
+        "Number of measured individuals identified as male",
+        "discrete",
+        null,
+        null
+      ],
+      [
+        "Unknown",
+        "Number of unsexed individuals measured",
+        "discrete",
+        null,
+        null
+      ],
+      [
+        "Complete.measures",
+        "Number of measured individuals with complete set of morphometric trait measurements ",
+        "discrete",
+        null,
+        null
+      ],
+      [
+        "Beak.Length_Culmen",
+        "Length from the tip of the beak to the base of the skull",
+        "continuous",
+        "mm",
+        null
+      ],
+      [
+        "Beak.Length_Nares",
+        "Length from the anterior edge of the nostrils to the tip of the beak",
+        "continuous",
+        "mm",
+        null
+      ],
+      [
+        "Beak.Width",
+        "Width of the beak at the anterior edge of the nostrils",
+        "continuous",
+        "mm",
+        null
+      ],
+      [
+        "Beak.Depth",
+        "Depth of the beak at the anterior edge of the nostrils",
+        "continuous",
+        "mm",
+        null
+      ],
+      [
+        "Tarsus.Length",
+        "Length of the tarsus from the posterior notch between tibia and tarsus, to the end of the last scale of acrotarsium (at the bend of the foot)",
+        "continuous",
+        "mm",
+        null
+      ],
+      [
+        "Wing.Length",
+        "Length from the carpal joint (bend of the wing) to the tip of the longest primary on the unflattened wing",
+        "continuous",
+        "mm",
+        null
+      ],
+      [
+        "Kipps.Distance",
+        "Length from the tip of the first secondary feather to the tip of the longest primary      ",
+        "continuous",
+        "mm",
+        null
+      ],
+      [
+        "Secondary1",
+        "Length from the carpal joint (bend of the wing) to the tip of the first secondary, i.e. the outermost secondary adjacent to the innermost primary feather. Secondary1 is roughly equivalent to Wing length minus Kipp’s distance (measured in a fully folded and flat wing)",
+        "continuous",
+        "mm",
+        null
+      ],
+      [
+        "Hand-Wing.Index",
+        "100*DK/Lw, where DK is Kipp’s distance and Lw is wing length (i.e., Kipp’s distance corrected for wing size). Species average HWI differ from estimates in Sheard et al. (2020) because of much higher sampling of individuals in some species, as well as taxonomic effects in the BirdLife list",
+        "continuous",
+        null,
+        null
+      ],
+      [
+        "Tail.Length",
+        "Distance between the tip of the longest rectrix and the point at which the two central rectrices protrude from the skin, typically measured using a ruler inserted between the two central rectrices",
+        "continuous",
+        "mm",
+        null
+      ],
+      [
+        "Mass",
+        "Body mass given as species average (incorporating both male and female body mass)",
+        "continuous",
+        "gram",
+        "See Mass Source column"
+      ],
+      [
+        "Mass.Source",
+        "Dunning (= Dunning, JB [2008] CRC Handbook of Avian Body Masses);\nEltonTraits_Other (= mass published by Wilman et al. 2014 EltonTraits 1.0. Ecology, on basis of literature other than Dunning, usually Handbook of the Birds of the World [now Birds of the World, Cornell])\nEltonTraits_GenAvg (= average of the genus, published in Wilman et al. 2014 Elt",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Mass.Refs.Other",
+        "Source of Updated mass data, including primary and secondary literature, online resources and museum specimen data. Primary and secondary literature citations or abbreviations are given in full in the sheet named \"Mass_Sources\"",
+        "NA",
+        null,
+        null
+      ],
+      [
+        "Inference",
+        "NO = all biometric trait data were obtained from direct measurement of specimens, or in the case of body mass from published sources\nYES = at least some of the biometric traits were unavailable from specimens so these trait data were inferred from a closely related species; in some cases all morphological measurements were taken directly except for",
+        "binary",
+        null,
+        null
+      ],
+      [
+        "Traits.inferred",
+        "List of traits inferred from the reference species",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Reference.species",
+        "Species from which the biometric data were inferred",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Habitat",
+        "Desert (= drylands and other open arid habitats, often sandy with very sparse vegetation); \nRock (= rocky substrate typically with no or very little vegetation, including rocky outcrops, rocky coastlines, arid stony steppes, rocky mountaintops and mountain slopes); \nGrassland (=  open dry to moist grass-dominated landscapes, at all elevations); \nSh",
+        "categorical",
+        null,
+        "Data extracted from primary and secondary literature, particularly Handbook of the Birds of the World (including Birds of the World)"
+      ],
+      [
+        "Habitat.Density",
+        "1 = Dense habitats. Species primarily lives in the lower or middle storey of forest, or in dense thickets, dense shrubland etc.\n2 = Semi-open habitats. Species primarily lives in open shrubland, scattered bushes, parkland, low dry or deciduous forest, thorn forest. \n3 = Open habitats. Species primarily lives in desert, grassland, open water, low sh",
+        "discrete",
+        null,
+        "Tobias et al. (2016) Frontiers Ecol. Evol."
+      ],
+      [
+        "Migration",
+        "1 = Sedentary. \n2 = Partially migratory, i.e. minority of population migrates long distances, or most of population undergoes short-distance migration, nomadic movements, distinct altitudinal migration, etc.\n3 = Migratory, i.e. majority of population undertakes long-distance migration",
+        "discrete",
+        null,
+        "Tobias & Pigot (2019) Phil. Trans. Roy. Soc."
+      ],
+      [
+        "Trophic.Level",
+        "Herbivore = species obtaining at least 70% of food resources from plants; Carnivore = species obtaining at least 70% of food resources by consuming live invertebrate or vertebrate animals; Scavenger = species obtaining at least 70% of food resources from carrion or refuse; Omnivore = species obtaining resources from multiple trophic level in roughl",
+        "categorical",
+        null,
+        "Pigot et al. (2020) Nature Ecology & Evolution"
+      ],
+      [
+        "Trophic.Niche",
+        "Frugivore = species obtaining at least 60% of food resources from fruit; \nGranivore = species obtaining at least 60% of food resources from seeds or nuts; \nNectarivore =  species obtaining at least 60% of food resources from nectar; \nHerbivore = species obtaining at least 60% of food resources from other plant materials in non-aquatic systems, incl",
+        "categorical",
+        null,
+        "Pigot et al. (2020) Nature Ecology & Evolution"
+      ],
+      [
+        "Primary.Lifestyle",
+        "Aerial = species spends much of the time in flight, and hunts or forages predominantly on the wing; \nTerrestrial = species spends majority of its time on the ground, where it obtains food while either walking or hopping (note this includes species that also wade in water with their body raised above the water); \nInsessorial = species spends much of",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Min.Latitude",
+        "The minimum latitudinal extent of the species range (restricted to breeding and resident range)",
+        "continuous",
+        "decimal degrees",
+        "All BirdLife taxonomy data: BirdLife International and Handbook of the Birds of the World (2019) Bird species distribution maps of the world. Version 2019.1 (accessed 27/03/2020). \n\nBirdTree species that were subsequently merged: BirdLife International and NatureServe (2012) Bird species distribution maps of the world. Version 2.0 (accessed 08/07/2"
+      ],
+      [
+        "Max.Latitude",
+        "The maximum latitudinal extent of the species range (restricted to breeding and resident range)",
+        "continuous",
+        "decimal degrees",
+        "All birdlife taxonomy data: BirdLife International and Handbook of the Birds of the World (2019) Bird species distribution maps of the world. Version 2019.1 (accessed 27/03/2020). \n\nJetz species that were subsequently merged: BirdLife International and NatureServe (2012) Bird species distribution maps of the world. Version 2.0 (accessed 08/07/2011)"
+      ],
+      [
+        "Centroid.Latitude",
+        "The geometric centre of the species range (restricted to breeding and resident range), calculated using the calcCentroid function from the R package PBSmapping (Schnute et al., 2017). This function projects ranges into the Universal Transverse Mercator (UTM) projection, to accurately calculate centroids at high latitudes. To generate the breeding a",
+        "continuous",
+        "decimal degrees",
+        "All birdlife taxonomy data: BirdLife International and Handbook of the Birds of the World (2019) Bird species distribution maps of the world. Version 2019.1 (accessed 27/03/2020). \n\nBirdTree species that were subsequently merged: BirdLife International and NatureServe (2012) Bird species distribution maps of the world. Version 2.0 (accessed 08/07/2"
+      ],
+      [
+        "Centroid.Longitude",
+        "The geometric centre of the species range (restricted to breeding and resident range), calculated using the calcCentroid function from the R package PBSmapping (Schnute et al., 2017). This function projects ranges into the Universal Transverse Mercator (UTM) projection, to accurately calculate centroids at high latitudes. To generate the breeding a",
+        "continuous",
+        "decimal degrees",
+        "All birdlife taxonomy data: BirdLife International and Handbook of the Birds of the World (2019) Bird species distribution maps of the world. Version 2019.1 (accessed 27/03/2020). \n\nBirdTree species that were subsequently merged: BirdLife International and NatureServe (2012) Bird species distribution maps of the world. Version 2.0 (accessed 08/07/2"
+      ],
+      [
+        "Range.Size",
+        "The total area of the mapped range of the species (not the Extent of Occurrence [EOO]). We used maps shared by BirdLife International and restricted our analysis to areas of the range coded as Presence = 1 (Extant only), Origin = 1 & 2 (Native & Reintroduced),\nSeasonal = 1 & 2 (Resident and breeding). We calculated the total combined mapped area of",
+        "continuous",
+        "km2",
+        "All birdlife taxonomy data: BirdLife International and Handbook of the Birds of the World (2019) Bird species distribution maps of the world. Version 2019.1 (accessed 27/03/2020). \n\nBirdTree species that were subsequently merged: BirdLife International and NatureServe (2012) Bird species distribution maps of the world. Version 2.0 (accessed 08/07/2"
+      ],
+      [
+        "Species.Status",
+        "Extant = the species is extant according to BirdLife international\nExtinct = the species is extinct according to BirdLife international \nInvalid = the species is currently not recognised by BirdLife international on the basis of published information suggesting it does not exist (e.g. it may be a hybrid taxon, a genetic variant, or fails to meet cr",
+        "categorical",
+        null,
+        "Extracted from BirdLife international (www.birdlife.org) "
+      ],
+      [
+        "Avibase.ID",
+        "Unique identifier for species (or species group) linking to the Avibase dataset which provide detailed information on taxonomy, synonymy and distribution for the world's birds. See https://avibase.bsc-eoc.org/",
+        "ID",
+        null,
+        "https://avibase.bsc-eoc.org/"
+      ],
+      [
+        "Avibase.ID1",
+        "Unique Avibase identifier for the species concept according to BirdLife international",
+        "ID",
+        null,
+        "https://avibase.bsc-eoc.org/"
+      ],
+      [
+        "Avibase.ID2",
+        "Unique Avibase identifier for the species concept according to eBird",
+        "ID",
+        null,
+        "https://avibase.bsc-eoc.org/"
+      ],
+      [
+        "eBird.species.group",
+        "Names of taxonomic units linking trait data in the AVONET raw data to eBird. Unlike the species-level data in AVONET 2, this list contains standard eBird names for individuals that cannot be assigned to species (e.g. Acanthis hornemanni/flammea/cabaret for redpolls that could not be assigned to a particular species)",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Data.type",
+        "1 = museum specimen\n2 =  live individual",
+        "binary",
+        null,
+        null
+      ],
+      [
+        "Source",
+        "Abbreviation of the source collection (museum or research collection). See the Data Sources tab for the full list of institutional names. \nField1 = unpublished field data.\nField2 = published field data.",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Specimen.number",
+        "Specimen accession and/or collection number (including corrections to erroneous numbers)",
+        "ID",
+        null,
+        null
+      ],
+      [
+        "Sex",
+        "Sex of the individual sampled: M = Male; F = Female; U = Unknown",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Age",
+        "0 = all biometric trait data were obtained from direct measurement of an adult specimen.  \n1 = all biometric trait data were obtained from direct measurement of an immature specimen. Note that juvenile specimens or any specimen notably less than adult size were removed from the dataset.",
+        "binary",
+        null,
+        null
+      ],
+      [
+        "Locality",
+        "Locality at which the individual was collected or trapped-released.  Infomation presented here is based on data submitted by the measurers, with some corrections where old locality assignments have been updated. For museum specimens this is taken from the label, hence some mis-transcriptions still need correcting. Data are embargoed for 1 year to a",
+        "NA",
+        null,
+        null
+      ],
+      [
+        "Country_WRI",
+        "Country in which the individual was collected or trapped/released following boundaries deignated by the World Resources Institute, for the purposes of mapping.",
+        "categorical",
+        null,
+        "World Resources Institute (https://github.com/wri/wri-bounds accessed on 14/10/2020). "
+      ],
+      [
+        "Country",
+        "Country (or other designation such as archipelago, state, dependency etc.) in which the individual was collected or trapped/released. Infomation presented here is based on data submitted by the measurers, with corrections where old country assignments have been updated. For museum specimens this information is typically transcribed from hand-writte",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Measurer",
+        "Unique identifier (initials or other abbreviation) used to identify each individual measurer. See the Measurers tab for the full list of names.",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Protocol",
+        "0 = biometric measurements not taken using AVONET protocol.\n1 = biometric measurements taken using AVONET protocol.",
+        "binary",
+        null,
+        null
+      ],
+      [
+        "Publication",
+        "In AVONET_Raw_Data: Citation for specimen measurements taken from published sources.",
+        "NA",
+        null,
+        null
+      ],
+      [
+        "Citation",
+        "In Mass_Sources tab: Citation or abbreviation used in the Mass.Refs.Other column in AVONET_1–3",
+        null,
+        null,
+        null
+      ],
+      [
+        "Full Reference",
+        "In Mass_Sources tab: Full details of the source cited in the Mass.Refs.Other column in AVONET_1–3",
+        null,
+        null,
+        null
+      ],
+      [
+        "Institution.name",
+        "In Data_Sources tab: Full name of museum or collection from which traits were measured",
+        "NA",
+        null,
+        null
+      ],
+      [
+        "Specimens.sampled",
+        "In Data_Sources tab: Number of specimens measured in each museum or collection",
+        "discrete",
+        null,
+        null
+      ],
+      [
+        "Institution.city",
+        "In Data_Sources tab: City where museum or collection is located",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Institution.country",
+        "In Data_Sources tab: Country where museum or collection is located",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Latitude",
+        "In Data_Sources tab: Latitude of museum or collection",
+        "coordinate",
+        null,
+        null
+      ],
+      [
+        "Longitude",
+        "In Data_Sources tab: Longitude of museum or collection",
+        "coordinate",
+        null,
+        null
+      ],
+      [
+        "Address",
+        "In Data_Sources tab: Full address of museum or collection",
+        "NA",
+        null,
+        null
+      ],
+      [
+        "Measurer.Name",
+        "In Measurers tab: Full name of each individual measurer",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Individuals.Measured",
+        "In Measurers tab: Number of museum specimens and/or individual live birds measured by each measurer",
+        "discrete",
+        null,
+        null
+      ],
+      [
+        "Match.type",
+        "In crosswalk tabs: Type of taxonomic match between source and target taxonomy. 1-to-1 indicates a direct match with like-for-like names; 1-to-1 marked with an asterisk (*; e.g. 1BL to 1eBird*) indicates that the match is imperfect, typically because one or more subspecies are assigned differently in the two treatments; 1-to-many indicates that a si",
+        "categorical",
+        null,
+        null
+      ],
+      [
+        "Match.notes",
+        "In crosswalk tabs: Notes on taxonomic matching in the BirdLife-eBird crosswalk. A conservative approach was taken to assigning eBird subspecies or species groups to BirdLife species. In many cases, some specimens of a particular BirdLife taxon can be assigned to an eBird species while other specimens of the same BirdLife taxon can't be assigned bec",
+        "NA",
+        null,
+        null
+      ]
+    ],
+    "sha256": "cd83411f4ee2298473ce8cd5e2fe9a5c27a70e3913a95dd48e7380ed8c247814",
+    "shape": [
+      11010,
+      37
+    ],
+    "sheet_names": [
+      "Metadata",
+      "AVONET1_BirdLife"
+    ],
+    "status": "BIRDLIFE_SCHEMA_COMPLETE",
+    "workbook": "ELEData/TraitData/AVONET1_Birdlife.xlsx",
+    "workbook_sha256": "75075715750790e099e329e655bae8b45e428e3d1bb94388b6bfdbe4e3f7ad66"
+  },
+  "avonet_public_metadata": {
+    "doi": "10.6084/m9.figshare.16586228.v7",
+    "files": [
+      {
+        "computed_md5": "1445afdcfb6df784010c2ca034544bc8",
+        "id": 34480856,
+        "name": "AVONET Supplementary dataset 1.xlsx",
+        "size": 21524673,
+        "supplied_md5": "1445afdcfb6df784010c2ca034544bc8"
+      },
+      {
+        "computed_md5": "7aaddac5a05d6123d6e91df3158eef7f",
+        "id": 34480862,
+        "name": "Supplementary dataset 2.xlsx",
+        "size": 1241301,
+        "supplied_md5": "7aaddac5a05d6123d6e91df3158eef7f"
+      },
+      {
+        "computed_md5": "ab2db72c48e0200a697c88d95e362380",
+        "id": 38429873,
+        "name": "ELEData.zip",
+        "size": 17758930,
+        "supplied_md5": "ab2db72c48e0200a697c88d95e362380"
+      },
+      {
+        "computed_md5": "f7d3ac68e76bb991324388fd7988994b",
+        "id": 38429885,
+        "name": "ELECode.zip",
+        "size": 38817,
+        "supplied_md5": "f7d3ac68e76bb991324388fd7988994b"
+      }
+    ],
+    "title": "AVONET: morphological, ecological and geographical data for all birds (Tobias et al 2022 Ecology Letters doi: https://doi.org/10.111/ele.13898)"
+  },
+  "interaction_rows_decoded": 0,
+  "plant": {
+    "bytes": 1410311,
+    "header": [
+      "scientificName",
+      "usageKey",
+      "plant_species",
+      "plant_genus",
+      "plant_family",
+      "plant_order",
+      "taxonomic_level",
+      "floralSymmetry",
+      "flower_type",
+      "flowerShape",
+      "anther_position",
+      "flower_position",
+      "petals_fusion",
+      "antherDehiscenceType",
+      "coloredFlowerStructure",
+      "tube_length",
+      "stamen_length",
+      "styleLengthInMilimiters",
+      "corolla_opening_lateral",
+      "corolla_opening_dorsal",
+      "corolla_curvature_central",
+      "sexualSystem",
+      "distyly_occurrence",
+      "sexual_maturation",
+      "flowerOrientation",
+      "resupination",
+      "site",
+      "indiv_ID",
+      "flower_ID",
+      "country"
+    ],
+    "md5": "cbe4016f10d24e3b8ca816f6c94b92a2",
+    "sha256": "f7a1740a8f2da09b5fc9ac8ae08fa80f19f08709c5d11fd497325a5a362258f7",
+    "status": "VERIFIED"
+  },
+  "status": "SOURCE_QA_COMPLETE",
+  "provenance": {
+    "run": 49085148225,
+    "job": 150988766223,
+    "commit": "4830c0708501311411d5306c5e0ad0ec440beb59",
+    "artifact_id": 16663847314,
+    "artifact_sha256": "7869cd28647dcd500d1fe9e0f64fc44489ba24411b9848243751baddc8702d3b",
+    "scope": "Verified author public file archive and BirdLife workbook hash, plant source hash; no observation outcomes. AVONET archive itself not listed among v7 individual files; pinned author-advertised earlier shared package."
+  }
+}
