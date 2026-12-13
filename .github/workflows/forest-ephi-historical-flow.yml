@@ -19,9 +19,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install numpy==1.26.4 scipy==1.13.1 openpyxl==3.1.5
-      - run: python -u analysis/forest_macro_global/ephi_historical_flow.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ephi-historical-flow
-          path: ephi_historical_flow_receipt.json
-          if-no-files-found: error
+      - run: python -u analysis/forest_macro_global/ephi_historical_flow.py --test
+      # Empirical endpoint consumed in run 49069308508; receipt immutable.
