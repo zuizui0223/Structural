@@ -17,6 +17,6 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install numpy==1.26.4 scipy==1.13.1 openpyxl==3.1.5 scikit-learn==1.5.2
-      - run: python analysis/forest_macro_global/ephi_transfer.py
+      - run: python analysis/forest_macro_global/ephi_transfer.py --test
         env:
           OPENBLAS_NUM_THREADS: '1'
