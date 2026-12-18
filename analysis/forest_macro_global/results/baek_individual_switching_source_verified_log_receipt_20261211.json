@@ -1,0 +1,477 @@
+{
+  "analysis": "Baek individual switching source-only admission",
+  "audits": [
+    {
+      "bytes": 26876,
+      "md5": "37a1d3d9b11b868b4ce16b085a663ca8",
+      "method_lines": [
+        [
+          1,
+          "# Title: Floral Cues and Flower Handling Tactics Affect Switching Decisions by Nectar-Foraging Bumble Bees"
+        ],
+        [
+          14,
+          "library(colorBlindness)"
+        ],
+        [
+          46,
+          "# [7] ggeffects_1.2.3      ggh4x_0.2.5          ggsignif_0.6.4       colorBlindness_0.1.9 DHARMa_0.4.6         glmmTMB_1.1.7       "
+        ],
+        [
+          63,
+          "# [61] cowplot_1.1.1           grid_4.3.1              colorspace_2.1-0        nlme_3.1-162            cli_3.6.1              "
+        ],
+        [
+          70,
+          "bee<-read_excel(\"BeeExp_Data_Testing.xlsx\", sheet = \"Testing\")"
+        ],
+        [
+          71,
+          "bee$Time <- substr(bee$Time,12,16) # correct format for time"
+        ],
+        [
+          75,
+          "bee_long <- bee |> "
+        ],
+        [
+          83,
+          "bee_long <- bee_long |> "
+        ],
+        [
+          87,
+          "bee_long_tr <- bee_long |> "
+        ],
+        [
+          88,
+          "  group_by(Bee) |>  "
+        ],
+        [
+          89,
+          "  mutate(attempt_order = row_number()) |>  "
+        ],
+        [
+          90,
+          "  relocate(attempt_order, .after = \"visit_order\") |> "
+        ],
+        [
+          94,
+          "bee_long_tr <- bee_long_tr |> "
+        ],
+        [
+          104,
+          "bee_long_tr<-bee_long_tr |> "
+        ],
+        [
+          112,
+          "bee_long_tr<-bee_long_tr |> "
+        ],
+        [
+          113,
+          "  mutate(sameTactic = "
+        ],
+        [
+          118,
+          "  mutate(sameFlowerProb = sameFlower/(sameFlower + sameTactic)) |> "
+        ],
+        [
+          119,
+          "  mutate(trained = "
+        ],
+        [
+          124,
+          "  mutate(secondcolor = "
+        ],
+        [
+          130,
+          "bee_long_tr<-bee_long_tr |> "
+        ],
+        [
+          141,
+          "bee_long_tr<-bee_long_tr |> "
+        ],
+        [
+          142,
+          "  mutate(Tot = difAll+sameAll+sameFlower+sameTactic)"
+        ],
+        [
+          144,
+          "bee_long_tr<-bee_long_tr |> "
+        ],
+        [
+          166,
+          "bee_long_tr<-bee_long_tr |> "
+        ],
+        [
+          177,
+          "bee_long_tr<-bee_long_tr |> "
+        ],
+        [
+          178,
+          "  mutate(rewardTot = sameFlower+sameTactic) |> "
+        ],
+        [
+          180,
+          "  relocate(sameTactic, .after = Flowers) |> "
+        ],
+        [
+          183,
+          "  relocate(trained, .before = Tot_BL) |> "
+        ],
+        [
+          184,
+          "  relocate(secondcolor, .before = Tot_BL) |>"
+        ],
+        [
+          186,
+          "  relocate(rewardTot, .before = Tot_BL) |> "
+        ],
+        [
+          190,
+          "  # bee_long_tr <- bee_long_tr |> "
+        ],
+        [
+          191,
+          "  # group_by(Bee) |> "
+        ],
+        [
+          206,
+          "write_xlsx(bee_long_tr, \"BeeExp_Data_long.xlsx\")"
+        ],
+        [
+          208,
+          "# 1 row for each bee"
+        ],
+        [
+          209,
+          "bee_short_tr <- bee_long_tr |> "
+        ],
+        [
+          210,
+          "  group_by(Bee) |> "
+        ],
+        [
+          213,
+          "write_xlsx(bee_short_tr, \"BeeExp_Data_short.xlsx\")"
+        ],
+        [
+          216,
+          "table(bee_short_tr$trained, bee_short_tr$secondcolor)"
+        ],
+        [
+          217,
+          "length(bee_short_tr$trained)"
+        ],
+        [
+          218,
+          "table(bee_short_tr$Colony)"
+        ],
+        [
+          219,
+          "table(bee_short_tr$Bee) "
+        ],
+        [
+          220,
+          "table(bee_short_tr$Colony, bee_short_tr$trained, bee_short_tr$secondcolor)"
+        ],
+        [
+          222,
+          "## Same tactic & same flower ----"
+        ],
+        [
+          224,
+          "# binomial test (Did bees show \"not switching\" more than expected by chance in their first visit in test phase?)"
+        ],
+        [
+          225,
+          "nrSameA <- nrow(bee_short_tr[bee_short_tr$isSameA == 1,])"
+        ],
+        [
+          226,
+          "nrTot <- nrow(bee_short_tr)"
+        ],
+        [
+          227,
+          "binom.test(nrSameA, nrTot, p=0.25)"
+        ],
+        [
+          230,
+          "mod1.1 <- glmmTMB(isSameA~attempt_order*secondcolor*trained + (1|Bee)+(1|Colony), data = bee_long_tr, family = binomial)"
+        ],
+        [
+          231,
+          "mod1.2 <- glmmTMB(isSameA~attempt_order*(secondcolor+trained) + (1|Bee)+(1|Colony), data = bee_long_tr, family=binomial)"
+        ],
+        [
+          232,
+          "mod1.3 <- glmmTMB(isSameA~attempt_order+secondcolor+trained + (1|Bee)+(1|Colony), data = bee_long_tr, family = binomial)"
+        ],
+        [
+          233,
+          "mod1.4 <- glmmTMB(isSameA~ attempt_order*secondcolor*trained+Location2 + (1|Bee)+(1|Colony), data = bee_long_tr, family = binomial)"
+        ],
+        [
+          239,
+          "testDispersion(simulationOutput) "
+        ],
+        [
+          240,
+          "testZeroInflation(simulationOutput) "
+        ],
+        [
+          241,
+          "plotResiduals(simulationOutput, form=bee_long_tr$secondcolor) "
+        ],
+        [
+          242,
+          "plotResiduals(simulationOutput, form=bee_long_tr$trained) "
+        ],
+        [
+          243,
+          "plotResiduals(simulationOutput, form=bee_long_tr$Location2) "
+        ],
+        [
+          248,
+          "emmeans(mod1.1, pairwise~secondcolor*trained, adjust=\"tukey\")"
+        ],
+        [
+          249,
+          "emtrends(mod1.1, pairwise~secondcolor*trained, var=\"attempt_order\", adjust=\"tukey\")"
+        ],
+        [
+          257,
+          "            panel.background = element_rect(colour = NA),"
+        ],
+        [
+          258,
+          "            plot.background = element_rect(colour = NA),"
+        ],
+        [
+          259,
+          "            panel.border = element_rect(colour = \"black\", linewidth=0.5*(96/72.27)*(1/.pt)), # to get 0.5 pt linewidth"
+        ],
+        [
+          264,
+          "            #axis.line.x = element_line(colour=\"black\"),"
+        ],
+        [
+          265,
+          "            #axis.line.y = element_line(colour=\"black\"),"
+        ],
+        [
+          267,
+          "            legend.key = element_rect(colour = NA),"
+        ],
+        [
+          272,
+          "            strip.background=element_rect(color=\"black\",fill= \"lightgrey\", linewidth=0.5*(96/72.27)*(1/.pt)),"
+        ],
+        [
+          276,
+          "df<-ggemmeans(mod1.1, terms=c(\"attempt_order [all]\", \"secondcolor\", \"trained\"))"
+        ],
+        [
+          280,
+          "  ggplot(aes(x, predicted, color=group, fill=group)) +"
+        ],
+        [
+          282,
+          "  geom_ribbon(aes(ymin = conf.low, ymax = conf.high, color=NULL), alpha = 0.3)+"
+        ],
+        [
+          285,
+          "  ylab(\"Predicted probabilities of not switching \\n flower colour or handling tactic\")+xlab(\"Attempts order\")+"
+        ],
+        [
+          286,
+          "  scale_color_manual(labels=c(\"Dark blue\", \"Yellow\"), values=c(\"#0053B4\", \"#FFDC3D\"))+"
+        ],
+        [
+          288,
+          "  labs(color=\"Novel colour\", fill=\"Novel colour\")+"
+        ],
+        [
+          294,
+          "  ggplot(aes(x, predicted, color=group, fill=group)) +"
+        ],
+        [
+          296,
+          "  geom_ribbon(aes(ymin = conf.low, ymax = conf.high, color=NULL), alpha = 0.3)+"
+        ],
+        [
+          299,
+          "  ylab(\"Predicted probabilities of not switching \\n flower colour or handling tactic\")+xlab(\"Attempts order\")+"
+        ],
+        [
+          300,
+          "  scale_color_manual(labels=c(\"Dark blue\", \"Yellow\"), values=c(\"#0053B4\", \"#FFDC3D\"))+"
+        ],
+        [
+          302,
+          "  labs(color=\"Novel colour\", fill=\"Novel colour\")+"
+        ],
+        [
+          311,
+          "ggsave(\"fig_no-switching.eps\", plot=fig1, device = cairo_pdf, scale=1, path=\"figures\", width=14.0, height=9.0, units=\"cm\")"
+        ],
+        [
+          313,
+          "# colorblindness check"
+        ],
+        [
+          317,
+          "## Switch tactic or switch flower ----"
+        ],
+        [
+          319,
+          "mod2.1 <- glmmTMB(cbind(sameTactic, sameFlower)~secondcolor*trained+(1|Colony), data=bee_short_tr, family=\"binomial\")"
+        ],
+        [
+          320,
+          "mod2.2 <- glmmTMB(cbind(sameTactic, sameFlower)~secondcolor*trained+(1|Colony), data=bee_short_tr, family=\"betabinomial\")"
+        ],
+        [
+          321,
+          "mod2.3 <- glmmTMB(cbind(sameTactic, sameFlower)~secondcolor*trained*Location2+(1|Colony), data=bee_short_tr, family=\"betabinomial\")"
+        ],
+        [
+          327,
+          "testDispersion(simulationOutput) "
+        ],
+        [
+          328,
+          "testZeroInflation(simulationOutput) "
+        ],
+        [
+          329,
+          "plotResiduals(simulationOutput, form=bee_short_tr$secondcolor) "
+        ],
+        [
+          330,
+          "plotResiduals(simulationOutput, form=bee_short_tr$trained) "
+        ],
+        [
+          331,
+          "plotResiduals(simulationOutput, form=bee_short_tr$Location2) "
+        ],
+        [
+          334,
+          "emm<-emmeans(mod2.2, pairwise~secondcolor*trained)"
+        ],
+        [
+          336,
+          "# secondcolor trained    emmean    SE  df asymp.LCL asymp.UCL"
+        ],
+        [
+          347,
+          "  select(-secondcolor, -trained, -df) |> "
+        ],
+        [
+          387,
+          "  path = \"tables/switch_tactic_or_flower.docx\")"
+        ],
+        [
+          391,
+          "tmp <- bee_short_tr |> "
+        ],
+        [
+          392,
+          "  filter(trained == \"rob\")"
+        ],
+        [
+          393,
+          "dotchart(tmp$sameFlowerProb, labels =tmp$Bee, groups=as.factor(tmp$secondcolor))"
+        ],
+        [
+          394,
+          "tmp <- bee_short_tr |> "
+        ],
+        [
+          395,
+          "  filter(trained == \"legitimate\")"
+        ],
+        [
+          396,
+          "dotchart(tmp$sameFlowerProb, labels =tmp$Bee, groups=as.factor(tmp$secondcolor))"
+        ],
+        [
+          399,
+          "fig2.1<-ggplot(bee_short_tr, aes(x = factor(trained, level=c(\"rob\", \"legitimate\")), y = sameTactic/(sameTactic+sameFlower), fill = secondcolor))+"
+        ],
+        [
+          403,
+          "  scale_fill_manual(values = c(\"#0053B4\", \"#FFDC3D\"), name=\"Novel colour\", labels=c(\"Dark blue\", \"Yellow\"))+"
+        ],
+        [
+          406,
+          "    annotation = c(\"\", \"\", \"\"), tip_length = 0.02, color=\"black\", size = 0.5*(96/72.27)*(1/.pt)"
+        ]
+      ],
+      "name": "beeExp.R",
+      "sha256": "6a52128ae6e15c43c57b23ce65916d1b445861031031f3d8669d1cc9ae020184",
+      "status": "VERIFIED",
+      "url": "https://osf.io/download/bnw4f/"
+    },
+    {
+      "bytes": 39237,
+      "md5": "bedde8c19f7901b0394e5a5f1c2294a2",
+      "name": "BeeExp_Data_Testing.xlsx",
+      "schema": "workbook requires separate header inspection",
+      "sha256": "4941f9950dcffe01c3dfac3eaf5db489a5a3560356cf1840291ddcd0657b82ca",
+      "status": "VERIFIED",
+      "url": "https://osf.io/download/5t6b7/"
+    }
+  ],
+  "files": [
+    {
+      "hashes": {
+        "md5": "584b2434d675b192dc1614bd62b5b93e",
+        "sha256": "aa1bb6b4e0ed0325d1e781f5b6eacf7549b809566866accf8ca605331d136816"
+      },
+      "id": "65459a40253a740156a0ed52",
+      "name": "beeExp.Rproj",
+      "path": "/beeExp.Rproj",
+      "size": 218,
+      "url": "https://osf.io/download/mw9bj/"
+    },
+    {
+      "hashes": {
+        "md5": "37a1d3d9b11b868b4ce16b085a663ca8",
+        "sha256": "6a52128ae6e15c43c57b23ce65916d1b445861031031f3d8669d1cc9ae020184"
+      },
+      "id": "65459a42c9ac3f01892f71af",
+      "name": "beeExp.R",
+      "path": "/beeExp.R",
+      "size": 26876,
+      "url": "https://osf.io/download/bnw4f/"
+    },
+    {
+      "hashes": {
+        "md5": "bedde8c19f7901b0394e5a5f1c2294a2",
+        "sha256": "4941f9950dcffe01c3dfac3eaf5db489a5a3560356cf1840291ddcd0657b82ca"
+      },
+      "id": "65459a42b1613d0153b7b3a6",
+      "name": "BeeExp_Data_Testing.xlsx",
+      "path": "/BeeExp_Data_Testing.xlsx",
+      "size": 39237,
+      "url": "https://osf.io/download/5t6b7/"
+    }
+  ],
+  "model_fits": 0,
+  "nodes": [
+    {
+      "id": "p3zca",
+      "title": "Data and Code for: Floral Cues and Flower Handling Tactics Affect Switching Decisions by Nectar-Foraging Bumble Bees"
+    }
+  ],
+  "response_rows_decoded": 0,
+  "status": "SOURCE_INVENTORY_COMPLETE",
+  "title": "Data and Code for: Floral Cues and Flower Handling Tactics Affect Switching Decisions by Nectar-Foraging Bumble Bees",
+  "provenance": {
+    "run": 48648387957,
+    "job": 149516738729,
+    "commit": "cd2711a2c6b73bf36c79da39ab84f744752e6998",
+    "artifact_id": 16455508869,
+    "artifact_sha256": "971009e20db2efb06c27ff941d375c3735237cebb3f49acbf045349e03190f9b",
+    "scope": "Actual aggregate job log; archive not independently replayed."
+  }
+}

@@ -1,0 +1,12 @@
+name: Forest Chang bark exchange source and published contrast
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-chang-bark-exchange-source.yml"
+permissions:
+  contents: read
+jobs:
+  frozen-receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Source timeout and HTTP504 at metadata; no further retry."

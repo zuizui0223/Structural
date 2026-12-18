@@ -1,0 +1,19 @@
+name: Forest beetle regional introduced tree resource opportunity
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-beetle-regional-introduced-host-opportunity.yml"
+      - "analysis/forest_macro_global/beetle_regional_introduced_host_opportunity.py"
+permissions:
+  contents: read
+jobs:
+  frozen-tests-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python analysis/forest_macro_global/beetle_regional_introduced_host_opportunity.py --test
+      # Original source result frozen at run 46673982523. No repeated real-data scoring.

@@ -1,0 +1,34 @@
+# Cross-experiment observed host breadth and spatial aggregation reversal — 2026-12-10
+## Executed evidence and immutable failures
+Strict original run [48475832116](https://github.com/zuizui0223/Structural/actions/runs/48475832116) remains STOP for both panels: original 13 host labels are German codes and the literal genus rule fails; all-13 region×host minimum is 1 (<2). No breadth score was produced in v1. Source 31123 matches fixed length, SHA256, 59,850 rows, 379 logs, 30 parent plots, 3 regions, and 87,517 adults / 498 literal affirmative-class taxa. 268 logs have positive affirmative records in all six years 2010–15. No missing log-year was equated with zero. V1 retired.
+Separate lower-evidence BU/FI sensitivity fixed before its first score, [actual run 48476220292](https://github.com/zuizui0223/Structural/actions/runs/48476220292), job 148912323880, code 3125228eb85c063907964c5020c0363e235316d0, actual aggregate job log read, artifact 16368650458, 3365 bytes, SHA256 a48545263b143b061d51c9f93a5e3fdaea5c0b467b4f8fbe27cf53ca4a03a82c. ZIP not independently replayed. Six base synthetic checks and explicit mapping tests PASS. Source original DataStatistic 31123 exact TreeSpecies description has 39 characters, no explicit BU/FI binomial pair match; direct dictionary mapping therefore remains unverified. Project-level official FOX Fig3 BU=Fagus sylvatica / Fi=Picea abies and independent Tanunchai Fig5 uppercase BU/FI, original BELongDead uniquely offers these species. This is a documented code sensitivity, not a strict author-verified original mapping or a fresh confirmation. All-13 STOP unchanged.
+Fixed 128 matched subsets, each 12 physical logs, 2 per region×host, 36 positive log-years per phase, same logs in both phases. Support counts AEW 8/8, HEW 12/11, SEW 4/2 (BU/FI). Positive log-year taxon incidence, not abundance or full habitat use. Source data earlier other endpoints exposed; all outcomes here retrospective. Region equal effort, not equal species weights. Original Lettenmaier code-1 three-host comparison uses 27 logs/81 log-age cells per phase; different host roster, age-calendar alias, no pooled effect.
+
+## Actual result and additive decomposition
+| Endpoint | Lettenmaier code 1 (3 hosts, frozen) | BELongDead BU/FI pooled (2 codes) |
+|---|---:|---:|
+| Early mean breadth | 1.4827892668 | 1.3499046953 |
+| Late mean breadth | 1.4560111816 | 1.3790642256 |
+| Community delta | -0.0267780852 | +0.0291595303 |
+| Within shared eligible taxa | -0.0945025420 | -0.0365670500 |
+| Early-specific contribution | +0.0663369832 | +0.0920490532 |
+| Late-specific contribution | +0.0013874735 | -0.0263224729 |
+| Total composition | +0.0677244567 | +0.0657265803 |
+| Ratio of mean composition to absolute mean within | 0.716641641 | 1.797426380 |
+Lettenmaier all-record scope offset 0.844103919, early-specific/total composition 0.961214652; code 1 early-specific share 0.979512962. All record scopes descriptive, no numerical sap-code recoding claim. BELongDead pooled negative within in 88/128 draws, positive composition 116/128, positive early-specific term 128/128, negative late-specific 95/128, positive overall delta 84/128. Shared eligibility mean 30.96875 taxa, early 61.921875, late 63.265625. Reused draws are not independent experiments/p-values. Exact arithmetic W+T=delta. Early-specific means <2 records in other phase, not extinction.
+
+## Spatial aggregation changes the conclusion
+| Scale | Within shared | Composition | Net |
+|---|---:|---:|---:|
+| AEW | +.0883859114 | +.0260660975 | +.1144520089 |
+| HEW | +.0284343970 | +.0212512934 | +.0496856905 |
+| SEW | +.0381756188 | +.0137549404 | +.0519305592 |
+| Equal mean of within-region estimates | +.0516653091 | +.0203574438 | +.0720227529 |
+| Pooled 3-region positive-record estimates | -.0365670500 | +.0657265803 | +.0291595303 |
+All three within-region mean directions oppose the pooled shared-taxon's negative direction. The pooled roster, weighting, cross-region records and nonlinear breadth/eligibility differ from the regional roster; do not assert a within-local-population contraction or infer spatial switching. Each within-region mean has small matched support (4 logs / 12 log-years per phase), 128 dependent subsets, not a population confidence interval. The ecological target is scale-dependent accounting of resource-use breadth, not a universal specialist-to-generalist transition. Need same taxon×region matched host support to distinguish cross-region roster effects versus allocation/weighting; do not post-hoc subdivide this consumed cohort for stronger effects.
+
+## Exact conditional record reference
+For each taxon, condition on its pooled host counts and phase positive-record totals. Under exchangeable labels for individual records, the chance of differing hosts in any two distinct sampled records equals that of two pooled records. Thus expected within-shared = 0; expected composition = pooled breadth difference between fixed early and late eligible rosters. BELongDead expected composition +.0259848993, observed composition exceeds that by +.0397416810; observed total minus expected total +.0031746310. The conditional reference already accounts for most of the positive pooled net difference in arithmetic terms; no significance test or claim of ecological null truth. The reference is not valid as an independent population inference because of log, plot, time, species dependence and unmeasured detection. Regional expectation +.0410214129 region-equal; no pooled/region causal contrasts. Lettenmaier saved aggregates cannot supply pooled per-taxon counts for this same null.
+
+## Decision
+New independently sourced data analysis supplies a conditional pooled sign correspondence and a directly observed scale reversal, but NOT a robust replication of narrowing within local species or host-dependent physiology. Prior Seibold et al. already demonstrated diminishing tree-phylogenetic differentiation; Lettenmaier et al. already demonstrated time-dependent community filtering (2025 online/2026 issue); these are prior art. Novel target is disentangling community host breadth, shared taxon observed breadth and spatial aggregation. Treat as evidence of measurement-level distinction, not a new law or causal mechanism. No source output selected or retuned after scores; retire empirical step. Old BELongDead transfer / Lettenmaier / other Structural outcomes unchanged. To independently validate, need the exact publicly deposited Lettenmaier CSV with code documentation for a fully matched common-two-host comparison and an external staggered-age experiment with verified host and opportunity denominators; the prior Jonsell/Wende access STOPs remain unchanged. No eBird/TinyFish.

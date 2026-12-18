@@ -1,0 +1,2519 @@
+{
+  "analysis": "EPHI chronological novel-link detection and hypothetical capacity recovery",
+  "by_country": {
+    "Brazil": {
+      "0": {
+        "AP": 0.2890355264046077,
+        "AUC": 0.6644623504799173,
+        "added_precision": 0.23668430335097002,
+        "added_recall": 0.44947089947089947,
+        "logloss": 0.32356862786505874
+      },
+      "1": {
+        "AP": 0.31055437895544863,
+        "AUC": 0.6588921267976126,
+        "added_precision": 0.24594356261022926,
+        "added_recall": 0.4891534391534392,
+        "logloss": 0.32245323126823
+      },
+      "2": {
+        "AP": 0.34299035691674057,
+        "AUC": 0.7252438710676006,
+        "added_precision": 0.282363315696649,
+        "added_recall": 0.46798941798941796,
+        "logloss": 0.2955891121852197
+      },
+      "auc_sites": 9,
+      "countries": 1,
+      "flow_M2_minus_M1": 0.008902927627927625,
+      "flow_M2_minus_baseline": 0.007120099345099343,
+      "flow_M2_minus_random": -0.0007098332579101863,
+      "flow_gain": {
+        "0": 0.034915406815406815,
+        "1": 0.03313257853257853,
+        "2": 0.04203550616050616,
+        "random": 0.042745339418416343
+      },
+      "flow_recovery_ratio_of_means": {
+        "0": 0.3833363033346142,
+        "1": 0.36376262896693584,
+        "2": 0.46150788462981523,
+        "random": 0.4693011450237107
+      },
+      "gain_0_2": 0.027979515679839046,
+      "gain_0_2_positive_sites": 7,
+      "gain_1_2": 0.0268641190830103,
+      "gain_1_2_positive_sites": 7,
+      "historic_gap": 0.09108296425796426,
+      "positives": 41,
+      "rows": 417,
+      "sites": 9
+    },
+    "Costa-Rica": {
+      "0": {
+        "AP": 0.2923315760961177,
+        "AUC": 0.7372895315423031,
+        "added_precision": 0.24348845598845598,
+        "added_recall": 0.5217171717171717,
+        "logloss": 0.3028677219728922
+      },
+      "1": {
+        "AP": 0.28161763027843756,
+        "AUC": 0.7394462237007621,
+        "added_precision": 0.24904401154401154,
+        "added_recall": 0.5671717171717172,
+        "logloss": 0.3117308940600958
+      },
+      "2": {
+        "AP": 0.3154248760957584,
+        "AUC": 0.7690338868056054,
+        "added_precision": 0.27804834054834054,
+        "added_recall": 0.6585858585858586,
+        "logloss": 0.29014598217720855
+      },
+      "auc_sites": 11,
+      "countries": 1,
+      "flow_M2_minus_M1": 0.010740648202106535,
+      "flow_M2_minus_baseline": 0.011669779256237588,
+      "flow_M2_minus_random": -0.0060482295907242495,
+      "flow_gain": {
+        "0": 0.025595734319692653,
+        "1": 0.026524865373823706,
+        "2": 0.03726551357593024,
+        "random": 0.04331374316665449
+      },
+      "flow_recovery_ratio_of_means": {
+        "0": 0.2083421449084556,
+        "1": 0.21590501277936427,
+        "2": 0.3033308961779263,
+        "random": 0.3525617996594019
+      },
+      "gain_0_2": 0.012721739795683631,
+      "gain_0_2_positive_sites": 8,
+      "gain_1_2": 0.02158491188288725,
+      "gain_1_2_positive_sites": 9,
+      "historic_gap": 0.12285432854182854,
+      "positives": 52,
+      "rows": 1072,
+      "sites": 12
+    },
+    "Ecuador": {
+      "0": {
+        "AP": 0.18796269763973011,
+        "AUC": 0.811066484484271,
+        "added_precision": 0.23723119899106743,
+        "added_recall": 0.40033369408369407,
+        "logloss": 0.19145643308836716
+      },
+      "1": {
+        "AP": 0.18741974226266503,
+        "AUC": 0.8088770168968793,
+        "added_precision": 0.2402360066833751,
+        "added_recall": 0.4045003607503608,
+        "logloss": 0.18850269176488466
+      },
+      "2": {
+        "AP": 0.216687782926216,
+        "AUC": 0.804564000754583,
+        "added_precision": 0.2893305981299402,
+        "added_recall": 0.43492063492063493,
+        "logloss": 0.20056804440454867
+      },
+      "auc_sites": 8,
+      "countries": 1,
+      "flow_M2_minus_M1": 0.0026552556818181805,
+      "flow_M2_minus_baseline": 0.006394835069444445,
+      "flow_M2_minus_random": -0.028308325233322114,
+      "flow_gain": {
+        "0": 0.03393697997578088,
+        "1": 0.03767655936340714,
+        "2": 0.040331815045225324,
+        "random": 0.06864014027854744
+      },
+      "flow_recovery_ratio_of_means": {
+        "0": 0.20310552880496144,
+        "1": 0.22548610744142245,
+        "2": 0.24137724182500428,
+        "random": 0.41079648214043324
+      },
+      "gain_0_2": -0.009111611316181531,
+      "gain_0_2_positive_sites": 3,
+      "gain_1_2": -0.012065352639664028,
+      "gain_1_2_positive_sites": 3,
+      "historic_gap": 0.16709037993923812,
+      "positives": 121,
+      "rows": 3826,
+      "sites": 8
+    }
+  },
+  "camera_status_counts": {
+    "(missing)": 71,
+    "check": 189,
+    "flower_problem": 138,
+    "no": 10161,
+    "yes": 429
+  },
+  "campaign_counts": {
+    "admitted_campaigns": 696,
+    "census_campaigns": 839,
+    "evaluation_campaigns": 357,
+    "forest_with_campaign": 32,
+    "sites_split": 29,
+    "sites_with_admitted_campaigns": 29,
+    "training_campaigns": 339
+  },
+  "campaign_exclusions": {
+    "low_count_coverage_or_zero_total": 88,
+    "multiple_or_invalid_census_date": 24,
+    "no_qualifying_camera": 31
+  },
+  "chronology_site_exclusions": {},
+  "country_equal": {
+    "flow_M2_minus_M1": 0.007432943837284114,
+    "flow_M2_minus_baseline": 0.008394904556927126,
+    "flow_M2_minus_random": -0.01168879602731885,
+    "gain_0_2": 0.01052988138644705,
+    "gain_1_2": 0.012127892775411174
+  },
+  "folds": [
+    {
+      "country": "Brazil",
+      "site_index": 1,
+      "support": {
+        "train_positive": 135,
+        "train_rows": 1677,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Brazil",
+      "site_index": 2,
+      "support": {
+        "train_positive": 137,
+        "train_rows": 1687,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Brazil",
+      "site_index": 3,
+      "support": {
+        "train_positive": 135,
+        "train_rows": 1662,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Brazil",
+      "site_index": 4,
+      "support": {
+        "train_positive": 135,
+        "train_rows": 1674,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Brazil",
+      "site_index": 5,
+      "support": {
+        "train_positive": 137,
+        "train_rows": 1669,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Brazil",
+      "site_index": 6,
+      "support": {
+        "train_positive": 132,
+        "train_rows": 1666,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Brazil",
+      "site_index": 7,
+      "support": {
+        "train_positive": 135,
+        "train_rows": 1680,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Brazil",
+      "site_index": 8,
+      "support": {
+        "train_positive": 136,
+        "train_rows": 1681,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Brazil",
+      "site_index": 9,
+      "support": {
+        "train_positive": 135,
+        "train_rows": 1674,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 10,
+      "support": {
+        "train_positive": 136,
+        "train_rows": 1685,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 11,
+      "support": {
+        "train_positive": 135,
+        "train_rows": 1673,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 12,
+      "support": {
+        "train_positive": 137,
+        "train_rows": 1680,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 13,
+      "support": {
+        "train_positive": 136,
+        "train_rows": 1672,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 14,
+      "support": {
+        "train_positive": 133,
+        "train_rows": 1673,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 15,
+      "support": {
+        "train_positive": 136,
+        "train_rows": 1689,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 16,
+      "support": {
+        "train_positive": 137,
+        "train_rows": 1688,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 17,
+      "support": {
+        "train_positive": 133,
+        "train_rows": 1636,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 18,
+      "support": {
+        "train_positive": 132,
+        "train_rows": 1655,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 19,
+      "support": {
+        "train_positive": 136,
+        "train_rows": 1675,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 20,
+      "support": {
+        "train_positive": 136,
+        "train_rows": 1688,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Costa-Rica",
+      "site_index": 21,
+      "support": {
+        "train_positive": 132,
+        "train_rows": 1659,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Ecuador",
+      "site_index": 22,
+      "support": {
+        "train_positive": 135,
+        "train_rows": 1653,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Ecuador",
+      "site_index": 23,
+      "support": {
+        "train_positive": 131,
+        "train_rows": 1609,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Ecuador",
+      "site_index": 24,
+      "support": {
+        "train_positive": 112,
+        "train_rows": 1563,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Ecuador",
+      "site_index": 25,
+      "support": {
+        "train_positive": 137,
+        "train_rows": 1677,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Ecuador",
+      "site_index": 26,
+      "support": {
+        "train_positive": 135,
+        "train_rows": 1677,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Ecuador",
+      "site_index": 27,
+      "support": {
+        "train_positive": 114,
+        "train_rows": 1199,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Ecuador",
+      "site_index": 28,
+      "support": {
+        "train_positive": 117,
+        "train_rows": 1462,
+        "train_sites": 28
+      }
+    },
+    {
+      "country": "Ecuador",
+      "site_index": 29,
+      "support": {
+        "train_positive": 119,
+        "train_rows": 1449,
+        "train_sites": 28
+      }
+    }
+  ],
+  "metadata_site_counts": {
+    "all": 39,
+    "forest": 32,
+    "habitat_counts": {
+      "deforested": 7,
+      "forest": 32
+    }
+  },
+  "model_fits": 87,
+  "pre_outcome_prediction_sha256": "cc376bb1a25d7969a4e477ff5d81cbe9cdbf007f6a6d2c5ad6e75f36456b1535",
+  "prior_endpoint_preserved": true,
+  "profiles": [
+    {
+      "bird_trait_matches": 3,
+      "birds": 4,
+      "country": "Brazil",
+      "edges": 24,
+      "inner_graph_admitted": true,
+      "inner_positive": 2,
+      "inner_rows": 17,
+      "outer": {
+        "all_candidate_rows": 46,
+        "country_plant_trait_rows": 27,
+        "missing_trait_rows": 19
+      },
+      "outer_complete": 27,
+      "plant_trait_matches": 14,
+      "plants": 14,
+      "site_index": 1
+    },
+    {
+      "bird_trait_matches": 3,
+      "birds": 4,
+      "country": "Brazil",
+      "edges": 19,
+      "inner_graph_admitted": true,
+      "inner_positive": 0,
+      "inner_rows": 7,
+      "outer": {
+        "all_candidate_rows": 48,
+        "country_plant_trait_rows": 29,
+        "missing_trait_rows": 19
+      },
+      "outer_complete": 29,
+      "plant_trait_matches": 11,
+      "plants": 11,
+      "site_index": 2
+    },
+    {
+      "bird_trait_matches": 4,
+      "birds": 4,
+      "country": "Brazil",
+      "edges": 27,
+      "inner_graph_admitted": true,
+      "inner_positive": 2,
+      "inner_rows": 32,
+      "outer": {
+        "all_candidate_rows": 57,
+        "country_plant_trait_rows": 57
+      },
+      "outer_complete": 57,
+      "plant_trait_matches": 16,
+      "plants": 16,
+      "site_index": 3
+    },
+    {
+      "bird_trait_matches": 3,
+      "birds": 3,
+      "country": "Brazil",
+      "edges": 14,
+      "inner_graph_admitted": true,
+      "inner_positive": 2,
+      "inner_rows": 20,
+      "outer": {
+        "all_candidate_rows": 38,
+        "country_plant_trait_rows": 38
+      },
+      "outer_complete": 38,
+      "plant_trait_matches": 7,
+      "plants": 7,
+      "site_index": 4
+    },
+    {
+      "bird_trait_matches": 4,
+      "birds": 4,
+      "country": "Brazil",
+      "edges": 19,
+      "inner_graph_admitted": true,
+      "inner_positive": 0,
+      "inner_rows": 25,
+      "outer": {
+        "all_candidate_rows": 60,
+        "country_plant_trait_rows": 60
+      },
+      "outer_complete": 60,
+      "plant_trait_matches": 9,
+      "plants": 9,
+      "site_index": 5
+    },
+    {
+      "bird_trait_matches": 5,
+      "birds": 5,
+      "country": "Brazil",
+      "edges": 16,
+      "inner_graph_admitted": true,
+      "inner_positive": 5,
+      "inner_rows": 28,
+      "outer": {
+        "all_candidate_rows": 50,
+        "country_plant_trait_rows": 50
+      },
+      "outer_complete": 50,
+      "plant_trait_matches": 7,
+      "plants": 7,
+      "site_index": 6
+    },
+    {
+      "bird_trait_matches": 4,
+      "birds": 7,
+      "country": "Brazil",
+      "edges": 34,
+      "inner_graph_admitted": true,
+      "inner_positive": 2,
+      "inner_rows": 14,
+      "outer": {
+        "all_candidate_rows": 101,
+        "country_plant_trait_rows": 60,
+        "missing_trait_rows": 41
+      },
+      "outer_complete": 60,
+      "plant_trait_matches": 13,
+      "plants": 13,
+      "site_index": 7
+    },
+    {
+      "bird_trait_matches": 3,
+      "birds": 4,
+      "country": "Brazil",
+      "edges": 16,
+      "inner_graph_admitted": true,
+      "inner_positive": 1,
+      "inner_rows": 13,
+      "outer": {
+        "all_candidate_rows": 35,
+        "country_plant_trait_rows": 35
+      },
+      "outer_complete": 35,
+      "plant_trait_matches": 10,
+      "plants": 10,
+      "site_index": 8
+    },
+    {
+      "bird_trait_matches": 3,
+      "birds": 6,
+      "country": "Brazil",
+      "edges": 34,
+      "inner_graph_admitted": true,
+      "inner_positive": 2,
+      "inner_rows": 20,
+      "outer": {
+        "all_candidate_rows": 107,
+        "country_plant_trait_rows": 61,
+        "missing_trait_rows": 46
+      },
+      "outer_complete": 61,
+      "plant_trait_matches": 15,
+      "plants": 15,
+      "site_index": 9
+    },
+    {
+      "bird_trait_matches": 3,
+      "birds": 5,
+      "country": "Costa-Rica",
+      "edges": 40,
+      "inner_graph_admitted": true,
+      "inner_positive": 1,
+      "inner_rows": 9,
+      "outer": {
+        "all_candidate_rows": 135,
+        "country_plant_trait_rows": 1,
+        "local_plant_trait_rows": 54,
+        "missing_trait_rows": 80
+      },
+      "outer_complete": 55,
+      "plant_trait_matches": 14,
+      "plants": 16,
+      "site_index": 10
+    },
+    {
+      "bird_trait_matches": 5,
+      "birds": 8,
+      "country": "Costa-Rica",
+      "edges": 32,
+      "inner_graph_admitted": true,
+      "inner_positive": 2,
+      "inner_rows": 21,
+      "outer": {
+        "all_candidate_rows": 129,
+        "local_plant_trait_rows": 76,
+        "missing_trait_rows": 53
+      },
+      "outer_complete": 76,
+      "plant_trait_matches": 19,
+      "plants": 20,
+      "site_index": 11
+    },
+    {
+      "bird_trait_matches": 4,
+      "birds": 5,
+      "country": "Costa-Rica",
+      "edges": 14,
+      "inner_graph_admitted": true,
+      "inner_positive": 0,
+      "inner_rows": 14,
+      "outer": {
+        "all_candidate_rows": 44,
+        "country_plant_trait_rows": 12,
+        "local_plant_trait_rows": 18,
+        "missing_trait_rows": 14
+      },
+      "outer_complete": 30,
+      "plant_trait_matches": 5,
+      "plants": 6,
+      "site_index": 12
+    },
+    {
+      "bird_trait_matches": 6,
+      "birds": 9,
+      "country": "Costa-Rica",
+      "edges": 37,
+      "inner_graph_admitted": true,
+      "inner_positive": 1,
+      "inner_rows": 22,
+      "outer": {
+        "all_candidate_rows": 287,
+        "country_plant_trait_rows": 4,
+        "local_plant_trait_rows": 168,
+        "missing_trait_rows": 115
+      },
+      "outer_complete": 172,
+      "plant_trait_matches": 16,
+      "plants": 17,
+      "site_index": 13
+    },
+    {
+      "bird_trait_matches": 5,
+      "birds": 6,
+      "country": "Costa-Rica",
+      "edges": 27,
+      "inner_graph_admitted": true,
+      "inner_positive": 4,
+      "inner_rows": 21,
+      "outer": {
+        "all_candidate_rows": 45,
+        "local_plant_trait_rows": 29,
+        "missing_trait_rows": 16
+      },
+      "outer_complete": 29,
+      "plant_trait_matches": 9,
+      "plants": 9,
+      "site_index": 14
+    },
+    {
+      "bird_trait_matches": 3,
+      "birds": 4,
+      "country": "Costa-Rica",
+      "edges": 20,
+      "inner_graph_admitted": true,
+      "inner_positive": 1,
+      "inner_rows": 5,
+      "outer": {
+        "all_candidate_rows": 74,
+        "country_plant_trait_rows": 7,
+        "local_plant_trait_rows": 24,
+        "missing_trait_rows": 43
+      },
+      "outer_complete": 31,
+      "plant_trait_matches": 10,
+      "plants": 10,
+      "site_index": 15
+    },
+    {
+      "bird_trait_matches": 2,
+      "birds": 4,
+      "country": "Costa-Rica",
+      "edges": 26,
+      "inner_graph_admitted": true,
+      "inner_positive": 0,
+      "inner_rows": 6,
+      "outer": {
+        "all_candidate_rows": 75,
+        "country_plant_trait_rows": 7,
+        "local_plant_trait_rows": 6,
+        "missing_trait_rows": 62
+      },
+      "outer_complete": 13,
+      "plant_trait_matches": 11,
+      "plants": 12,
+      "site_index": 16
+    },
+    {
+      "bird_trait_matches": 10,
+      "birds": 13,
+      "country": "Costa-Rica",
+      "edges": 58,
+      "inner_graph_admitted": true,
+      "inner_positive": 4,
+      "inner_rows": 58,
+      "outer": {
+        "all_candidate_rows": 383,
+        "country_plant_trait_rows": 102,
+        "local_plant_trait_rows": 181,
+        "missing_trait_rows": 100
+      },
+      "outer_complete": 283,
+      "plant_trait_matches": 25,
+      "plants": 26,
+      "site_index": 17
+    },
+    {
+      "bird_trait_matches": 7,
+      "birds": 9,
+      "country": "Costa-Rica",
+      "edges": 42,
+      "inner_graph_admitted": true,
+      "inner_positive": 5,
+      "inner_rows": 39,
+      "outer": {
+        "all_candidate_rows": 220,
+        "country_plant_trait_rows": 57,
+        "local_plant_trait_rows": 115,
+        "missing_trait_rows": 48
+      },
+      "outer_complete": 172,
+      "plant_trait_matches": 21,
+      "plants": 21,
+      "site_index": 18
+    },
+    {
+      "bird_trait_matches": 7,
+      "birds": 9,
+      "country": "Costa-Rica",
+      "edges": 45,
+      "inner_graph_admitted": true,
+      "inner_positive": 1,
+      "inner_rows": 19,
+      "outer": {
+        "all_candidate_rows": 198,
+        "country_plant_trait_rows": 50,
+        "local_plant_trait_rows": 79,
+        "missing_trait_rows": 69
+      },
+      "outer_complete": 129,
+      "plant_trait_matches": 16,
+      "plants": 17,
+      "site_index": 19
+    },
+    {
+      "bird_trait_matches": 3,
+      "birds": 4,
+      "country": "Costa-Rica",
+      "edges": 19,
+      "inner_graph_admitted": true,
+      "inner_positive": 1,
+      "inner_rows": 6,
+      "outer": {
+        "all_candidate_rows": 40,
+        "country_plant_trait_rows": 5,
+        "local_plant_trait_rows": 21,
+        "missing_trait_rows": 14
+      },
+      "outer_complete": 26,
+      "plant_trait_matches": 9,
+      "plants": 9,
+      "site_index": 20
+    },
+    {
+      "bird_trait_matches": 5,
+      "birds": 6,
+      "country": "Costa-Rica",
+      "edges": 26,
+      "inner_graph_admitted": true,
+      "inner_positive": 5,
+      "inner_rows": 35,
+      "outer": {
+        "all_candidate_rows": 69,
+        "local_plant_trait_rows": 56,
+        "missing_trait_rows": 13
+      },
+      "outer_complete": 56,
+      "plant_trait_matches": 13,
+      "plants": 14,
+      "site_index": 21
+    },
+    {
+      "bird_trait_matches": 6,
+      "birds": 6,
+      "country": "Ecuador",
+      "edges": 63,
+      "inner_graph_admitted": true,
+      "inner_positive": 2,
+      "inner_rows": 41,
+      "outer": {
+        "all_candidate_rows": 239,
+        "country_plant_trait_rows": 209,
+        "missing_trait_rows": 30
+      },
+      "outer_complete": 209,
+      "plant_trait_matches": 24,
+      "plants": 27,
+      "site_index": 22
+    },
+    {
+      "bird_trait_matches": 9,
+      "birds": 9,
+      "country": "Ecuador",
+      "edges": 63,
+      "inner_graph_admitted": true,
+      "inner_positive": 6,
+      "inner_rows": 85,
+      "outer": {
+        "all_candidate_rows": 361,
+        "country_plant_trait_rows": 353,
+        "missing_trait_rows": 8
+      },
+      "outer_complete": 353,
+      "plant_trait_matches": 28,
+      "plants": 29,
+      "site_index": 23
+    },
+    {
+      "bird_trait_matches": 13,
+      "birds": 13,
+      "country": "Ecuador",
+      "edges": 72,
+      "inner_graph_admitted": true,
+      "inner_positive": 25,
+      "inner_rows": 131,
+      "outer": {
+        "all_candidate_rows": 630,
+        "country_plant_trait_rows": 523,
+        "missing_trait_rows": 107
+      },
+      "outer_complete": 523,
+      "plant_trait_matches": 22,
+      "plants": 27,
+      "site_index": 24
+    },
+    {
+      "bird_trait_matches": 6,
+      "birds": 6,
+      "country": "Ecuador",
+      "edges": 27,
+      "inner_graph_admitted": true,
+      "inner_positive": 0,
+      "inner_rows": 17,
+      "outer": {
+        "all_candidate_rows": 100,
+        "country_plant_trait_rows": 100
+      },
+      "outer_complete": 100,
+      "plant_trait_matches": 17,
+      "plants": 17,
+      "site_index": 25
+    },
+    {
+      "bird_trait_matches": 7,
+      "birds": 8,
+      "country": "Ecuador",
+      "edges": 49,
+      "inner_graph_admitted": true,
+      "inner_positive": 2,
+      "inner_rows": 17,
+      "outer": {
+        "all_candidate_rows": 213,
+        "country_plant_trait_rows": 165,
+        "missing_trait_rows": 48
+      },
+      "outer_complete": 165,
+      "plant_trait_matches": 21,
+      "plants": 23,
+      "site_index": 26
+    },
+    {
+      "bird_trait_matches": 11,
+      "birds": 11,
+      "country": "Ecuador",
+      "edges": 103,
+      "inner_graph_admitted": true,
+      "inner_positive": 23,
+      "inner_rows": 495,
+      "outer": {
+        "all_candidate_rows": 1222,
+        "country_plant_trait_rows": 1222
+      },
+      "outer_complete": 1222,
+      "plant_trait_matches": 34,
+      "plants": 36,
+      "site_index": 27
+    },
+    {
+      "bird_trait_matches": 8,
+      "birds": 8,
+      "country": "Ecuador",
+      "edges": 82,
+      "inner_graph_admitted": true,
+      "inner_positive": 20,
+      "inner_rows": 232,
+      "outer": {
+        "all_candidate_rows": 576,
+        "country_plant_trait_rows": 558,
+        "missing_trait_rows": 18
+      },
+      "outer_complete": 558,
+      "plant_trait_matches": 32,
+      "plants": 36,
+      "site_index": 28
+    },
+    {
+      "bird_trait_matches": 10,
+      "birds": 10,
+      "country": "Ecuador",
+      "edges": 75,
+      "inner_graph_admitted": true,
+      "inner_positive": 18,
+      "inner_rows": 245,
+      "outer": {
+        "all_candidate_rows": 696,
+        "country_plant_trait_rows": 696
+      },
+      "outer_complete": 696,
+      "plant_trait_matches": 21,
+      "plants": 23,
+      "site_index": 29
+    }
+  ],
+  "sites": [
+    {
+      "country": "Brazil",
+      "flow": {
+        "K": 6,
+        "candidates": 14,
+        "gain": {
+          "0": 0.02965909090909091,
+          "1": 0.006931818181818181,
+          "2": 0.02965909090909091,
+          "random": 0.019308275058275058
+        },
+        "historic_gap": 0.03706818181818181
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.40636887186887183,
+          "AUC": 0.4058823529411764,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.5,
+          "added_recall": 0.42857142857142855,
+          "logloss": 0.7728961907044222
+        },
+        "1": {
+          "AP": 0.3899535046274177,
+          "AUC": 0.388235294117647,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.3333333333333333,
+          "added_recall": 0.2857142857142857,
+          "logloss": 0.770693698279612
+        },
+        "2": {
+          "AP": 0.5269867683915671,
+          "AUC": 0.6352941176470588,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.5,
+          "added_recall": 0.42857142857142855,
+          "logloss": 0.6389243537796949
+        },
+        "gain_0_2": 0.13397183692472725,
+        "gain_1_2": 0.13176934449991706,
+        "has_both": true,
+        "novel_pairs_recorded": 7,
+        "positives": 10,
+        "prevalence": 0.37037037037037035,
+        "rows": 27
+      },
+      "site_index": 1
+    },
+    {
+      "country": "Brazil",
+      "flow": {
+        "K": 5,
+        "candidates": 12,
+        "gain": {
+          "0": 0.02645,
+          "1": 0.02645,
+          "2": 0.02645,
+          "random": 0.025069871794871797
+        },
+        "historic_gap": 0.06292500000000001
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.16666666666666666,
+          "AUC": 0.5370370370370371,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.2,
+          "added_recall": 0.5,
+          "logloss": 0.28603347650289496
+        },
+        "1": {
+          "AP": 0.21014492753623187,
+          "AUC": 0.5740740740740741,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.2,
+          "added_recall": 0.5,
+          "logloss": 0.27785644500606516
+        },
+        "2": {
+          "AP": 0.3088235294117647,
+          "AUC": 0.7037037037037037,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.2,
+          "added_recall": 0.5,
+          "logloss": 0.23600595298724641
+        },
+        "gain_0_2": 0.05002752351564854,
+        "gain_1_2": 0.04185049201881874,
+        "has_both": true,
+        "novel_pairs_recorded": 2,
+        "positives": 2,
+        "prevalence": 0.06896551724137931,
+        "rows": 29
+      },
+      "site_index": 2
+    },
+    {
+      "country": "Brazil",
+      "flow": {
+        "K": 7,
+        "candidates": 26,
+        "gain": {
+          "0": 0.021249999999999998,
+          "1": 0.021249999999999998,
+          "2": 0.012674999999999999,
+          "random": 0.020653205128205128
+        },
+        "historic_gap": 0.03915
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.299904829937088,
+          "AUC": 0.674468085106383,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.2857142857142857,
+          "added_recall": 0.25,
+          "logloss": 0.44841730493027115
+        },
+        "1": {
+          "AP": 0.2979648852868839,
+          "AUC": 0.6680851063829787,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.2857142857142857,
+          "added_recall": 0.25,
+          "logloss": 0.447464575211448
+        },
+        "2": {
+          "AP": 0.40108574659658247,
+          "AUC": 0.748936170212766,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.2857142857142857,
+          "added_recall": 0.25,
+          "logloss": 0.4116696447574212
+        },
+        "gain_0_2": 0.03674766017284997,
+        "gain_1_2": 0.03579493045402682,
+        "has_both": true,
+        "novel_pairs_recorded": 8,
+        "positives": 10,
+        "prevalence": 0.17543859649122806,
+        "rows": 57
+      },
+      "site_index": 3
+    },
+    {
+      "country": "Brazil",
+      "flow": {
+        "K": 4,
+        "candidates": 7,
+        "gain": {
+          "0": 0.015487179487179488,
+          "1": 0.015487179487179488,
+          "2": 0.015487179487179488,
+          "random": 0.03776923076923077
+        },
+        "historic_gap": 0.04182051282051282
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.14393939393939395,
+          "AUC": 0.6476190476190475,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.25,
+          "added_recall": 0.3333333333333333,
+          "logloss": 0.26776860705067024
+        },
+        "1": {
+          "AP": 0.14833333333333332,
+          "AUC": 0.6476190476190475,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.25,
+          "added_recall": 0.3333333333333333,
+          "logloss": 0.26783332716230807
+        },
+        "2": {
+          "AP": 0.2722222222222222,
+          "AUC": 0.7999999999999999,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.5,
+          "added_recall": 0.6666666666666666,
+          "logloss": 0.2320169496578922
+        },
+        "gain_0_2": 0.035751657392778025,
+        "gain_1_2": 0.03581637750441585,
+        "has_both": true,
+        "novel_pairs_recorded": 3,
+        "positives": 3,
+        "prevalence": 0.07894736842105263,
+        "rows": 38
+      },
+      "site_index": 4
+    },
+    {
+      "country": "Brazil",
+      "flow": {
+        "K": 5,
+        "candidates": 15,
+        "gain": {
+          "0": 0.013769230769230768,
+          "1": 0.013769230769230768,
+          "2": 0.015115384615384616,
+          "random": 0.015101577909270218
+        },
+        "historic_gap": 0.020326923076923076
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.3611111111111111,
+          "AUC": 0.9310344827586207,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.2,
+          "added_recall": 1,
+          "logloss": 0.18685674519502724
+        },
+        "1": {
+          "AP": 0.375,
+          "AUC": 0.9396551724137931,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.2,
+          "added_recall": 1,
+          "logloss": 0.19347682997198784
+        },
+        "2": {
+          "AP": 0.05622188905547226,
+          "AUC": 0.5775862068965518,
+          "added_pairs_recorded": 0,
+          "added_precision": 0,
+          "added_recall": 0,
+          "logloss": 0.209540924155041
+        },
+        "gain_0_2": -0.022684178960013762,
+        "gain_1_2": -0.016064094183053157,
+        "has_both": true,
+        "novel_pairs_recorded": 1,
+        "positives": 2,
+        "prevalence": 0.03333333333333333,
+        "rows": 60
+      },
+      "site_index": 5
+    },
+    {
+      "country": "Brazil",
+      "flow": {
+        "K": 4,
+        "candidates": 16,
+        "gain": {
+          "0": 0.07196363636363637,
+          "1": 0.07196363636363637,
+          "2": 0.10832727272727273,
+          "random": 0.06197668997668998
+        },
+        "historic_gap": 0.1350727272727273
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.14878673957621324,
+          "AUC": 0.6133333333333333,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.25,
+          "added_recall": 0.2,
+          "logloss": 0.31903833596027015
+        },
+        "1": {
+          "AP": 0.12045557441992076,
+          "AUC": 0.5333333333333334,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.25,
+          "added_recall": 0.2,
+          "logloss": 0.32880303613319817
+        },
+        "2": {
+          "AP": 0.21500000000000002,
+          "AUC": 0.7377777777777778,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.25,
+          "added_recall": 0.2,
+          "logloss": 0.3048561569492221
+        },
+        "gain_0_2": 0.014182179011048068,
+        "gain_1_2": 0.02394687918397609,
+        "has_both": true,
+        "novel_pairs_recorded": 5,
+        "positives": 5,
+        "prevalence": 0.1,
+        "rows": 50
+      },
+      "site_index": 6
+    },
+    {
+      "country": "Brazil",
+      "flow": {
+        "K": 9,
+        "candidates": 25,
+        "gain": {
+          "0": 0.09474285714285714,
+          "1": 0.09474285714285714,
+          "2": 0.13325714285714285,
+          "random": 0.11682454212454212
+        },
+        "historic_gap": 0.21989999999999998
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.13214285714285715,
+          "AUC": 0.6695906432748537,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.1111111111111111,
+          "added_recall": 0.3333333333333333,
+          "logloss": 0.19293082719683902
+        },
+        "1": {
+          "AP": 0.12564102564102564,
+          "AUC": 0.6842105263157895,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.1111111111111111,
+          "added_recall": 0.3333333333333333,
+          "logloss": 0.1908630232038285
+        },
+        "2": {
+          "AP": 0.19943019943019943,
+          "AUC": 0.7836257309941521,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.2222222222222222,
+          "added_recall": 0.6666666666666666,
+          "logloss": 0.18724480783428443
+        },
+        "gain_0_2": 0.005686019362554584,
+        "gain_1_2": 0.00361821536954407,
+        "has_both": true,
+        "novel_pairs_recorded": 3,
+        "positives": 3,
+        "prevalence": 0.05,
+        "rows": 60
+      },
+      "site_index": 7
+    },
+    {
+      "country": "Brazil",
+      "flow": {
+        "K": 4,
+        "candidates": 16,
+        "gain": {
+          "0": 0.00975,
+          "1": 0.016431818181818183,
+          "2": 0.02618181818181818,
+          "random": 0.039273892773892774
+        },
+        "historic_gap": 0.10725
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.5333333333333333,
+          "AUC": 0.5757575757575757,
+          "added_pairs_recorded": 0,
+          "added_precision": 0,
+          "added_recall": 0,
+          "logloss": 0.22067834713912082
+        },
+        "1": {
+          "AP": 0.532258064516129,
+          "AUC": 0.5606060606060606,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.25,
+          "added_recall": 0.5,
+          "logloss": 0.21739689854485345
+        },
+        "2": {
+          "AP": 0.5357142857142857,
+          "AUC": 0.6060606060606061,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.25,
+          "added_recall": 0.5,
+          "logloss": 0.2464267620681405
+        },
+        "gain_0_2": -0.025748414929019664,
+        "gain_1_2": -0.02902986352328704,
+        "has_both": true,
+        "novel_pairs_recorded": 2,
+        "positives": 2,
+        "prevalence": 0.05714285714285714,
+        "rows": 35
+      },
+      "site_index": 8
+    },
+    {
+      "country": "Brazil",
+      "flow": {
+        "K": 9,
+        "candidates": 29,
+        "gain": {
+          "0": 0.03116666666666667,
+          "1": 0.03116666666666667,
+          "2": 0.011166666666666667,
+          "random": 0.04873076923076923
+        },
+        "historic_gap": 0.15623333333333334
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.40906593406593406,
+          "AUC": 0.9254385964912281,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.3333333333333333,
+          "added_recall": 1,
+          "logloss": 0.2174978161060131
+        },
+        "1": {
+          "AP": 0.5952380952380952,
+          "AUC": 0.9342105263157895,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.3333333333333333,
+          "added_recall": 1,
+          "logloss": 0.20769124790076893
+        },
+        "2": {
+          "AP": 0.5714285714285714,
+          "AUC": 0.9342105263157894,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.3333333333333333,
+          "added_recall": 1,
+          "logloss": 0.1936164574780347
+        },
+        "gain_0_2": 0.02388135862797841,
+        "gain_1_2": 0.01407479042273424,
+        "has_both": true,
+        "novel_pairs_recorded": 3,
+        "positives": 4,
+        "prevalence": 0.06557377049180328,
+        "rows": 61
+      },
+      "site_index": 9
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 10,
+        "candidates": 15,
+        "gain": {
+          "0": 0,
+          "1": 0,
+          "2": 0.005033333333333333,
+          "random": 0.004258974358974359
+        },
+        "historic_gap": 0.019216666666666667
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.23444208297149474,
+          "AUC": 0.5676328502415459,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.3,
+          "added_recall": 0.75,
+          "logloss": 0.4530272919303543
+        },
+        "1": {
+          "AP": 0.23720543828614793,
+          "AUC": 0.606280193236715,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.3,
+          "added_recall": 0.75,
+          "logloss": 0.5435887507913729
+        },
+        "2": {
+          "AP": 0.17195327949353137,
+          "AUC": 0.49033816425120774,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.2,
+          "added_recall": 0.5,
+          "logloss": 0.5319355448115172
+        },
+        "gain_0_2": -0.07890825288116288,
+        "gain_1_2": 0.011653205979855752,
+        "has_both": true,
+        "novel_pairs_recorded": 4,
+        "positives": 9,
+        "prevalence": 0.16363636363636364,
+        "rows": 55
+      },
+      "site_index": 10
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 8,
+        "candidates": 47,
+        "gain": {
+          "0": 0.0005795454545454545,
+          "1": 0.0005795454545454545,
+          "2": 0.001681818181818182,
+          "random": 0.004025641025641026
+        },
+        "historic_gap": 0.06194318181818182
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.030303030303030304,
+          "AUC": 0.5733333333333333,
+          "added_pairs_recorded": 0,
+          "added_precision": 0,
+          "added_recall": 0,
+          "logloss": 0.2071586596593103
+        },
+        "1": {
+          "AP": 0.034482758620689655,
+          "AUC": 0.6266666666666667,
+          "added_pairs_recorded": 0,
+          "added_precision": 0,
+          "added_recall": 0,
+          "logloss": 0.21275107179785127
+        },
+        "2": {
+          "AP": 0.04,
+          "AUC": 0.6799999999999999,
+          "added_pairs_recorded": 0,
+          "added_precision": 0,
+          "added_recall": 0,
+          "logloss": 0.2205769763260554
+        },
+        "gain_0_2": -0.013418316666745117,
+        "gain_1_2": -0.007825904528204142,
+        "has_both": true,
+        "novel_pairs_recorded": 1,
+        "positives": 1,
+        "prevalence": 0.013157894736842105,
+        "rows": 76
+      },
+      "site_index": 11
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 4,
+        "candidates": 7,
+        "gain": {
+          "0": 0.016666666666666666,
+          "1": 0.016666666666666666,
+          "2": 0.052283333333333334,
+          "random": 0.03992222222222222
+        },
+        "historic_gap": 0.08561666666666667
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.4802669552669553,
+          "AUC": 0.7430555555555556,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.5,
+          "added_recall": 0.6666666666666666,
+          "logloss": 0.5080898313602907
+        },
+        "1": {
+          "AP": 0.3842171717171717,
+          "AUC": 0.7361111111111112,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.5,
+          "added_recall": 0.6666666666666666,
+          "logloss": 0.5115190938003678
+        },
+        "2": {
+          "AP": 0.6291608391608391,
+          "AUC": 0.6875,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.5,
+          "added_recall": 0.6666666666666666,
+          "logloss": 0.4986996102399558
+        },
+        "gain_0_2": 0.00939022112033494,
+        "gain_1_2": 0.01281948356041196,
+        "has_both": true,
+        "novel_pairs_recorded": 3,
+        "positives": 6,
+        "prevalence": 0.2,
+        "rows": 30
+      },
+      "site_index": 12
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 10,
+        "candidates": 57,
+        "gain": {
+          "0": 0.021175925925925924,
+          "1": 0.0364074074074074,
+          "2": 0.048462962962962965,
+          "random": 0.08103869895536561
+        },
+        "historic_gap": 0.17280555555555555
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.02179883223572544,
+          "AUC": 0.44773175542406307,
+          "added_pairs_recorded": 0,
+          "added_precision": 0,
+          "added_recall": 0,
+          "logloss": 0.1760514160609826
+        },
+        "1": {
+          "AP": 0.022724758161651364,
+          "AUC": 0.45562130177514787,
+          "added_pairs_recorded": 0,
+          "added_precision": 0,
+          "added_recall": 0,
+          "logloss": 0.16901185364266408
+        },
+        "2": {
+          "AP": 0.037326823252311125,
+          "AUC": 0.6449704142011834,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.1,
+          "added_recall": 0.3333333333333333,
+          "logloss": 0.1830488474327738
+        },
+        "gain_0_2": -0.006997431371791207,
+        "gain_1_2": -0.014036993790109725,
+        "has_both": true,
+        "novel_pairs_recorded": 3,
+        "positives": 3,
+        "prevalence": 0.01744186046511628,
+        "rows": 172
+      },
+      "site_index": 13
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 6,
+        "candidates": 6,
+        "gain": {
+          "0": 0.059944444444444446,
+          "1": 0.059944444444444446,
+          "2": 0.059944444444444446,
+          "random": 0.059944444444444446
+        },
+        "historic_gap": 0.10161111111111111
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.14285714285714285,
+          "AUC": 0.7857142857142857,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.16666666666666666,
+          "added_recall": 1,
+          "logloss": 0.15067828235524802
+        },
+        "1": {
+          "AP": 0.14285714285714285,
+          "AUC": 0.7857142857142857,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.16666666666666666,
+          "added_recall": 1,
+          "logloss": 0.14950311012003023
+        },
+        "2": {
+          "AP": 0.125,
+          "AUC": 0.75,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.16666666666666666,
+          "added_recall": 1,
+          "logloss": 0.14817941159738626
+        },
+        "gain_0_2": 0.0024988707578617597,
+        "gain_1_2": 0.001323698522643968,
+        "has_both": true,
+        "novel_pairs_recorded": 1,
+        "positives": 1,
+        "prevalence": 0.034482758620689655,
+        "rows": 29
+      },
+      "site_index": 14
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 5,
+        "candidates": 9,
+        "gain": {
+          "0": 0.009729166666666667,
+          "1": 0.009729166666666667,
+          "2": 0.0185,
+          "random": 0.015927884615384615
+        },
+        "historic_gap": 0.10189583333333334
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.7864197530864199,
+          "AUC": 0.8989898989898989,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.4,
+          "added_recall": 0.6666666666666666,
+          "logloss": 0.5513559217149119
+        },
+        "1": {
+          "AP": 0.6692871398753752,
+          "AUC": 0.8333333333333333,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.4,
+          "added_recall": 0.6666666666666666,
+          "logloss": 0.552468241828467
+        },
+        "2": {
+          "AP": 0.6043549043549044,
+          "AUC": 0.8686868686868686,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.6,
+          "added_recall": 1,
+          "logloss": 0.4573873527907579
+        },
+        "gain_0_2": 0.093968568924154,
+        "gain_1_2": 0.09508088903770912,
+        "has_both": true,
+        "novel_pairs_recorded": 3,
+        "positives": 9,
+        "prevalence": 0.2903225806451613,
+        "rows": 31
+      },
+      "site_index": 15
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 3,
+        "candidates": 3,
+        "gain": {
+          "0": 0.011770833333333333,
+          "1": 0.011770833333333333,
+          "2": 0.011770833333333333,
+          "random": 0.011770833333333333
+        },
+        "historic_gap": 0.09445833333333334
+      },
+      "metrics": {
+        "0": {
+          "added_pairs_recorded": 0,
+          "added_precision": 0,
+          "added_recall": null,
+          "logloss": 0.19847390481455054
+        },
+        "1": {
+          "added_pairs_recorded": 0,
+          "added_precision": 0,
+          "added_recall": null,
+          "logloss": 0.22311819427392368
+        },
+        "2": {
+          "added_pairs_recorded": 0,
+          "added_precision": 0,
+          "added_recall": null,
+          "logloss": 0.15277822969847416
+        },
+        "gain_0_2": 0.04569567511607639,
+        "gain_1_2": 0.07033996457544953,
+        "has_both": false,
+        "novel_pairs_recorded": 0,
+        "positives": 0,
+        "prevalence": 0,
+        "rows": 13
+      },
+      "site_index": 16
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 15,
+        "candidates": 168,
+        "gain": {
+          "0": 0.011641025641025642,
+          "1": 0.011512820512820513,
+          "2": 0.03944230769230769,
+          "random": 0.07456656804733727
+        },
+        "historic_gap": 0.31062820512820516
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.09821428571428571,
+          "AUC": 0.9412811387900356,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.06666666666666667,
+          "added_recall": 0.5,
+          "logloss": 0.16019124841299237
+        },
+        "1": {
+          "AP": 0.08514492753623187,
+          "AUC": 0.9430604982206405,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.13333333333333333,
+          "added_recall": 1,
+          "logloss": 0.157094752237016
+        },
+        "2": {
+          "AP": 0.07393483709273183,
+          "AUC": 0.9341637010676157,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.13333333333333333,
+          "added_recall": 1,
+          "logloss": 0.14634797979781589
+        },
+        "gain_0_2": 0.013843268615176485,
+        "gain_1_2": 0.010746772439200108,
+        "has_both": true,
+        "novel_pairs_recorded": 2,
+        "positives": 2,
+        "prevalence": 0.007067137809187279,
+        "rows": 283
+      },
+      "site_index": 17
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 11,
+        "candidates": 71,
+        "gain": {
+          "0": 0.025055555555555553,
+          "1": 0.02110185185185185,
+          "2": 0.019787037037037037,
+          "random": 0.024956315289648624
+        },
+        "historic_gap": 0.06262962962962963
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.07484567901234568,
+          "AUC": 0.7470588235294118,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.09090909090909091,
+          "added_recall": 0.5,
+          "logloss": 0.14436479941569133
+        },
+        "1": {
+          "AP": 0.05861244019138756,
+          "AUC": 0.7529411764705882,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.09090909090909091,
+          "added_recall": 0.5,
+          "logloss": 0.14813726763862414
+        },
+        "2": {
+          "AP": 0.21929824561403508,
+          "AUC": 0.9441176470588235,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.18181818181818182,
+          "added_recall": 1,
+          "logloss": 0.12724717805566746
+        },
+        "gain_0_2": 0.01711762136002387,
+        "gain_1_2": 0.020890089582956684,
+        "has_both": true,
+        "novel_pairs_recorded": 2,
+        "positives": 2,
+        "prevalence": 0.011627906976744186,
+        "rows": 172
+      },
+      "site_index": 18
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 12,
+        "candidates": 47,
+        "gain": {
+          "0": 0.05117592592592592,
+          "1": 0.05117592592592592,
+          "2": 0.0905648148148148,
+          "random": 0.10092260208926876
+        },
+        "historic_gap": 0.24117592592592593
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.49298245614035086,
+          "AUC": 0.8994708994708994,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.08333333333333333,
+          "added_recall": 0.5,
+          "logloss": 0.19619967313676046
+        },
+        "1": {
+          "AP": 0.5777777777777777,
+          "AUC": 0.8862433862433863,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.08333333333333333,
+          "added_recall": 0.5,
+          "logloss": 0.18947548133826594
+        },
+        "2": {
+          "AP": 0.5744234800838575,
+          "AUC": 0.8650793650793651,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.08333333333333333,
+          "added_recall": 0.5,
+          "logloss": 0.17578550528673703
+        },
+        "gain_0_2": 0.020414167850023424,
+        "gain_1_2": 0.013689976051528913,
+        "has_both": true,
+        "novel_pairs_recorded": 2,
+        "positives": 3,
+        "prevalence": 0.023255813953488372,
+        "rows": 129
+      },
+      "site_index": 19
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 5,
+        "candidates": 11,
+        "gain": {
+          "0": 0.0536875,
+          "1": 0.0536875,
+          "2": 0.0536875,
+          "random": 0.05265651709401709
+        },
+        "historic_gap": 0.08289583333333334
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.48,
+          "AUC": 0.7523809523809524,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.6,
+          "added_recall": 0.6,
+          "logloss": 0.44825007232829744
+        },
+        "1": {
+          "AP": 0.48353174603174603,
+          "AUC": 0.7523809523809524,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.6,
+          "added_recall": 0.6,
+          "logloss": 0.43996654014000686
+        },
+        "2": {
+          "AP": 0.6166666666666667,
+          "AUC": 0.8571428571428572,
+          "added_pairs_recorded": 4,
+          "added_precision": 0.8,
+          "added_recall": 0.8,
+          "logloss": 0.3861472237327553
+        },
+        "gain_0_2": 0.06210284859554216,
+        "gain_1_2": 0.05381931640725157,
+        "has_both": true,
+        "novel_pairs_recorded": 5,
+        "positives": 5,
+        "prevalence": 0.19230769230769232,
+        "rows": 26
+      },
+      "site_index": 20
+    },
+    {
+      "country": "Costa-Rica",
+      "flow": {
+        "K": 7,
+        "candidates": 36,
+        "gain": {
+          "0": 0.04572222222222222,
+          "1": 0.04572222222222222,
+          "2": 0.04602777777777778,
+          "random": 0.04977421652421652
+        },
+        "historic_gap": 0.139375
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.37351711946954436,
+          "AUC": 0.7535353535353535,
+          "added_pairs_recorded": 5,
+          "added_precision": 0.7142857142857143,
+          "added_recall": 0.5555555555555556,
+          "logloss": 0.44057156248531637
+        },
+        "1": {
+          "AP": 0.401952632007491,
+          "AUC": 0.7555555555555555,
+          "added_pairs_recorded": 5,
+          "added_precision": 0.7142857142857143,
+          "added_recall": 0.5555555555555556,
+          "logloss": 0.44413637111255994
+        },
+        "2": {
+          "AP": 0.37755456133446563,
+          "AUC": 0.7373737373737375,
+          "added_pairs_recorded": 4,
+          "added_precision": 0.5714285714285714,
+          "added_recall": 0.4444444444444444,
+          "logloss": 0.45361792635660664
+        },
+        "gain_0_2": -0.013046363871290267,
+        "gain_1_2": -0.009481555244046702,
+        "has_both": true,
+        "novel_pairs_recorded": 9,
+        "positives": 11,
+        "prevalence": 0.19642857142857142,
+        "rows": 56
+      },
+      "site_index": 21
+    },
+    {
+      "country": "Ecuador",
+      "flow": {
+        "K": 16,
+        "candidates": 78,
+        "gain": {
+          "0": 0.01011111111111111,
+          "1": 0.01011111111111111,
+          "2": 0.0006805555555555554,
+          "random": 0.0730391737891738
+        },
+        "historic_gap": 0.1887638888888889
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.2769781956096178,
+          "AUC": 0.7433380084151473,
+          "added_pairs_recorded": 5,
+          "added_precision": 0.3125,
+          "added_recall": 0.2777777777777778,
+          "logloss": 0.32391143023911867
+        },
+        "1": {
+          "AP": 0.23949547207689387,
+          "AUC": 0.7239364188873305,
+          "added_pairs_recorded": 5,
+          "added_precision": 0.3125,
+          "added_recall": 0.2777777777777778,
+          "logloss": 0.3285867618633241
+        },
+        "2": {
+          "AP": 0.2959769637583888,
+          "AUC": 0.7643758765778402,
+          "added_pairs_recorded": 7,
+          "added_precision": 0.4375,
+          "added_recall": 0.3888888888888889,
+          "logloss": 0.3297111418393117
+        },
+        "gain_0_2": -0.005799711600193047,
+        "gain_1_2": -0.0011243799759876327,
+        "has_both": true,
+        "novel_pairs_recorded": 18,
+        "positives": 23,
+        "prevalence": 0.11004784688995216,
+        "rows": 209
+      },
+      "site_index": 22
+    },
+    {
+      "country": "Ecuador",
+      "flow": {
+        "K": 16,
+        "candidates": 160,
+        "gain": {
+          "0": 0.013848484848484848,
+          "1": 0.023555555555555555,
+          "2": 0.02380808080808081,
+          "random": 0.08605879305879306
+        },
+        "historic_gap": 0.2203939393939394
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.14236338564651366,
+          "AUC": 0.8191108301727772,
+          "added_pairs_recorded": 2,
+          "added_precision": 0.125,
+          "added_recall": 0.16666666666666666,
+          "logloss": 0.19023341997957322
+        },
+        "1": {
+          "AP": 0.13298054541837456,
+          "AUC": 0.8040455120101138,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.1875,
+          "added_recall": 0.25,
+          "logloss": 0.18540442225396578
+        },
+        "2": {
+          "AP": 0.13915173376467857,
+          "AUC": 0.7869785082174463,
+          "added_pairs_recorded": 4,
+          "added_precision": 0.25,
+          "added_recall": 0.3333333333333333,
+          "logloss": 0.19806186320869043
+        },
+        "gain_0_2": -0.007828443229117216,
+        "gain_1_2": -0.012657440954724652,
+        "has_both": true,
+        "novel_pairs_recorded": 12,
+        "positives": 14,
+        "prevalence": 0.039660056657223795,
+        "rows": 353
+      },
+      "site_index": 23
+    },
+    {
+      "country": "Ecuador",
+      "flow": {
+        "K": 18,
+        "candidates": 189,
+        "gain": {
+          "0": 0.03387573964497041,
+          "1": 0.03387573964497041,
+          "2": 0.03387573964497041,
+          "random": 0.011892125625853437
+        },
+        "historic_gap": 0.09097633136094674
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.11294098770593791,
+          "AUC": 0.7433137638617091,
+          "added_pairs_recorded": 5,
+          "added_precision": 0.2777777777777778,
+          "added_recall": 0.45454545454545453,
+          "logloss": 0.11479454697734594
+        },
+        "1": {
+          "AP": 0.13344802730583552,
+          "AUC": 0.7803326810176126,
+          "added_pairs_recorded": 5,
+          "added_precision": 0.2777777777777778,
+          "added_recall": 0.45454545454545453,
+          "logloss": 0.10760249758689028
+        },
+        "2": {
+          "AP": 0.16903781116414024,
+          "AUC": 0.732713633398565,
+          "added_pairs_recorded": 6,
+          "added_precision": 0.3333333333333333,
+          "added_recall": 0.5454545454545454,
+          "logloss": 0.12447416527903489
+        },
+        "gain_0_2": -0.009679618301688953,
+        "gain_1_2": -0.016871667692144612,
+        "has_both": true,
+        "novel_pairs_recorded": 11,
+        "positives": 12,
+        "prevalence": 0.022944550669216062,
+        "rows": 523
+      },
+      "site_index": 24
+    },
+    {
+      "country": "Ecuador",
+      "flow": {
+        "K": 7,
+        "candidates": 50,
+        "gain": {
+          "0": 0.05780952380952381,
+          "1": 0.05780952380952381,
+          "2": 0.05780952380952381,
+          "random": 0.021243589743589746
+        },
+        "historic_gap": 0.05780952380952381
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.19761904761904764,
+          "AUC": 0.9209621993127147,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.14285714285714285,
+          "added_recall": 0.5,
+          "logloss": 0.1308138473342525
+        },
+        "1": {
+          "AP": 0.19155844155844157,
+          "AUC": 0.9175257731958762,
+          "added_pairs_recorded": 1,
+          "added_precision": 0.14285714285714285,
+          "added_recall": 0.5,
+          "logloss": 0.12920823860455366
+        },
+        "2": {
+          "AP": 0.08675213675213675,
+          "AUC": 0.7903780068728522,
+          "added_pairs_recorded": 0,
+          "added_precision": 0,
+          "added_recall": 0,
+          "logloss": 0.13283736069025223
+        },
+        "gain_0_2": -0.0020235133559997343,
+        "gain_1_2": -0.0036291220856985718,
+        "has_both": true,
+        "novel_pairs_recorded": 2,
+        "positives": 3,
+        "prevalence": 0.03,
+        "rows": 100
+      },
+      "site_index": 25
+    },
+    {
+      "country": "Ecuador",
+      "flow": {
+        "K": 13,
+        "candidates": 76,
+        "gain": {
+          "0": 0.10053125,
+          "1": 0.119703125,
+          "2": 0.144984375,
+          "random": 0.12859855769230769
+        },
+        "historic_gap": 0.3690625
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.18007155176492864,
+          "AUC": 0.7548076923076923,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.23076923076923078,
+          "added_recall": 0.2727272727272727,
+          "logloss": 0.2543694070151443
+        },
+        "1": {
+          "AP": 0.17541049245287058,
+          "AUC": 0.7540485829959513,
+          "added_pairs_recorded": 3,
+          "added_precision": 0.23076923076923078,
+          "added_recall": 0.2727272727272727,
+          "logloss": 0.251468804807711
+        },
+        "2": {
+          "AP": 0.21646266037944242,
+          "AUC": 0.7925101214574899,
+          "added_pairs_recorded": 5,
+          "added_precision": 0.38461538461538464,
+          "added_recall": 0.45454545454545453,
+          "logloss": 0.24483921378952092
+        },
+        "gain_0_2": 0.009530193225623401,
+        "gain_1_2": 0.0066295910181900786,
+        "has_both": true,
+        "novel_pairs_recorded": 11,
+        "positives": 13,
+        "prevalence": 0.07878787878787878,
+        "rows": 165
+      },
+      "site_index": 26
+    },
+    {
+      "country": "Ecuador",
+      "flow": {
+        "K": 26,
+        "candidates": 193,
+        "gain": {
+          "0": 0.03096875,
+          "1": 0.03278977272727273,
+          "2": 0.04066193181818182,
+          "random": 0.07180004370629371
+        },
+        "historic_gap": 0.16925852272727274
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.20193949741898384,
+          "AUC": 0.7937682458016592,
+          "added_pairs_recorded": 8,
+          "added_precision": 0.3076923076923077,
+          "added_recall": 0.4,
+          "logloss": 0.19723747273740633
+        },
+        "1": {
+          "AP": 0.2038431270058458,
+          "AUC": 0.7866578026996559,
+          "added_pairs_recorded": 7,
+          "added_precision": 0.2692307692307692,
+          "added_recall": 0.35,
+          "logloss": 0.1886270573109617
+        },
+        "2": {
+          "AP": 0.18074689605887312,
+          "AUC": 0.7549498511431628,
+          "added_pairs_recorded": 8,
+          "added_precision": 0.3076923076923077,
+          "added_recall": 0.4,
+          "logloss": 0.26549188993645867
+        },
+        "gain_0_2": -0.06825441719905234,
+        "gain_1_2": -0.07686483262549698,
+        "has_both": true,
+        "novel_pairs_recorded": 20,
+        "positives": 29,
+        "prevalence": 0.023731587561374796,
+        "rows": 1222
+      },
+      "site_index": 27
+    },
+    {
+      "country": "Ecuador",
+      "flow": {
+        "K": 21,
+        "candidates": 148,
+        "gain": {
+          "0": 0.009433333333333334,
+          "1": 0.00865,
+          "2": 0.005716666666666667,
+          "random": 0.07141282051282051
+        },
+        "historic_gap": 0.12025833333333333
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.16116337993558927,
+          "AUC": 0.762799815498155,
+          "added_pairs_recorded": 5,
+          "added_precision": 0.23809523809523808,
+          "added_recall": 0.4166666666666667,
+          "logloss": 0.21050261571833362
+        },
+        "1": {
+          "AP": 0.1592569928851872,
+          "AUC": 0.7513837638376384,
+          "added_pairs_recorded": 5,
+          "added_precision": 0.23809523809523808,
+          "added_recall": 0.4166666666666667,
+          "logloss": 0.21237910357598658
+        },
+        "2": {
+          "AP": 0.1105736050366719,
+          "AUC": 0.8385608856088561,
+          "added_pairs_recorded": 6,
+          "added_precision": 0.2857142857142857,
+          "added_recall": 0.5,
+          "logloss": 0.20981718032027802
+        },
+        "gain_0_2": 0.0006854353980556005,
+        "gain_1_2": 0.002561923255708559,
+        "has_both": true,
+        "novel_pairs_recorded": 12,
+        "positives": 16,
+        "prevalence": 0.02867383512544803,
+        "rows": 558
+      },
+      "site_index": 28
+    },
+    {
+      "country": "Ecuador",
+      "flow": {
+        "K": 19,
+        "candidates": 120,
+        "gain": {
+          "0": 0.014917647058823529,
+          "1": 0.014917647058823529,
+          "2": 0.015117647058823529,
+          "random": 0.08507601809954751
+        },
+        "historic_gap": 0.1202
+      },
+      "metrics": {
+        "0": {
+          "AP": 0.23062553541722217,
+          "AUC": 0.9504313205043132,
+          "added_pairs_recorded": 5,
+          "added_precision": 0.2631578947368421,
+          "added_recall": 0.7142857142857143,
+          "logloss": 0.10978872470576259
+        },
+        "1": {
+          "AP": 0.26336483939787114,
+          "AUC": 0.953085600530856,
+          "added_pairs_recorded": 5,
+          "added_precision": 0.2631578947368421,
+          "added_recall": 0.7142857142857143,
+          "logloss": 0.10474464811568414
+        },
+        "2": {
+          "AP": 0.5348004564953961,
+          "AUC": 0.9760451227604512,
+          "added_pairs_recorded": 6,
+          "added_precision": 0.3157894736842105,
+          "added_recall": 0.8571428571428571,
+          "logloss": 0.09931154017284255
+        },
+        "gain_0_2": 0.010477184532920042,
+        "gain_1_2": 0.005433107942841589,
+        "has_both": true,
+        "novel_pairs_recorded": 7,
+        "positives": 11,
+        "prevalence": 0.015804597701149427,
+        "rows": 696
+      },
+      "site_index": 29
+    }
+  ],
+  "source_qa": {
+    "camera_invalid_key_date_effort": 1542,
+    "camera_nonforest_or_unknown_site": 941,
+    "camera_problem_or_unknown": 827,
+    "camera_qualifying_rows": 8619,
+    "camera_rows": 11929,
+    "census_missing_campaign": 1904,
+    "census_nonforest_or_unknown_site": 7421,
+    "census_rows": 61762,
+    "census_unknown_count_or_label": 1947,
+    "interaction_picture_rows": 95824,
+    "picture_not_training_campaign": 31912,
+    "picture_unmatched_or_ambiguous_camera": 4717,
+    "training_legitimate_hummingbird_pictures": 26898,
+    "training_picture_unique_camera": 29555,
+    "training_picture_unknown_bird": 562
+  },
+  "sources": {
+    "Cameras_data_all.txt": {
+      "bytes": 3307610,
+      "md5": "4d3feb34abbce72847c08c8d88e2ccd9",
+      "sha256": "dc26e1640f9ff62ad2359c73f1ce3cf01fff9a4cc6500d734cf414b15b5699b1"
+    },
+    "Interactions_data_all.txt": {
+      "bytes": 22399129,
+      "md5": "473f20337672103bc430044f9cd3dc77",
+      "sha256": "ae80779a9cf1965f3700187d73f75c46e1c30795afee47fcd07fcd880ba28b79"
+    },
+    "Site_metadata_all.txt": {
+      "bytes": 7724,
+      "md5": "5446ebcbc0cffb5c7b68e7ef3dc0bab9",
+      "sha256": "40d4b4371bd85b6b859c8feb3d758195d55123eabc71e5e1108a9d67ce4971c4"
+    },
+    "Transect_data_all.txt": {
+      "bytes": 9874141,
+      "md5": "7a38e7e7b98fea8d2efddaea0a627b43",
+      "sha256": "23b74d85160cab667f2dc70f660db15eec15cfdd88d3659fc90dbe9dd1d09dcf"
+    }
+  },
+  "status": "NOT_SUPPORTED",
+  "summary": {
+    "0": {
+      "AP": 0.2614524519934502,
+      "AUC": 0.7349599241842414,
+      "added_precision": 0.23965068254995658,
+      "added_recall": 0.4638141620284477,
+      "logloss": 0.2785579923850749
+    },
+    "1": {
+      "AP": 0.2640050457772561,
+      "AUC": 0.7333912048950689,
+      "added_precision": 0.24565200880990354,
+      "added_recall": 0.4956168831168831,
+      "logloss": 0.28106452911221713
+    },
+    "2": {
+      "AP": 0.2960746111683477,
+      "AUC": 0.7651099857323831,
+      "added_precision": 0.2824998176858431,
+      "added_recall": 0.5334183673469388,
+      "logloss": 0.2671240741734438
+    },
+    "auc_sites": 28,
+    "countries": 3,
+    "flow_M2_minus_M1": 0.007939868018316289,
+    "flow_M2_minus_baseline": 0.008802652611596573,
+    "flow_M2_minus_random": -0.010532201940567573,
+    "flow_gain": {
+      "0": 0.030789079757973112,
+      "1": 0.031651864351253396,
+      "2": 0.039591732369569685,
+      "random": 0.05012393431013726
+    },
+    "flow_recovery_ratio_of_means": {
+      "0": 0.24592447356546035,
+      "1": 0.252815873002233,
+      "2": 0.31623471753843657,
+      "random": 0.4003595513457368
+    },
+    "gain_0_2": 0.011433918211631129,
+    "gain_0_2_positive_sites": 18,
+    "gain_1_2": 0.01394045493877336,
+    "gain_1_2_positive_sites": 19,
+    "historic_gap": 0.12519729863232848,
+    "positives": 214,
+    "rows": 5315,
+    "sites": 29
+  },
+  "target_outcomes_opened_after_prediction": true,
+  "target_qa": {
+    "heldout_legitimate_pictures": 27140,
+    "heldout_unique_campaign_pairs": 2414
+  },
+  "trait_qa": {
+    "bird_archive_sha256": "cd83411f4ee2298473ce8cd5e2fe9a5c27a70e3913a95dd48e7380ed8c247814",
+    "bird_measured_traits": 360,
+    "bird_missing_or_inferred": 6,
+    "bird_trochilidae_rows": 366,
+    "bird_workbook_sha256": "75075715750790e099e329e655bae8b45e428e3d1bb94388b6bfdbe4e3f7ad66",
+    "country_binomial_traits": 568,
+    "local_plant_traits": 310,
+    "plant_individual_units": 3116,
+    "plant_missing_individual": 1739,
+    "plant_missing_key_or_length": 227,
+    "plant_positive_rows": 4296,
+    "plant_rows": 4523,
+    "plant_sha256": "f7a1740a8f2da09b5fc9ac8ae08fa80f19f08709c5d11fd497325a5a362258f7"
+  },
+  "aggregate_diagnostics": {
+    "all_candidate_rows": 6278,
+    "missing_trait_rows": 963,
+    "bird_site_traits": 162,
+    "plant_site_traits": 469,
+    "inner_rows": 1694,
+    "inner_positives": 137,
+    "total_eligible_novel_site_pairs": 1651,
+    "total_recorded_novel_site_pairs": 162,
+    "total_added_site_pairs": 285,
+    "added_recorded": {
+      "0": 66,
+      "1": 67,
+      "2": 79
+    },
+    "random_expected_site_mean_precision": 0.17167629399684542,
+    "random_expected_site_mean_recall": 0.30799147413107936,
+    "flow_signs": {
+      "M2_minus_0": {
+        "higher": 16,
+        "lower": 5,
+        "equal": 8
+      },
+      "M2_minus_1": {
+        "higher": 17,
+        "lower": 5,
+        "equal": 7
+      },
+      "M2_minus_random": {
+        "higher": 12,
+        "lower": 15,
+        "equal": 2
+      }
+    },
+    "relative_logloss_reduction_M2_vs_M1": 0.04959877001486562,
+    "relative_logloss_reduction_M2_vs_M0": 0.04104681439484612
+  },
+  "provenance": {
+    "run": 49085499263,
+    "job": 150989885782,
+    "commit": "3712dda4108c5c1b3bf6ada34295e8aac645ee12",
+    "artifact_id": 16663938880,
+    "artifact_sha256": "daf6f08d657b82729b8185d9fd08b860f235722d5de4a872a135698f64544512",
+    "artifact_bytes": 11006,
+    "scope": "Actual job stdout, all 29 site summaries, exact pre-outcome prediction digest and source checks. Artifact ZIP not independently replayed. Aggregate diagnostics calculated from saved outputs only; no rerun. Random precision/recall are algebraic expectations for uniformly selecting K from candidate pairs, not a new test."
+  }
+}

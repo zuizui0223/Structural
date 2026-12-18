@@ -1,0 +1,19 @@
+name: Forest beetle Liebhold uploaded checklist island contrast
+on:
+  push:
+    paths:
+      - "analysis/forest_macro_global/beetle_liebhold_island_opportunity.py"
+      - ".github/workflows/forest-beetle-liebhold-island-opportunity.yml"
+permissions:
+  contents: read
+jobs:
+  tests-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python analysis/forest_macro_global/beetle_liebhold_island_opportunity.py --test
+      # Consumed real-data result run 46834942095; no original replay.

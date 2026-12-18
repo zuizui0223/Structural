@@ -1,0 +1,12 @@
+name: Forest beetle Wende multisite emergence source admission
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-beetle-wende-multisite-source-audit.yml"
+permissions:
+  contents: read
+jobs:
+  frozen-receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Official publisher workbook returned HTTP401 in run 47504983389. No repeated access attempt."

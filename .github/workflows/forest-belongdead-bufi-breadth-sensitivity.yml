@@ -1,0 +1,20 @@
+name: Forest BELongDead BU FI breadth code sensitivity
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - ".github/workflows/forest-belongdead-bufi-breadth-sensitivity.yml"
+permissions:
+  contents: read
+jobs:
+  onepass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/belongdead_bufi_breadth_sensitivity.py --test
+      # Empirical run 48476220292 consumed; immutable aggregate receipt committed.

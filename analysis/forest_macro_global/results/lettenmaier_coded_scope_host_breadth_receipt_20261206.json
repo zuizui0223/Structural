@@ -1,0 +1,363 @@
+{
+  "all_published_host_counts_match": true,
+  "analysis_type": "literal_author_code_scope_sensitivity",
+  "code_1_host_count_concordance": {
+    "beech": {
+      "code_1_adults": 8282,
+      "code_1_taxa": 219,
+      "published_adults": 8282,
+      "published_taxa": 219
+    },
+    "fir": {
+      "code_1_adults": 11506,
+      "code_1_taxa": 198,
+      "published_adults": 11506,
+      "published_taxa": 198
+    },
+    "spruce": {
+      "code_1_adults": 15271,
+      "code_1_taxa": 155,
+      "published_adults": 15271,
+      "published_taxa": 155
+    }
+  },
+  "old_scores_recomputed": false,
+  "raw_rows_exported": false,
+  "sap_code_semantics_inferred": false,
+  "scopes": {
+    "0": {
+      "status": "LIMITED_COMPLETE_POSITIVE_HOST_SUPPORT",
+      "support": {
+        "complete_log_keys": 15,
+        "complete_logs_by_host": {
+          "beech": 4,
+          "fir": 11
+        },
+        "complete_plot_labels": 12,
+        "positive_log_keys": 40,
+        "retained_adults": 1015
+      }
+    },
+    "1": {
+      "breadth_partition": {
+        "draws": 128,
+        "log_age_cells_per_host_per_phase": 27,
+        "matched_complete_logs_per_host": 9,
+        "summary": {
+          "delta": {
+            "max": 0.0759107283011331,
+            "mean": -0.026778085235973862,
+            "min": -0.13802748416385668,
+            "negative": 97,
+            "positive": 31
+          },
+          "early_breadth": {
+            "max": 1.5307921074885085,
+            "mean": 1.4827892667981672,
+            "min": 1.4199188252765031,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_only_species": {
+            "max": 79,
+            "mean": 68.0078125,
+            "min": 60,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_species": {
+            "max": 124,
+            "mean": 112.2265625,
+            "min": 102,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_specific_term": {
+            "max": 0.12935530521215835,
+            "mean": 0.06633698319458783,
+            "min": 0.005103756060089698,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_breadth": {
+            "max": 1.5529832074389145,
+            "mean": 1.4560111815621934,
+            "min": 1.3703689046719738,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_only_species": {
+            "max": 45,
+            "mean": 32.890625,
+            "min": 25,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_species": {
+            "max": 89,
+            "mean": 77.109375,
+            "min": 66,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_specific_term": {
+            "max": 0.06926517231557022,
+            "mean": 0.0013874735447550316,
+            "min": -0.053192003303039026,
+            "negative": 65,
+            "positive": 63
+          },
+          "shared_decrease": {
+            "max": 31,
+            "mean": 24.328125,
+            "min": 18,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_early_breadth": {
+            "max": 1.609144058600213,
+            "mean": 1.5491262499927552,
+            "min": 1.4748291950040877,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_increase": {
+            "max": 21,
+            "mean": 14.3984375,
+            "min": 9,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_late_breadth": {
+            "max": 1.5328404052088263,
+            "mean": 1.4546237080174385,
+            "min": 1.3845551249836625,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_species": {
+            "max": 52,
+            "mean": 44.21875,
+            "min": 38,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_tie": {
+            "max": 10,
+            "mean": 5.4921875,
+            "min": 1,
+            "negative": 0,
+            "positive": 128
+          },
+          "turnover_term": {
+            "max": 0.1571242610991631,
+            "mean": 0.06772445673934285,
+            "min": -0.026570485147687332,
+            "negative": 3,
+            "positive": 125
+          },
+          "within_shared": {
+            "max": -0.0005039429616036095,
+            "mean": -0.09450254197531673,
+            "min": -0.1923067359247279,
+            "negative": 128,
+            "positive": 0
+          }
+        }
+      },
+      "status": "DESCRIPTIVE_CODED_SCOPE_COMPLETE",
+      "support": {
+        "complete_log_keys": 46,
+        "complete_logs_by_host": {
+          "beech": 18,
+          "fir": 19,
+          "spruce": 9
+        },
+        "complete_plot_labels": 37,
+        "positive_log_keys": 52,
+        "retained_adults": 28673
+      }
+    },
+    "all": {
+      "breadth_partition": {
+        "draws": 128,
+        "log_age_cells_per_host_per_phase": 27,
+        "matched_complete_logs_per_host": 9,
+        "summary": {
+          "delta": {
+            "max": 0.09308970836406316,
+            "mean": -0.011171779118147299,
+            "min": -0.10839169940335158,
+            "negative": 79,
+            "positive": 49
+          },
+          "early_breadth": {
+            "max": 1.5330880493493522,
+            "mean": 1.484456831008745,
+            "min": 1.4308903534185624,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_only_species": {
+            "max": 117,
+            "mean": 101.1640625,
+            "min": 88,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_species": {
+            "max": 172,
+            "mean": 157.34375,
+            "min": 144,
+            "negative": 0,
+            "positive": 128
+          },
+          "early_specific_term": {
+            "max": 0.11634754097988971,
+            "mean": 0.058143803880637585,
+            "min": 0.010354082170099617,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_breadth": {
+            "max": 1.5466991534735823,
+            "mean": 1.4732850518905976,
+            "min": 1.398776996762017,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_only_species": {
+            "max": 65,
+            "mean": 46.46875,
+            "min": 36,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_species": {
+            "max": 120,
+            "mean": 102.6484375,
+            "min": 88,
+            "negative": 0,
+            "positive": 128
+          },
+          "late_specific_term": {
+            "max": 0.06321157118624099,
+            "mean": 0.0023461228864454053,
+            "min": -0.079279898990747,
+            "negative": 57,
+            "positive": 71
+          },
+          "shared_decrease": {
+            "max": 36,
+            "mean": 29.0390625,
+            "min": 22,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_early_breadth": {
+            "max": 1.5957265881047018,
+            "mean": 1.5426006348893824,
+            "min": 1.4782838732570311,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_increase": {
+            "max": 29,
+            "mean": 20.2109375,
+            "min": 14,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_late_breadth": {
+            "max": 1.5485580286916916,
+            "mean": 1.4709389290041521,
+            "min": 1.3781076700458488,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_species": {
+            "max": 68,
+            "mean": 56.1796875,
+            "min": 47,
+            "negative": 0,
+            "positive": 128
+          },
+          "shared_tie": {
+            "max": 14,
+            "mean": 6.9296875,
+            "min": 1,
+            "negative": 0,
+            "positive": 128
+          },
+          "turnover_term": {
+            "max": 0.16289365366547576,
+            "mean": 0.060489926767082994,
+            "min": -0.03802551712219443,
+            "negative": 6,
+            "positive": 122
+          },
+          "within_shared": {
+            "max": 0.036999315734048466,
+            "mean": -0.07166170588523028,
+            "min": -0.16864322334334192,
+            "negative": 123,
+            "positive": 5
+          }
+        }
+      },
+      "status": "DESCRIPTIVE_CODED_SCOPE_COMPLETE",
+      "support": {
+        "complete_log_keys": 46,
+        "complete_logs_by_host": {
+          "beech": 18,
+          "fir": 19,
+          "spruce": 9
+        },
+        "complete_plot_labels": 37,
+        "positive_log_keys": 52,
+        "retained_adults": 30844
+      }
+    }
+  },
+  "source_grain": {
+    "candidate_plot_log_keys_observed_multiple_years": 52,
+    "distinct_author_plot_log_nested_identity_candidates": 52,
+    "distinct_author_plot_log_year_context_candidates": 522,
+    "distinct_plot_token_labels_not_independent_study_regions": 42,
+    "distinct_raw_log_tokens_not_nested": 41,
+    "distinct_tree_label_count": 3,
+    "max_distinct_years_for_original_plot_log": 11,
+    "numeric_year_label_distribution": {
+      "2013": 1644,
+      "2014": 2202,
+      "2015": 403,
+      "2016": 719,
+      "2017": 423,
+      "2018": 380,
+      "2019": 401,
+      "2021": 446,
+      "2022": 467,
+      "2023": 288,
+      "2024": 365
+    },
+    "original_long_table_source_rows": 7738,
+    "original_plot_log_tree_assignment_conflict_count": 0,
+    "original_plot_log_year_tree_assignment_conflict_count": 0,
+    "original_source_long_rows_per_context_ratio": 14.824,
+    "original_source_metadata_log_IDs_and_tree_labels_NOT_EXPORTED": true,
+    "original_source_taxon_and_capture_values_NOT_ACCESSED_OR_SCORED": true,
+    "original_source_year_label_count": 11,
+    "original_tree_type_counts_UNLABELED_largest_first": [
+      3241,
+      3025,
+      1472
+    ],
+    "other_nonnumeric_year_source_records": 0,
+    "rows_with_complete_author_plot_log_year_tree_metadata": 7738,
+    "source_metadata_fields_exact_columns_3_4_5_7_verified": true,
+    "source_missing_metadata_row_counts": {}
+  },
+  "status": "CODED_SCOPE_DIAGNOSTIC_COMPLETE",
+  "strict_previous_scope_stop_preserved": true,
+  "wide_matrix_opened": false
+}

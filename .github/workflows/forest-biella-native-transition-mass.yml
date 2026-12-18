@@ -1,0 +1,25 @@
+name: Forest Biella native transition mass
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - '.github/workflows/forest-biella-native-transition-mass.yml'
+permissions:
+  contents: read
+jobs:
+  fixed-accounting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/biella_native_transition_mass.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biella-native-transition-mass
+          path: biella_native_transition_mass_receipt.json

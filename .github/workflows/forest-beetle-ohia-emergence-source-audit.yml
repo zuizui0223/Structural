@@ -1,0 +1,23 @@
+name: Forest beetle actual ohia emergence source audit
+on:
+  push:
+    paths:
+      - "analysis/forest_macro_global/beetle_ohia_emergence_source_audit.py"
+      - ".github/workflows/forest-beetle-ohia-emergence-source-audit.yml"
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/beetle_ohia_emergence_source_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ohia-emergence-source-audit
+          path: ohia_emergence_source_receipt.json

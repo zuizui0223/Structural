@@ -1,0 +1,27 @@
+name: Forest Dunlap environmental persistence source
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - '.github/workflows/forest-dunlap-persistence-source.yml'
+permissions:
+  contents: read
+jobs:
+  source-only-empty-sheet-repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openpyxl==3.1.5
+      - run: python analysis/forest_macro_global/dunlap_persistence_source.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dunlap-persistence-source
+          path: dunlap_persistence_source_receipt.json
+          if-no-files-found: error

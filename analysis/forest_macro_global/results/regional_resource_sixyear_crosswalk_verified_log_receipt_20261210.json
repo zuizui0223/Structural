@@ -1,0 +1,138 @@
+{
+  "analysis": "earlier overlapping six-year census crosswalk",
+  "author_effort_definition_lines": [
+    "Values: The cell value indicates the abundance (corrected by the sampling effort of that year) of each species, at each site on a given year."
+  ],
+  "cross_release": {
+    "plant": {
+      "common_cells": 6696,
+      "common_site_years": 72,
+      "common_species": 93,
+      "exact_matches": 5690,
+      "later_only_labels": 18,
+      "max_abs_rounding_difference": 1847,
+      "old_only_labels": 30,
+      "old_positive_later_zero": 28,
+      "old_zero_later_positive": 43,
+      "rounded_old_matches": 5865
+    },
+    "visitor": {
+      "common_cells": 11736,
+      "common_site_years": 72,
+      "common_species": 163,
+      "exact_matches": 10488,
+      "later_only_labels": 137,
+      "max_abs_rounding_difference": 19,
+      "old_only_labels": 4,
+      "old_positive_later_zero": 49,
+      "old_zero_later_positive": 46,
+      "rounded_old_matches": 11374
+    }
+  },
+  "earlier_link_headers": {
+    "Interactions.csv": "Site_ID,Pollinator_gen_sp,Plant_gen_sp,0",
+    "InteractionsW_new.csv": "Site_ID,Pollinator_gen_sp,Plant_gen_sp,0"
+  },
+  "earlier_link_member_sha": {
+    "Interactions.csv": "6ac526aaa25208dc49bdf5a209b4675ba8d4e4b28c8fca5f3b1d97d10b440327",
+    "InteractionsW_new.csv": "526a9493bd83104644a1443e2b187b52c49e42df8cf42f228d17e1886431b5ce"
+  },
+  "earlier_matrices": {
+    "plant": {
+      "column_levels": [
+        "Site_ID",
+        "Year"
+      ],
+      "noninteger_cells": 1096,
+      "positive_cells": 1164,
+      "sha256": "6e653a67dc765622c26facbe33ab6053d557e363e643d8f42584203987dfc022",
+      "shape": [
+        123,
+        72
+      ],
+      "sites": 12,
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "zero_cells": 7692
+    },
+    "visitor": {
+      "column_levels": [
+        "Site_ID",
+        "Year"
+      ],
+      "noninteger_cells": 1266,
+      "positive_cells": 1280,
+      "sha256": "613d05a5d74d3e8be49e497cb3fd19cb26b67927ff2373c12def2e6203ea5173",
+      "shape": [
+        167,
+        72
+      ],
+      "sites": 12,
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "zero_cells": 10744
+    }
+  },
+  "later_link_rows_2015_20": {
+    "plant": {
+      "measured_zero": 312,
+      "missing": 323,
+      "positive": 1473,
+      "rows": 2108
+    },
+    "visitor": {
+      "measured_zero": 52,
+      "missing": 257,
+      "positive": 1799,
+      "rows": 2108
+    }
+  },
+  "model_fits": 0,
+  "permanent_reference": {
+    "plant": {
+      "both_zero": 50,
+      "exact_matches": 50,
+      "matched": 383,
+      "max_abs_difference": 1847.8571428571377,
+      "missing": 57,
+      "old_positive_reference_zero": 5,
+      "old_zero_reference_positive": 21
+    },
+    "visitor": {
+      "both_zero": 0,
+      "exact_matches": 0,
+      "matched": 615,
+      "max_abs_difference": 18.75416666666667,
+      "missing": 62,
+      "old_positive_reference_zero": 0,
+      "old_zero_reference_positive": 24
+    }
+  },
+  "prior_strict_stop_preserved": true,
+  "status": "CROSS_RELEASE_SOURCE_QA_COMPLETE",
+  "provenance": {
+    "run": 48493869083,
+    "job": 148971184947,
+    "commit": "1c6227c3c2f74c991d0529b3003f7bb74c23d4ae",
+    "artifacts": [
+      {
+        "id": 16375414879,
+        "digest": "sha256:954753885ae5331279f4c01d613dd2ca547de69642a2f9105bcd5196af6746f5",
+        "size": 1255
+      }
+    ],
+    "scope": "Actual aggregate log; archive not independently replayed."
+  }
+}

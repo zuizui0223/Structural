@@ -1,0 +1,194 @@
+{
+  "analysis": "Baek nominal-reward attempt delay and conditional ordering",
+  "fresh_confirmation": false,
+  "key_sheet": [
+    [
+      "Column headers",
+      "Descriptions"
+    ],
+    [
+      "Date",
+      "Date of the assay"
+    ],
+    [
+      "Time",
+      "Time of the assay"
+    ],
+    [
+      "Colony",
+      "ID of the bee colony"
+    ],
+    [
+      "Bee",
+      "Number tag ID of each bee"
+    ],
+    [
+      "Observer",
+      "Observer initials and names (e.g., MB: Minjung Baek; JG: Jonathan Garcia)"
+    ],
+    [
+      "Flowers",
+      "Type of flowers used in each phase (e.g., BL->BR,DL means Blue legitimate flowers in the training phase and then Blue robbing and Dark blue legitimate flowers in the test phase)"
+    ],
+    [
+      "Location",
+      "Type of flower located in the uppermost left position of the test array"
+    ],
+    [
+      "Tot_BL",
+      "Total attempts on blue legitimate flowers"
+    ],
+    [
+      "Tot_BR",
+      "Total attempts on blue robbing flowers"
+    ],
+    [
+      "Tot_YL",
+      "Total attempts on yellow legitimate flowers"
+    ],
+    [
+      "Tot_YR",
+      "Total attempts on yellow robbing flowers"
+    ],
+    [
+      "Tot_DL",
+      "Total attempts on dark blue legitimate flowers"
+    ],
+    [
+      "Tot_DR",
+      "Total attempts on dark blue robbing flowers"
+    ],
+    [
+      "Tot_Attempts",
+      "Total attempts made on flowers, noting that bees may attempt more than once during a single visit."
+    ],
+    [
+      "Tot_Visits",
+      "Total number of visits to flowers"
+    ],
+    [
+      "Notes",
+      "Additional notes"
+    ],
+    [
+      "Visits ->",
+      "Indicates that recording of behaviors for each visit to the flowers starts after this column"
+    ],
+    [
+      "Number columns (1~130)",
+      "Type of attempt for each visit to the flowers, listed sequentially"
+    ],
+    [
+      "FLOWER TYPES + BEHAVIOR TYPES"
+    ],
+    [
+      "BL",
+      "Blue legitimate"
+    ],
+    [
+      "BR",
+      "Blue robbing"
+    ],
+    [
+      "YL",
+      "Yellow legitimate"
+    ],
+    [
+      "YR",
+      "Yellow robbing"
+    ],
+    [
+      "DL",
+      "Dark blue legitimate"
+    ],
+    [
+      "DR",
+      "Dark blue robbing"
+    ],
+    [
+      "BEE COLOR LABELS"
+    ],
+    [
+      "Y",
+      "Yellow"
+    ],
+    [
+      "R",
+      "Red"
+    ],
+    [
+      "W",
+      "White"
+    ],
+    [
+      "G",
+      "Green"
+    ],
+    [
+      "O",
+      "Orange"
+    ],
+    [
+      "B",
+      "Blue"
+    ],
+    [
+      "C",
+      "Cyan (light blue)"
+    ]
+  ],
+  "model_fits": 0,
+  "reason": "ValueError: frozen source grain or attempt-count reconciliation failed",
+  "source_profile": {
+    "bees": 68,
+    "code_total_mismatch_bees": 3,
+    "colonies": 5,
+    "mismatch_detail": [
+      {
+        "code_mismatches": 1,
+        "declared_attempts": 30,
+        "observed_attempts": 30
+      },
+      {
+        "code_mismatches": 1,
+        "declared_attempts": 74,
+        "observed_attempts": 74
+      },
+      {
+        "code_mismatches": 1,
+        "declared_attempts": 72,
+        "observed_attempts": 72
+      }
+    ],
+    "totals": {
+      "attempts": 3884,
+      "declared_visits": 3732,
+      "nominal_reward": 2164,
+      "visit_cells": 3732
+    },
+    "treatments": {
+      "legitimate/darkblue": 18,
+      "legitimate/yellow": 18,
+      "rob/darkblue": 16,
+      "rob/yellow": 16
+    },
+    "unknown_token_counts": {
+      "BL ": 1,
+      "DL ": 1
+    },
+    "visit_count_relation": {
+      "equals_attempts": 35,
+      "equals_nominal_reward_attempts": 0,
+      "equals_nonempty_cells": 68
+    }
+  },
+  "status": "SOURCE_OR_ACCOUNTING_STOP",
+  "provenance": {
+    "run": 48648931564,
+    "job": 149518692170,
+    "commit": "8cb946ba345209496bc1be16d313806167007969",
+    "artifact_id": 16455308872,
+    "artifact_sha256": "4b2224a53365f8c941dca58eac968562ead6c75110b0de57b33d62e39a7552c9",
+    "scope": "Actual aggregate log; no scores emitted; archive not independently replayed."
+  }
+}

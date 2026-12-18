@@ -1,0 +1,12 @@
+name: Forest beetle accepted taxonomy and regional checklist overlap
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-beetle-taxonomy-regional-overlap.yml"
+permissions:
+  contents: read
+jobs:
+  frozen-source-receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Source admission consumed. No original source replay. See documented receipt."

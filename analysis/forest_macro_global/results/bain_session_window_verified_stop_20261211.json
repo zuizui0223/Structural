@@ -1,0 +1,38 @@
+{
+  "analysis": "mechanical source session-window diagnosis followed by fixed paired accounting",
+  "model_fits": 0,
+  "prior_stops_preserved": true,
+  "reason": "ValueError: documented observation-window support unresolved",
+  "session_diagnosis": {
+    "date_count_distribution": {
+      "3": 8,
+      "4": 41,
+      "5": 11
+    },
+    "date_window_distribution": {
+      "4": 6,
+      "5": 10,
+      "6": 41,
+      "7": 3
+    },
+    "date_window_keys": 341,
+    "multi_clock_labels_in_same_date_window": 0,
+    "raw_distribution": {
+      "5": 5,
+      "6": 49,
+      "7": 6
+    },
+    "raw_keys": 361,
+    "uninterpretable_distinct_clock_labels": 4,
+    "uninterpretable_rows": 149
+  },
+  "status": "SOURCE_OR_ACCOUNTING_STOP",
+  "provenance": {
+    "run": 48578754043,
+    "job": 149266336894,
+    "commit": "e9206a37545e28ca193de8a4193a3efbabf44c4b",
+    "artifact_id": 16420866149,
+    "artifact_sha256": "b8314eeb5dde3cdb073e93761809e5b8343ee2db6d016527e9f09dc5397b617b",
+    "scope": "Actual aggregate job log; archive not independently replayed."
+  }
+}

@@ -1,0 +1,2 @@
+# Traylor source diagnostic: returned record identity (2026-12-04)
+Run 47306531194 job 144950856655 completed source-only, synthetic test passed, status SOURCE_OR_SCHEMA_STOP (record identity mismatch before files opened). No new host score. Original author citation DOI 10.5281/zenodo.19206036. Add only returned record ID, concept record, DOI/title/creators/related identifiers and file metadata to receipt, leave original identity gate unchanged. Determine whether versioned record, title mismatch, or wrong record before approving any source. No retry of earlier scores.

@@ -1,0 +1,25 @@
+name: Regional resource six-year conditional
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - '.github/workflows/regional-resource-sixyear-conditional.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frozen-contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==1.26.4 pandas==1.5.3 scikit-learn==1.5.2
+      - run: python analysis/forest_macro_global/regional_resource_sixyear_conditional.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional-resource-sixyear-conditional-receipt
+          path: regional_resource_sixyear_conditional_receipt.json

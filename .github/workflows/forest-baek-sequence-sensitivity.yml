@@ -1,0 +1,23 @@
+name: Forest Baek sequence sensitivity
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - '.github/workflows/forest-baek-sequence-sensitivity.yml'
+permissions:
+  contents: read
+jobs:
+  fixed-accounting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openpyxl==3.1.5
+      - run: PYTHONPATH=analysis/forest_macro_global python -c 'from baek_attempt_delay_sequence_sensitivity import tests; tests()'
+      # Empirical run 48649274500 consumed; aggregate receipt immutable.

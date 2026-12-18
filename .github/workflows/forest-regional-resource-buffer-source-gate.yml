@@ -1,0 +1,26 @@
+name: Forest regional resource buffering source admission
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - ".github/workflows/forest-regional-resource-buffer-source-gate.yml"
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/regional_resource_buffer_source_gate.py --test
+      - name: One archive admission
+        run: python analysis/forest_macro_global/regional_resource_buffer_source_gate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional-resource-buffer-source-gate
+          path: regional_resource_source_gate_receipt.json
+          if-no-files-found: error

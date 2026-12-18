@@ -1,0 +1,23 @@
+name: Forest Lettenmaier standalone long-table host breadth admission
+on:
+  push:
+    paths:
+      - "analysis/forest_macro_global/lettenmaier_long_host_breadth_admission.py"
+      - ".github/workflows/forest-lettenmaier-long-host-breadth-admission.yml"
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python analysis/forest_macro_global/lettenmaier_long_host_breadth_admission.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lettenmaier-long-host-breadth-admission
+          path: lettenmaier_long_host_breadth_admission.json

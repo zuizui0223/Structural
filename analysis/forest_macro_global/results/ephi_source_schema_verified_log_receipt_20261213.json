@@ -1,0 +1,772 @@
+{
+  "analysis": "EPHI v4 source-only intake",
+  "files": {
+    "Interactions_data_all.txt": {
+      "bytes": 22399129,
+      "delimiter": ",",
+      "header": [
+        "waypoint",
+        "site",
+        "date",
+        "time",
+        "bird_scientificName",
+        "bird_usageKey",
+        "bird_species",
+        "bird_genus",
+        "bird_family",
+        "bird_order",
+        "bird_sex",
+        "interaction",
+        "feeding_activity",
+        "nectar_robbing",
+        "folder",
+        "filename",
+        "country"
+      ],
+      "header_encoding": "utf-8-sig",
+      "md5": "473f20337672103bc430044f9cd3dc77",
+      "sha256": "ae80779a9cf1965f3700187d73f75c46e1c30795afee47fcd07fcd880ba28b79",
+      "status": "VERIFIED"
+    },
+    "Metadata.xlsx": {
+      "bytes": 21795,
+      "md5": "4d2d67e0d202ab3a7c9993c0aa58fa5c",
+      "metadata_sheets": [
+        {
+          "rows": [
+            [
+              "Variable identity",
+              "Variable definition",
+              "Unit/Levels of measurement"
+            ],
+            [
+              "waypoint",
+              "Unique camera ID",
+              "Character"
+            ],
+            [
+              "site",
+              "Site name, additional information are on file Site.txt",
+              "Character"
+            ],
+            [
+              "plant_scientificName",
+              "Full plant species scientific name according to the GBIF backbone taxonomy, with authorship and date information",
+              "Character"
+            ],
+            [
+              "plant_usageKey",
+              "The GBIF taxonKey at the lowest taxonomic level, which is a unique identifier assigned by GBIF to a taxon in its backbone taxonomy.",
+              "Numeric"
+            ],
+            [
+              "plant_species",
+              "Latin name of the plant species according to the GBIF taxonomy. If plant was not identified at species level, an ID of the unknown species is written, such as “Bromelia sp1”",
+              "Character"
+            ],
+            [
+              "plant_genus",
+              "Plant taxonomy according to the GBIF backbone taxonomy",
+              "Character"
+            ],
+            [
+              "plant_family",
+              null,
+              "Character"
+            ],
+            [
+              "plant_order",
+              null,
+              "Character"
+            ],
+            [
+              "start_date",
+              "Date when the camera started recording",
+              "YYYY-MM-DD"
+            ],
+            [
+              "end_date",
+              "Date when the camera finished recording",
+              "YYYY-MM-DD"
+            ],
+            [
+              "start_time",
+              "Time of day when the camera started recording",
+              "HH:MM:SS"
+            ],
+            [
+              "end_time",
+              "Time of day when the camera finished recording",
+              "HH:MM:SS"
+            ],
+            [
+              "duration_sampling_hours",
+              "Total hours of sampling, calculated as the time difference between start and end time. This time duration only considers daylight hours, as the cameras were programmed to turn on at dawn and off at dusk",
+              "hours"
+            ],
+            [
+              "duration_from_pics",
+              "Approximate total hours of sampling obtained from the time difference between the first and last interaction pictures, considering the hours of daylight. This field can be useful if the information from duration_sampling_hours is missing",
+              "hours"
+            ],
+            [
+              "longitude_waypoint",
+              "Longitude of the waypoint associated to the camera",
+              "WGS 84, EPSG:4326"
+            ],
+            [
+              "latitude_waypoint",
+              "Latitude of the waypoint associated to the camera",
+              "WGS 84, EPSG:4326"
+            ],
+            [
+              "elevation_waypoint",
+              "Elevation of the waypoint associated to the camera",
+              "m above sea level"
+            ],
+            [
+              "time_waypoint",
+              "The date and time when the waypoint was recorded in the GPS",
+              "YYYY-MM-DD HH:MM:SS"
+            ],
+            [
+              "camera_height_cm",
+              "Height above the ground where the camera was positioned",
+              "meters"
+            ],
+            [
+              "camera_flowers_count",
+              "Number of open flowers in the frame. Not available for data from Ecuador",
+              "count"
+            ],
+            [
+              "camera_problem",
+              "Categorical classes indicating whether there was a problem with the camera",
+              "Levels: \"no\" - no problem with the camera; \"yes\" - there was a problem with the camera, \"maybe\"- not clear whether the camera recorded as expected, and \"flower_problem\" - the flower was covered by a leaf or flowers closed or felt during the sampling. NA if it was not specified."
+            ],
+            [
+              "campaignID",
+              "Unique identifier for each sampling campaign at a site, assigned based on camera deployments (a new consecutive ID is created when deployments are >8 days apart).",
+              "Character (site name + sequential number)"
+            ]
+          ],
+          "sheet": "Camera"
+        },
+        {
+          "rows": [
+            [
+              "Variable identity",
+              "Variable definition",
+              "Unit/Levels of measurement"
+            ],
+            [
+              "waypoint",
+              "Unique camera ID",
+              "Character"
+            ],
+            [
+              "site",
+              "Site name, additional information are on file Site.txt",
+              "Character"
+            ],
+            [
+              "date",
+              "Date of the picture",
+              "YYYY-MM-DD"
+            ],
+            [
+              "time",
+              "Time when the picture was recorded",
+              "HH:MM:SS"
+            ],
+            [
+              "bird_scientificName",
+              "Full bird species scientific name according to the GBIF backbone taxonomy, with authorship and date information",
+              "Character"
+            ],
+            [
+              "bird_usageKey",
+              "The GBIF taxonKey at the lowest taxonomic level, which is a unique identifier assigned by GBIF to a taxon in its backbone taxonomy.",
+              "Numeric"
+            ],
+            [
+              "bird_species",
+              "Latin name of the bird species detected according to GBIF taxonomy. Can be NA if species was not identified",
+              "Character"
+            ],
+            [
+              "bird_genus",
+              "Bird taxonomy according to the GBIF",
+              "Character"
+            ],
+            [
+              "bird_family",
+              null,
+              "Character"
+            ],
+            [
+              "bird_order",
+              null,
+              "Character"
+            ],
+            [
+              "bird_sex",
+              "The sex of the bird if specified",
+              "“male”, “female”, or NA if it was not specified."
+            ],
+            [
+              "interaction",
+              "Whether the bird was recorded interacting with the flower or not ",
+              "\"yes\" for pictures where the bird was seen engaging with the flower; \"no\" for when the bird in the picture was not engaging with the flower; NA if it was not specified."
+            ],
+            [
+              "feeding_activity",
+              "The way the bird interacted with the flower if specified",
+              "“hoverflying” for bird interacting with flowers while flying; “perching” for bird interacting with flowers while perched; \"perching,hoverflying\" for a combination of both; “no_feeding” if the bill of the bird was not touching the flower, or NA if it was not specified."
+            ],
+            [
+              "nectar_robbing",
+              "The foraging behavior of the bird in terms of legitimate feeding, where the reproductive parts of the plant touched the bird, or nectar robbing where the bird pierced a hole in the flower base or used an existing hole to extract nectar",
+              "“yes” indicates nectar robbing, where the bird used a hole at the base of the flower to extract nectar; “no” indicates a legitimate interaction; “maybe” indicates possible nectar robbing that could not be conclusively determined from the picture; “thief” indicates nectar robbing without the use of a hole (e.g., feeding from nectaries of Marcgraviastrum gigantophyllum); “not_interacting” applies wh"
+            ]
+          ],
+          "sheet": "Interaction"
+        },
+        {
+          "rows": [
+            [
+              "Variable identity",
+              "Variable definition",
+              "Unit/Levels of measurement"
+            ],
+            [
+              "site",
+              "Site name, additional information are on file Site.txt",
+              "Character"
+            ],
+            [
+              "midpoint_longitude",
+              "Longitude at the midpoint of the transect",
+              "WGS 84, EPSG:4326"
+            ],
+            [
+              "midpoint_latitude",
+              "Latitude at the midpoint of the transect",
+              "WGS 84, EPSG:4326"
+            ],
+            [
+              "extremity1_longitude",
+              "Longitude at one end of the transect",
+              "WGS 84, EPSG:4326"
+            ],
+            [
+              "extremity1_latitude",
+              "Latitude at one end of the transect",
+              "WGS 84, EPSG:4326"
+            ],
+            [
+              "extremity2_longitude",
+              "Longitude at the other end of the transect",
+              "WGS 84, EPSG:4326"
+            ],
+            [
+              "extremity2_latitude",
+              "Latitude at the other end of the transect",
+              "WGS 84, EPSG:4326"
+            ],
+            [
+              "min_transect_elev",
+              "Minimum elevation above sea level recorded along the transect. Calculated using the GPS track and the elevation raster at resolution 9.6 x 9.6 m from Terrain Tiles (accessed on 20 of June 2024 from https://registry.opendata.aws/terrain-tiles)",
+              "Meters above sea level"
+            ],
+            [
+              "max_transect_elev",
+              "Maximum elevation above sea level recorded along the transect. Calculated using the GPS track and the elevation raster at resolution 9.6 x 9.6 m from Terrain Tiles (accessed on 20 of June 2024 from https://registry.opendata.aws/terrain-tiles)",
+              "Meters above sea level"
+            ],
+            [
+              "country",
+              "Country where the site is located",
+              "Brazil; Costa Rica; Ecuador"
+            ],
+            [
+              "size_of_reserve_ha",
+              "Size of the reserve where the site is located",
+              "Hectares (ha)"
+            ],
+            [
+              "habitat",
+              "Type of habitat",
+              "Forest; Deforested"
+            ],
+            [
+              "description_of_forest",
+              "Type of forest",
+              "In Brazil: Old growth secondary; Intermediate/Old growth secondary; Intermediate. In Costa Rica: Old growth secondary; Secondary. In Ecuador: Primary; Cattle farm; Mixed primary and secondary; Old growth secondary."
+            ]
+          ],
+          "sheet": "Site"
+        },
+        {
+          "rows": [
+            [
+              "Variable identity",
+              "Variable definition",
+              "Unit/Levels of measurement"
+            ],
+            [
+              "date",
+              "Date of the flower census",
+              "YYYY-MM-DD"
+            ],
+            [
+              "site",
+              "Site name, additional information are on file Site.txt",
+              "Character"
+            ],
+            [
+              "flower_height",
+              "The height of each flower from the ground",
+              "Meters"
+            ],
+            [
+              "count_method",
+              "Method for counting flowers",
+              "“DC” stands for Direct Count; “ES” stands for Estimation. NA means missing information"
+            ],
+            [
+              "flowerAbundance",
+              "Total number of flowers for each plant",
+              "Number of open flowers counted on a given plant, though in some cases plants were in clumps and it was not possible to distinguish individual plants."
+            ],
+            [
+              "plant_scientificName",
+              "Full plant species scientific name according to the GBIF backbone taxonomy, with authorship and date information",
+              "Character"
+            ],
+            [
+              "plant_usageKey",
+              "The GBIF taxonKey at the lowest taxonomic level, which is a unique identifier assigned by GBIF to a taxon in its backbone taxonomy.",
+              "Numeric"
+            ],
+            [
+              "plant_species",
+              "Latin name of the plant species according to the GBIF taxonomy. If plant was not identified at species level, an ID of the unknown species is written, such as “Bromelia sp1”",
+              "Character"
+            ],
+            [
+              "plant_genus",
+              "Plant taxonomy according to GBIF",
+              "Character"
+            ],
+            [
+              "plant_family",
+              null,
+              "Character"
+            ],
+            [
+              "plant_order",
+              null,
+              "Character"
+            ],
+            [
+              "campaignID",
+              "Identifier linking flower census records to camera campaigns; censuses within ±5 days of a campaign interval receive the corresponding campaignID.",
+              "Character (site name + sequential number)"
+            ]
+          ],
+          "sheet": "Transect"
+        },
+        {
+          "rows": [
+            [
+              "Column name",
+              "Description",
+              "Unit/Levels"
+            ],
+            [
+              "plant_scientificName",
+              "Full plant species scientific name according to the GBIF backbone taxonomy, with authorship and date information",
+              "Character"
+            ],
+            [
+              "plant_usageKey",
+              "The GBIF taxonKey at the lowest taxonomic level, which is a unique identifier assigned by GBIF to a taxon in its backbone taxonomy.",
+              "Numeric"
+            ],
+            [
+              "plant_species",
+              "Latin name of the plant species according to the GBIF taxonomy. If plant was not identified at species level, an ID of the unknown species was written, such as “Bromelia sp1”",
+              "Character"
+            ],
+            [
+              "plant_genus",
+              "Plant taxonomy according to the GBIF backbone taxonomy",
+              "Character"
+            ],
+            [
+              "plant_family",
+              null,
+              "Character"
+            ],
+            [
+              "plant_order",
+              null,
+              "Character"
+            ],
+            [
+              "taxonomic_level",
+              "Level of taxonomy associated with identification",
+              "Character"
+            ],
+            [
+              "floralSymmetry",
+              "Corolla symmetry and whether it can be divided into two or more identical or mirror-image parts",
+              "Actinomorphic; Asymmetric; Zygomorphic"
+            ],
+            [
+              "flower_type",
+              "Type of flower",
+              "Bilabiate; Campanulate; Funnelform; Hypocrateriform; Ligulate; Tubular"
+            ],
+            [
+              "flowerShape",
+              "Functional characterization of the flower or inflorescence shape",
+              "Bell; Brush; Dish; Flag; Gullet; Spurred; Tube "
+            ],
+            [
+              "anther_position",
+              "Orientation of the stamens with respect to the flower main axis",
+              "Dorsal; Radial; Semiradial; Ventral"
+            ],
+            [
+              "flower_position",
+              "Emergence of the flower on the stem",
+              "Axillar; Caulinar; Terminal"
+            ],
+            [
+              "petals_fusion",
+              "Petals fused or not fused",
+              "Dialipetalous; Gamopetalous"
+            ],
+            [
+              "antherDehiscenceType",
+              "Physical mechanism of anther dehiscence and release of pollen grains",
+              "Longitudinal; Pore; Transverse; Rimose; Valvate"
+            ],
+            [
+              "coloredFlowerStructure",
+              "Organ involved in attracting the pollinator (corolla, bracts, leaves) was determined through the color palette",
+              "Bract; Flower; Leaf; Flower, bract; Flower, leaf; Flower, leaf, bract"
+            ],
+            [
+              "tube_length",
+              "Length of the floral tube corresponds to the distance, in a straight line, from the base of the corolla to the corolla opening, without taking into account curvatures or protuberances",
+              "cm"
+            ],
+            [
+              "stamen_length",
+              "Measurement of the length of the stamen from the base of the calyx or hypanthium to the apical part without including the thecae, regardless of whether or not it arises from the base of the corolla or calyx.",
+              "cm"
+            ],
+            [
+              "styleLengthInMillimiters",
+              "Length of style from base to the tip of the style",
+              "mm"
+            ],
+            [
+              "corolla_opening_lateral",
+              "Width of the corolla in its lateral plane, at the opening of the floral tube, in species with zygomorphic flowers.",
+              "cm; or text “open_flower” for flowers with no tubular-like opening"
+            ],
+            [
+              "corolla_opening_dorsal",
+              "Width of the corolla in its dorsal plane, at the opening of the floral tube",
+              "cm; or text “open_flower” for flowers with no tubular-like opening"
+            ],
+            [
+              "corolla_curvature_central",
+              "Corolla curvature measured at the center of the flower as k=1/R. Curvature k of the fitted circumference, measured as 1 divided by the radius",
+              "cm-1"
+            ],
+            [
+              "sexualSystem",
+              "Gender distribution in the flower or plant",
+              "Cosexual; Dioecious; Monoecious"
+            ],
+            [
+              "distyly_occurrence",
+              "Presence of floral polymorphism comprising two different floral phenotypes, long- and short-styled flowers",
+              "Yes; No"
+            ],
+            [
+              "sexual_maturation",
+              "Timing of maturation of male and female reproductive organs in cosexual flowers",
+              "Homogamy; Protandry"
+            ],
+            [
+              "flowerOrientation",
+              "Position of the flowers with respect to the Cartesian plane",
+              "Erect; Horizontal; Pendulous; Erect_horizontal; Pendulous_horizontal; Various"
+            ],
+            [
+              "resupination",
+              "Orientation of zygomorphic flowers during development resulting in a twist upside down of petals",
+              "Yes; No"
+            ],
+            [
+              "site",
+              "Site identity",
+              "Categorical"
+            ],
+            [
+              "indiv_ID",
+              "Plant individual identity number",
+              "Integer"
+            ],
+            [
+              "flower_ID",
+              "Flower identity number",
+              "Integer"
+            ],
+            [
+              "country",
+              "Country identity",
+              "Brazil; Costa Rica; Ecuador"
+            ]
+          ],
+          "sheet": "Plant traits"
+        },
+        {
+          "rows": [
+            [
+              "Column name",
+              "Description",
+              "Unit/Levels"
+            ],
+            [
+              "language",
+              "A language of the resource",
+              "Character; es, pt"
+            ],
+            [
+              "collectionID",
+              "The identifier for the collection",
+              "Character; QCA, UPCB, USJ"
+            ],
+            [
+              "catalogNumber",
+              "Unique identifier of the sample in the herbarium catalog",
+              "Numeric"
+            ],
+            [
+              "usageKey",
+              "The GBIF taxonKey at the lowest taxonomic level, which is a unique identifier assigned by GBIF to a taxon in its backbone taxonomy",
+              "Numeric"
+            ],
+            [
+              "scientificName",
+              "Name used when depositing the specimen at the herbarium",
+              "Character"
+            ],
+            [
+              "acceptedNameUsage",
+              "Species full name used in the other EPHI spreadsheets, with authorship",
+              "Character"
+            ],
+            [
+              "kingdom",
+              "Plant taxonomy according to the GBIF backbone taxonomy",
+              "Character"
+            ],
+            [
+              "phylum",
+              null,
+              "Character"
+            ],
+            [
+              "order",
+              null,
+              "Character"
+            ],
+            [
+              "class",
+              null,
+              "Character"
+            ],
+            [
+              "family",
+              null,
+              "Character"
+            ],
+            [
+              "genus",
+              null,
+              "Character"
+            ],
+            [
+              "specificEpithet",
+              null,
+              "Character"
+            ],
+            [
+              "taxonRank",
+              "Lowest rank to which plant was identified",
+              "Character; Species, Genus, Kingdom, Variety"
+            ],
+            [
+              "scientificNameAuthorship",
+              "Authorship of the scientific name",
+              "Character"
+            ],
+            [
+              "identificationQualifier",
+              "A controlled value to express doubts about the ID",
+              "Character; cf., aff., sp. nov."
+            ],
+            [
+              "basisOfRecord",
+              "Nature of the data record",
+              "Character; PreservedSpecimen"
+            ],
+            [
+              "institutionCode",
+              "Acronym of the institution",
+              "Character; QCA, USJ, UFPR"
+            ],
+            [
+              "recordedBy",
+              "Individual who recorded the specimen ",
+              "Character"
+            ],
+            [
+              "identifiedBy",
+              "Individual who identifid the specimen",
+              "Character"
+            ],
+            [
+              "eventDate",
+              "The date and time the specimen was collected",
+              "DateTime; YYYY-MM-DD HH:MM:SS"
+            ],
+            [
+              "Location",
+              "Location where the specimen was collected",
+              "Character"
+            ],
+            [
+              "site",
+              "Identifier of the location where the specimen was collected",
+              "Character; e.g., NIMB, LasGralarias"
+            ],
+            [
+              "stateProvince",
+              "Provice where collection was made",
+              "Character"
+            ],
+            [
+              "municipality",
+              "Manicipality where collection was made",
+              "Character"
+            ],
+            [
+              "geodeticDatum",
+              "Spatial reference system used for coordinates",
+              "WGS 84, EPSG:4326"
+            ],
+            [
+              "decimalLatitude",
+              "Latitude of the sampling location in decimal degrees",
+              "Numeric; decimal degrees"
+            ],
+            [
+              "decimalLongitude",
+              "Longitude of the sampling location in decimal degrees",
+              "Numeric; decimal degrees"
+            ],
+            [
+              "minimumElevationInMeters",
+              "Minimum elevation of the sampling",
+              "Numeric; Meters above sea level"
+            ],
+            [
+              "maximumElevationInMeters",
+              "Maximum elevation of the sampling",
+              "Numeric; Meters above sea level"
+            ],
+            [
+              "countryCode",
+              "Standard code for the country in which the specimen was collected",
+              "Character; EC, BR, CR"
+            ],
+            [
+              "country",
+              "Country where the specimen was collected",
+              "Character; Brazil; Costa Rica; Ecuador"
+            ]
+          ],
+          "sheet": "Herbarium"
+        }
+      ],
+      "sha256": "c17ed30e61046402e39a4e1a7c453ece62fc136613ff8e8e347cf6f1d51315fd",
+      "status": "VERIFIED"
+    },
+    "Site_metadata_all.txt": {
+      "bytes": 7724,
+      "delimiter": ",",
+      "header": [
+        "site",
+        "midpoint_longitude",
+        "midpoint_latitude",
+        "extremity1_longitude",
+        "extremity1_latitude",
+        "extremity2_longitude",
+        "extremity2_latitude",
+        "min_transect_elev",
+        "max_transect_elev",
+        "country",
+        "size_of_reserve_ha",
+        "habitat",
+        "description of forest"
+      ],
+      "header_encoding": "utf-8-sig",
+      "md5": "5446ebcbc0cffb5c7b68e7ef3dc0bab9",
+      "sha256": "40d4b4371bd85b6b859c8feb3d758195d55123eabc71e5e1108a9d67ce4971c4",
+      "status": "VERIFIED"
+    },
+    "Transect_data_all.txt": {
+      "bytes": 9874141,
+      "delimiter": ",",
+      "header": [
+        "date",
+        "site",
+        "flower_height",
+        "count_method",
+        "flowerAbundance",
+        "plant_scientificName",
+        "plant_usageKey",
+        "plant_species",
+        "plant_genus",
+        "plant_family",
+        "plant_order",
+        "campaignID",
+        "country"
+      ],
+      "header_encoding": "utf-8-sig",
+      "md5": "7a38e7e7b98fea8d2efddaea0a627b43",
+      "sha256": "23b74d85160cab667f2dc70f660db15eec15cfdd88d3659fc90dbe9dd1d09dcf",
+      "status": "VERIFIED"
+    }
+  },
+  "model_fits": 0,
+  "response_rows_decoded": 0,
+  "status": "SCHEMA_COMPLETE",
+  "provenance": {
+    "run": 49069010112,
+    "job": 150937957822,
+    "commit": "bbf60850647f3441f6346819d0e8ad6c0b41e7c0",
+    "artifact_id": 16657057983,
+    "artifact_sha256": "0d9161a3dca258a54e2e579defb633116795b5f0ff62ccb5ce2d764cb303126a",
+    "scope": "Actual source-only job stdout; archive not independently replayed. No observation row values decoded."
+  }
+}

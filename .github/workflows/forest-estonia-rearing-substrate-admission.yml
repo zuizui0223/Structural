@@ -1,0 +1,12 @@
+name: Forest Estonia rearing substrate admission
+on:
+  push:
+    paths:
+      - ".github/workflows/forest-estonia-rearing-substrate-admission.yml"
+permissions:
+  contents: read
+jobs:
+  frozen-receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Original source timeout and HTTP504; no further retry."

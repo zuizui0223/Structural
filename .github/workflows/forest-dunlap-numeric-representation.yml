@@ -1,0 +1,27 @@
+name: Forest Dunlap numeric representation
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - '.github/workflows/forest-dunlap-numeric-representation.yml'
+permissions:
+  contents: read
+jobs:
+  bounded-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openpyxl==3.1.5
+      - run: python analysis/forest_macro_global/dunlap_reward_budget_representation.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dunlap-reward-budget-representation
+          path: dunlap_reward_budget_representation_receipt.json
+          if-no-files-found: error

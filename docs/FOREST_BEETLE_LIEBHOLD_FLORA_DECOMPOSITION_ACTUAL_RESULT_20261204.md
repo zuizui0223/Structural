@@ -1,0 +1,14 @@
+# Actual flora decomposition: 23 established beetle species across eight regional proxies (2026-12-04)
+
+Executed once in [run 46840076843](https://github.com/zuizui0223/Structural/actions/runs/46840076843), job 143318144640, SUCCESS, input commit 71b38945d1ac3d81127847b927e169a6d39d00bf. Artifact 15584586235, size 3668, SHA256 29b19017a5e982ea1635d0be0d66841ce2be77fcf802bdc68d3ae03094ce2c9e; checked logged aggregate and artifact metadata, not independent artifact replay. Synthetic exact identity and degenerate-null tests passed. Same 108 host-bearing /83 eligible IDs, 1624 documented mapped tree hosts, 142 records, eight with zero known host overlap, 134 positive-host records. Full exact accepted native-somewhere tree universe 57236 species. 23 same-species pairs with positive host availability on both sides. Original secondary conditional introduced share reproduced exactly; original primary added/global negative remains frozen.
+
+| Term | Island | Continental | Difference |
+|---|---:|---:|---:|
+| O observed introduced-only share | .8938678938328307 | .5902744933312534 | .3035934005015773 |
+| B all-tree introduced-only share | .46882455680309326 | .23595953368870395 | .23286502311438934 |
+| G-B host genus composition | .417739785786379 | .2847259999551895 | .1330137858311895 |
+| O-G within-genus excess | .007303551243358474 | .06958895968736001 | -.06228540844400153 |
+
+Algebraic sum exact within tolerance. O-G difference signs 2 positive,15 negative,6 tied; all eight leave-one-domain-out negative, range -.09938195229621168 to -.04493336452908683; changed species cohort (11–23). Only 10/23 paired island species and 17/23 continental have any region with nonzero variance of conditional genus-matched null. Galapagos and NZ zero such records, Hawaii 10/20, Ogasawara 1/2, Okinawa 1/1; Australia 9/23, Europe18/18, North America51/58. Therefore small island residual partly reflects constrained flora (not evidence of behavior or absence of selection); no inferential p-values. No claim of causal fraction explained, nor independent replication. Tree availability is checklist presence, not abundance or real insect resource access. Same taxonomic pool, broad overlapping source lineages and coarse geographic proxies.
+
+Full flora region counts (native or introduced-only unique / introduced-only): Australia 3579/207; Europe 889/402; Galapagos 97/55; Hawaii 593/274; NZ 332/137; N America 1434/467; Ogasawara 93/28; Okinawa 300/27. All other scope and boundaries remain as documented. Original real-data execution retired. New genus supply diagnostic separately frozen before calculation.

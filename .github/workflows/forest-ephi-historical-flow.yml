@@ -1,0 +1,23 @@
+name: Forest EPHI historical floral capacity
+on:
+  push:
+    branches:
+      - analysis/forest-functional-pool-gating-20261130
+    paths:
+      - '.github/workflows/forest-ephi-historical-flow.yml'
+permissions:
+  contents: read
+jobs:
+  fixed-accounting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==1.26.4 scipy==1.13.1 openpyxl==3.1.5
+      - run: python -u analysis/forest_macro_global/ephi_historical_flow.py --test
+      # Empirical endpoint consumed in run 49069308508; receipt immutable.
